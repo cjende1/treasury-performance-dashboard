@@ -1,0 +1,29 @@
+{
+  "_comment": "SYNTHETIC defaults for the Cash Flow: Past Week and Week Ahead table.",
+  "as_of": "2026-12-18",
+  "past_days": 7,
+  "ahead_days": 14,
+  "past_includes_as_of": false,
+  "ahead_includes_as_of": true,
+  "top_n_in": 5,
+  "top_n_out": 5,
+  "min_amount": 0,
+  "unit": "USD millions",
+  "exclude_intercompany_in_combined": true,
+  "intercompany_keys": [
+    "intercompany"
+  ],
+  "past_actuals_only": true,
+  "ahead_forecast_only": true,
+  "stale_after_business_days": 2,
+  "entity_labels": {
+    "Consolidated": "Consolidated",
+    "Onshore": "Onshore (4ZT2)",
+    "Offshore": "Offshore (4ZTI)"
+  },
+  "account_labels": {
+    "4ZT2": "4ZT2",
+    "4ZTI": "4ZTI"
+  },
+  "account_labels_from_entity_labels": true
+}

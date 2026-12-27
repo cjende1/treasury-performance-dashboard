@@ -1,0 +1,56 @@
+{
+  "description": "Configurable column mapping for daily Bloomberg WIRP CSV/Excel exports.",
+  "columns": {
+    "meeting_date": [
+      "Meeting Date",
+      "FOMC Date",
+      "Date",
+      "meeting_date"
+    ],
+    "implied_rate_pct": [
+      "Implied Rate",
+      "Implied Rate (%)",
+      "Implied Overnight Rate",
+      "implied_rate_pct"
+    ],
+    "prob_cut_pct": [
+      "Prob Cut (%)",
+      "Cut Prob",
+      "Prob of Cut",
+      "prob_cut_pct"
+    ],
+    "prob_hold_pct": [
+      "Prob Hold (%)",
+      "Hold Prob",
+      "Prob of Hold",
+      "prob_hold_pct"
+    ],
+    "prob_hike_pct": [
+      "Prob Hike (%)",
+      "Hike Prob",
+      "Prob of Hike",
+      "prob_hike_pct"
+    ],
+    "implied_change_bps": [
+      "Implied Change (bps)",
+      "Chg (bps)",
+      "implied_change_bps"
+    ],
+    "num_hikes_cuts": [
+      "# Hikes/Cuts",
+      "Number of Hikes/Cuts",
+      "num_hikes_cuts"
+    ],
+    "current_rate_pct": [
+      "Current Rate (%)",
+      "EFFR (%)",
+      "current_rate_pct"
+    ],
+    "as_of": [
+      "As Of",
+      "As Of Date",
+      "as_of"
+    ]
+  },
+  "stale_after_days": 3
+}

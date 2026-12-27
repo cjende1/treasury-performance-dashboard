@@ -1,0 +1,30 @@
+{
+  "_comment": "PRIMARY input config: saved forecast snapshot (brief section 3). Entity comes ONLY from the Unique_ID prefix. Prefixes T2_ = Onshore 4ZT2, TI_ = Offshore 4ZTI, legacy T1_ = Offshore 4ZTI come from the work agent's 'RE: Git' spec; the build brief leaves prefixes as runtime values. Investment rows are ALWAYS excluded (Type_of_Account == Investment), and exclude_patterns (case-insensitive regex) are applied to Cash_Item and Section so only operating cash flows remain.",
+  "unique_id_entity_prefixes": {
+    "T2_": "Onshore",
+    "TI_": "Offshore",
+    "T1_": "Offshore"
+  },
+  "flow_type_values": [
+    "flow"
+  ],
+  "detail_include_section": true,
+  "current_version_name": null,
+  "unit": "USD millions",
+  "exclude_patterns": [
+    "\\bcommercial paper\\b",
+    "\\bcp\\b",
+    "\\bmoney[ -]?market(\\s+funds?)?\\b",
+    "\\bmmf\\b",
+    "\\bmmkt\\b",
+    "\\bgov(ernmen)?t\\.?\\s*(money[ -]?market|mmf|mmkt)\\b",
+    "\\blvnav\\b",
+    "\\bsweep",
+    "\\bfunds?\\s+(purchases?|redemptions?|subscriptions?|rolls?|maturit(y|ies))\\b",
+    "\\b(purchases?|redemptions?|subscriptions?|rolls?)\\s+(of\\s+|in\\s+)?(money[ -]?market\\s+)?funds?\\b",
+    "\\bmaturity\\s+of\\s+(cp|commercial paper)\\b",
+    "\\b(cp|commercial paper)\\s+maturit(y|ies)\\b",
+    "\\binvestments?\\b",
+    "\\btreasury\\s+investments?\\b"
+  ]
+}

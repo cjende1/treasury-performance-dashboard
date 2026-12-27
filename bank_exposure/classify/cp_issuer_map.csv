@@ -1,0 +1,12 @@
+ticker,parent_name,issuer_name,classification,is_override,industry_bucket,note
+SYNBKA,SYNTHETIC BANK A,Synthetic Bank A NA CP,bank,N,Banks,sample
+SYNBKB,SYNTHETIC BANK B,Synthetic Bank B CP,bank,N,Banks,sample
+SYNBKC,SYNTHETIC BANK C,Synthetic Bank C London CP,bank,N,Banks,sample
+SYNBKD,SYNTHETIC BANK D,Synthetic Bank D CP,bank,N,Banks,sample
+SYNBKE,SYNTHETIC BANK E,Synthetic Bank E CP,bank,N,Banks,sample
+SYNCORP1,SYNTHETIC INDUSTRIALS,Synthetic Industrials CP,non_bank,N,Corporates,sample corporate
+SYNCORP2,SYNTHETIC CONSUMER,Synthetic Consumer CP,non_bank,N,Corporates,sample corporate
+SYNAUTO,SYNTHETIC AUTO FINANCE,Synthetic Auto Finance CP,non_bank,N,Corporates,sample captive finance
+SYNAGY,SYNTHETIC DEVELOPMENT BANK,Synthetic Development Bank CP,non_bank,N,Sovereign / Agency / Supranational,sample agency / development bank
+SYNSOV,SYNTHETIC SOVEREIGN,Synthetic Sovereign CP,non_bank,N,Sovereign / Agency / Supranational,sample sovereign
+SYNFIN,SYNTHETIC DIVERSIFIED FINANCE,Synthetic Diversified Finance CP,non_bank,N,Diversified Financials,sample

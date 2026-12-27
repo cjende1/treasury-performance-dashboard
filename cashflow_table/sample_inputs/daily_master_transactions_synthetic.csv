@@ -1,0 +1,141 @@
+Date,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,Value_Date,,,,,,,Amount,,Process_Status,Cash_Flow_Type,,,Desc,Account
+,2026-12-01,,,,,,,-29.6,,Posted,Outflow,,,Sample Vendor Payments,4ZT2
+,2026-12-01,,,,,,,-32.3,,Posted,Outflow,,,Sample Vendor Payments,4ZT1
+,2026-12-01,,,,,,,-10.9,,Posted,Outflow,,,Sample Tax Payment,4ZT2
+,2026-12-01,,,,,,,14.0,,Posted,Inflow,,,Sample Licensing Receipt,4ZT1
+,2026-12-02,,,,,,,172.0,,Posted,Inflow,,,Sample Customer Collections,4ZT2
+,2026-12-02,,,,,,,58.5,,Posted,Inflow,,,Sample Customer Collections,4ZT1
+,2026-12-02,,,,,,,-26.5,,Posted,Outflow,,,Sample Vendor Payments,4ZT2
+,2026-12-02,,,,,,,-27.7,,Posted,Outflow,,,Sample Vendor Payments,4ZT1
+,2026-12-02,,,,,,,-63.8,,Posted,Outflow,,,Sample Dividend,4ZT2
+,2026-12-02,,,,,,,-55.4,,Posted,Intercompany,,,Sample Intercompany Transfer,4ZT2
+,2026-12-02,,,,,,,11.2,,Posted,Inflow,,,Sample Licensing Receipt,4ZT1
+,2026-12-03,,,,,,,61.6,,Posted,Inflow,,,Sample Customer Collections,4ZT1
+,2026-12-03,,,,,,,-37.5,,Posted,Outflow,,,Sample Vendor Payments,4ZT1
+,2026-12-03,,,,,,,-44.6,,Posted,Outflow,,,Sample Tax Payment,4ZT2
+,2026-12-03,,,,,,,-125.2,,Posted,Outflow,,,Sample Dividend,4ZT2
+,2026-12-03,,,,,,,-61.6,,Posted,Intercompany,,,Sample Intercompany Transfer,4ZT2
+,2026-12-03,,,,,,,13.8,,Posted,Inflow,,,Sample Licensing Receipt,4ZT1
+,2026-12-04,,,,,,,50.3,,Posted,Inflow,,,Sample Customer Collections,4ZT2
+,2026-12-04,,,,,,,-56.0,,Posted,Outflow,,,Sample Vendor Payments,4ZT1
+,2026-12-04,,,,,,,-84.9,,Posted,Outflow,,,Sample Payroll & Benefits,4ZT2
+,2026-12-04,,,,,,,29.5,,Posted,Inflow,,,Sample Tax Refund,4ZT1
+,2026-12-04,,,,,,,-112.9,,Posted,Outflow,,,Sample Dividend,4ZT2
+,2026-12-04,,,,,,,-76.2,,Posted,Intercompany,,,Sample Intercompany Transfer,4ZT2
+,2026-12-04,,,,,,,11.1,,Posted,Inflow,,,Sample Licensing Receipt,4ZT1
+,2026-12-04,,,,,,,-24.5,,Posted,Outflow,,,Sample CapEx Payment,4ZT2
+,2026-12-07,,,,,,,152.8,,Posted,Inflow,,,Sample Customer Collections,4ZT2
+,2026-12-07,,,,,,,-11.8,,Posted,Outflow,,,Sample Vendor Payments,4ZT1
+,2026-12-07,,,,,,,-20.8,,Posted,Intercompany,,,Sample Intercompany Transfer,4ZT2
+,2026-12-07,,,,,,,-7.6,,Posted,Outflow,,,Sample CapEx Payment,4ZT2
+,2026-12-08,,,,,,,108.1,,Posted,Inflow,,,Sample Customer Collections,4ZT1
+,2026-12-08,,,,,,,-123.8,,Posted,Outflow,,,Sample Vendor Payments,4ZT2
+,2026-12-08,,,,,,,43.4,,Posted,Inflow,,,Sample Tax Refund,4ZT1
+,2026-12-09,,,,,,,67.2,,Posted,Inflow,,,Sample Customer Collections,4ZT2
+,2026-12-09,,,,,,,-91.2,,Posted,Outflow,,,Sample Payroll & Benefits,4ZT2
+,2026-12-09,,,,,,,-35.3,,Posted,Outflow,,,Sample Tax Payment,4ZT2
+,2026-12-09,,,,,,,32.6,,Posted,Inflow,,,Sample Tax Refund,4ZT1
+,2026-12-09,,,,,,,-65.0,,Posted,Intercompany,,,Sample Intercompany Transfer,4ZT2
+,2026-12-09,,,,,,,66.3,,Posted,Intercompany,,,Sample Intercompany Transfer,4ZT1
+,2026-12-10,,,,,,,24.3,,Posted,Inflow,,,Sample Customer Collections,4ZT1
+,2026-12-11,,,,,,,121.0,,Posted,Inflow,,,Sample Customer Collections,4ZT2
+,2026-12-11,,,,,,,44.7,,Posted,Inflow,,,Sample Tax Refund,4ZT1
+,2026-12-14,,,,,,,34.5,,Posted,Inflow,,,Sample Customer Collections,4ZT1
+,2026-12-14,,,,,,,-41.9,,Posted,Outflow,,,Sample Vendor Payments,4ZT1
+,2026-12-14,,,,,,,-10.4,,Posted,Outflow,,,Sample Tax Payment,4ZT2
+,2026-12-14,,,,,,,44.2,,Posted,Inflow,,,Sample Tax Refund,4ZT1
+,2026-12-14,,,,,,,-155.8,,Posted,Outflow,,,Sample Dividend,4ZT2
+,2026-12-14,,,,,,,-21.1,,Posted,Outflow,,,Sample CapEx Payment,4ZT2
+,2026-12-15,,,,,,,77.4,,Posted,Inflow,,,Sample Customer Collections,4ZT2
+,2026-12-15,,,,,,,-138.2,,Posted,Outflow,,,Sample Vendor Payments,4ZT2
+,2026-12-15,,,,,,,-58.5,,Posted,Outflow,,,Sample Vendor Payments,4ZT1
+,2026-12-15,,,,,,,-74.0,,Posted,Outflow,,,Sample Payroll & Benefits,4ZT2
+,2026-12-15,,,,,,,20.4,,Posted,Inflow,,,Sample Tax Refund,4ZT1
+,2026-12-15,,,,,,,-33.7,,Posted,Outflow,,,Sample CapEx Payment,4ZT2
+,2026-12-16,,,,,,,118.8,,Posted,Inflow,,,Sample Customer Collections,4ZT1
+,2026-12-16,,,,,,,-64.4,,Posted,Outflow,,,Sample Vendor Payments,4ZT2
+,2026-12-16,,,,,,,-192.2,,Posted,Outflow,,,Sample Dividend,4ZT2
+,2026-12-16,,,,,,,-44.6,,Posted,Intercompany,,,Sample Intercompany Transfer,4ZT2
+,2026-12-16,,,,,,,66.4,,Posted,Intercompany,,,Sample Intercompany Transfer,4ZT1
+,2026-12-16,,,,,,,-32.3,,Posted,Outflow,,,Sample CapEx Payment,4ZT2
+,2026-12-17,,,,,,,141.8,,Posted,Inflow,,,Sample Customer Collections,4ZT2
+,2026-12-17,,,,,,,-30.3,,Posted,Outflow,,,Sample Vendor Payments,4ZT1
+,2026-12-17,,,,,,,-92.7,,Posted,Outflow,,,Sample Payroll & Benefits,4ZT2
+,2026-12-17,,,,,,,-160.9,,Posted,Outflow,,,Sample Dividend,4ZT2
+,2026-12-17,,,,,,,-29.2,,Posted,Outflow,,,Sample CapEx Payment,4ZT2
+,2026-12-18,,,,,,,118.0,,Planned,Inflow,,,Sample Customer Collections,4ZT1
+,2026-12-18,,,,,,,-62.7,,Planned,Outflow,,,Sample Vendor Payments,4ZT2
+,2026-12-18,,,,,,,-18.3,,Planned,Outflow,,,Sample Vendor Payments,4ZT1
+,2026-12-18,,,,,,,-42.1,,Planned,Outflow,,,Sample Tax Payment,4ZT2
+,2026-12-18,,,,,,,42.5,,Planned,Inflow,,,Sample Tax Refund,4ZT1
+,2026-12-18,,,,,,,-68.2,,Planned,Intercompany,,,Sample Intercompany Transfer,4ZT2
+,2026-12-21,,,,,,,44.5,,Planned,Inflow,,,Sample Customer Collections,4ZT1
+,2026-12-21,,,,,,,-42.8,,Planned,Outflow,,,Sample Payroll & Benefits,4ZT2
+,2026-12-21,,,,,,,41.3,,Planned,Inflow,,,Sample Tax Refund,4ZT1
+,2026-12-21,,,,,,,-46.1,,Planned,Intercompany,,,Sample Intercompany Transfer,4ZT2
+,2026-12-21,,,,,,,47.6,,Planned,Intercompany,,,Sample Intercompany Transfer,4ZT1
+,2026-12-22,,,,,,,-41.5,,Planned,Outflow,,,Sample Vendor Payments,4ZT2
+,2026-12-22,,,,,,,-59.2,,Planned,Outflow,,,Sample Payroll & Benefits,4ZT2
+,2026-12-22,,,,,,,28.0,,Planned,Inflow,,,Sample Tax Refund,4ZT1
+,2026-12-22,,,,,,,-50.4,,Planned,Outflow,,,Sample Dividend,4ZT2
+,2026-12-22,,,,,,,-28.9,,Planned,Intercompany,,,Sample Intercompany Transfer,4ZT2
+,2026-12-22,,,,,,,32.0,,Planned,Inflow,,,Sample Licensing Receipt,4ZT1
+,2026-12-22,,,,,,,-27.9,,Planned,Outflow,,,Sample CapEx Payment,4ZT2
+,2026-12-23,,,,,,,94.8,,Planned,Inflow,,,Sample Customer Collections,4ZT2
+,2026-12-23,,,,,,,69.6,,Planned,Inflow,,,Sample Customer Collections,4ZT1
+,2026-12-23,,,,,,,-103.4,,Planned,Outflow,,,Sample Vendor Payments,4ZT2
+,2026-12-23,,,,,,,-52.9,,Planned,Outflow,,,Sample Payroll & Benefits,4ZT2
+,2026-12-23,,,,,,,-44.7,,Planned,Outflow,,,Sample Tax Payment,4ZT2
+,2026-12-23,,,,,,,42.8,,Planned,Inflow,,,Sample Tax Refund,4ZT1
+,2026-12-23,,,,,,,-76.1,,Planned,Intercompany,,,Sample Intercompany Transfer,4ZT2
+,2026-12-23,,,,,,,21.3,,Planned,Intercompany,,,Sample Intercompany Transfer,4ZT1
+,2026-12-24,,,,,,,-57.1,,Planned,Outflow,,,Sample Vendor Payments,4ZT1
+,2026-12-24,,,,,,,-26.7,,Planned,Outflow,,,Sample Payroll & Benefits,4ZT2
+,2026-12-24,,,,,,,-42.7,,Planned,Outflow,,,Sample Tax Payment,4ZT2
+,2026-12-24,,,,,,,-204.2,,Planned,Outflow,,,Sample Dividend,4ZT2
+,2026-12-24,,,,,,,39.1,,Planned,Intercompany,,,Sample Intercompany Transfer,4ZT1
+,2026-12-24,,,,,,,-30.0,,Planned,Outflow,,,Sample CapEx Payment,4ZT2
+,2026-12-25,,,,,,,-61.4,,Planned,Outflow,,,Sample Vendor Payments,4ZT2
+,2026-12-25,,,,,,,-10.0,,Planned,Outflow,,,Sample Tax Payment,4ZT2
+,2026-12-25,,,,,,,23.6,,Planned,Inflow,,,Sample Tax Refund,4ZT1
+,2026-12-25,,,,,,,46.8,,Planned,Intercompany,,,Sample Intercompany Transfer,4ZT1
+,2026-12-25,,,,,,,-28.7,,Planned,Outflow,,,Sample CapEx Payment,4ZT2
+,2026-12-28,,,,,,,43.0,,Planned,Inflow,,,Sample Customer Collections,4ZT2
+,2026-12-28,,,,,,,-26.6,,Planned,Outflow,,,Sample Vendor Payments,4ZT1
+,2026-12-28,,,,,,,38.1,,Planned,Inflow,,,Sample Tax Refund,4ZT1
+,2026-12-28,,,,,,,50.8,,Planned,Intercompany,,,Sample Intercompany Transfer,4ZT1
+,2026-12-28,,,,,,,12.4,,Planned,Inflow,,,Sample Licensing Receipt,4ZT1
+,2026-12-29,,,,,,,92.1,,Planned,Inflow,,,Sample Customer Collections,4ZT2
+,2026-12-29,,,,,,,-96.5,,Planned,Outflow,,,Sample Vendor Payments,4ZT2
+,2026-12-29,,,,,,,-15.5,,Planned,Outflow,,,Sample Vendor Payments,4ZT1
+,2026-12-29,,,,,,,-19.6,,Planned,Outflow,,,Sample Payroll & Benefits,4ZT2
+,2026-12-29,,,,,,,-32.1,,Planned,Outflow,,,Sample Tax Payment,4ZT2
+,2026-12-29,,,,,,,-196.9,,Planned,Outflow,,,Sample Dividend,4ZT2
+,2026-12-29,,,,,,,19.4,,Planned,Inflow,,,Sample Licensing Receipt,4ZT1
+,2026-12-30,,,,,,,-23.8,,Planned,Outflow,,,Sample Tax Payment,4ZT2
+,2026-12-30,,,,,,,13.6,,Planned,Inflow,,,Sample Tax Refund,4ZT1
+,2026-12-30,,,,,,,-21.6,,Planned,Outflow,,,Sample CapEx Payment,4ZT2
+,2026-12-31,,,,,,,-33.6,,Planned,Outflow,,,Sample Vendor Payments,4ZT2
+,2026-12-31,,,,,,,-36.2,,Planned,Outflow,,,Sample Vendor Payments,4ZT1
+,2026-12-31,,,,,,,-29.0,,Planned,Outflow,,,Sample Tax Payment,4ZT2
+,2026-12-31,,,,,,,33.1,,Planned,Inflow,,,Sample Tax Refund,4ZT1
+,2026-12-31,,,,,,,-92.7,,Planned,Outflow,,,Sample Dividend,4ZT2
+,2026-12-31,,,,,,,-60.1,,Planned,Intercompany,,,Sample Intercompany Transfer,4ZT2
+,2026-12-31,,,,,,,39.5,,Planned,Intercompany,,,Sample Intercompany Transfer,4ZT1

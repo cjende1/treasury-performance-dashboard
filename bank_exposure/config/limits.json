@@ -1,0 +1,24 @@
+{
+  "_comment": "Compliance limits for DIRECT holdings only, applied at parent level (FullPCname roll-up). LVNAV look-through is not tested against these limits. Edit values here; no code change needed.",
+  "tier1": {
+    "issuer_cap_pct": 0.03,
+    "buffer_usd": 10000000,
+    "buffer_included": true,
+    "daily_master_cap_row_label": "Issuer Cap ($10mm Buffer)",
+    "daily_master_cap_unit": "millions",
+    "description": "Tier 1 CP (A-1/P-1): daily per-issuer cap = 3% x total cash/portfolio for that day (Daily Master Agg_Total Portfolio) - $10M buffer."
+  },
+  "tier2": {
+    "issuer_cap_usd": 25000000,
+    "max_maturity_months": 3,
+    "max_days_remaining": 92,
+    "combined_cap_pct": 0.03,
+    "combined_cap_placeholder": true,
+    "combined_cap_note": "Placeholder: pending Christian's confirmation. The Dec 22 notes said 5%.",
+    "description": "Tier 2 CP (A-2/P-2): max $25M per issuer; max maturity 3 months; max 3% of total portfolio combined (placeholder)."
+  },
+  "warn_utilization": 0.9,
+  "direct_bank_limits_source": null,
+  "direct_bank_limits_note": "Direct bank CP limits per bank: pending. Set direct_bank_limits_source to the path of the Excel file Christian will provide (issuer -> limit). Keep that file out of git.",
+  "direct_bank_limits_waiting_message": "Waiting for direct bank limits file from Christian"
+}

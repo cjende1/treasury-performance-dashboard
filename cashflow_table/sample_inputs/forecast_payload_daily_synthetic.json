@@ -1,0 +1,1745 @@
+{
+ "meta": {
+  "title": "Monthly Cash Flow Forecast (synthetic)",
+  "current_cycle": "Dec 2026 Cycle (synthetic)",
+  "months": [
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12"
+  ],
+  "month_labels": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov",
+   "Dec"
+  ],
+  "entities": [
+   "Consolidated",
+   "Onshore",
+   "Offshore"
+  ],
+  "synthetic": true,
+  "entity_labels": {
+   "Consolidated": "Consolidated",
+   "Onshore": "Onshore (SYN-A)",
+   "Offshore": "Offshore (SYN-B)"
+  },
+  "short_labels": {
+   "collections": "Receipts",
+   "vendor": "Vendor AP"
+  }
+ },
+ "lines": [
+  {
+   "key": "beginning",
+   "label": "Beginning Cash",
+   "section": "Balance",
+   "kind": "balance_begin"
+  },
+  {
+   "key": "collections",
+   "label": "Customer Collections / Receipts",
+   "section": "Synthetic",
+   "kind": "flow"
+  },
+  {
+   "key": "payroll",
+   "label": "Payroll & Benefits",
+   "section": "Synthetic",
+   "kind": "flow"
+  },
+  {
+   "key": "vendor",
+   "label": "Vendor AP & Operating Expenses",
+   "section": "Synthetic",
+   "kind": "flow"
+  },
+  {
+   "key": "taxes",
+   "label": "Income Taxes",
+   "section": "Synthetic",
+   "kind": "flow"
+  },
+  {
+   "key": "capex",
+   "label": "Capital Expenditures (CapEx)",
+   "section": "Synthetic",
+   "kind": "flow"
+  },
+  {
+   "key": "ma",
+   "label": "M&A / Licensing Milestones",
+   "section": "Synthetic",
+   "kind": "flow"
+  },
+  {
+   "key": "dividends",
+   "label": "Dividends",
+   "section": "Synthetic",
+   "kind": "flow"
+  },
+  {
+   "key": "intercompany",
+   "label": "Intercompany",
+   "section": "Synthetic",
+   "kind": "flow"
+  }
+ ],
+ "flow_keys": [
+  "collections",
+  "payroll",
+  "vendor",
+  "taxes",
+  "capex",
+  "ma",
+  "dividends",
+  "intercompany"
+ ],
+ "groups": {
+  "Operating": [
+   "collections",
+   "payroll",
+   "vendor",
+   "taxes"
+  ],
+  "Investing": [
+   "capex",
+   "ma"
+  ],
+  "Financing": [
+   "dividends",
+   "intercompany"
+  ]
+ },
+ "current": {
+  "Consolidated": {
+   "beginning": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "collections": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "payroll": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "vendor": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "taxes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "capex": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ma": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dividends": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "intercompany": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Onshore": {
+   "beginning": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "collections": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "payroll": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "vendor": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "taxes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "capex": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ma": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dividends": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "intercompany": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Offshore": {
+   "beginning": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "collections": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "payroll": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "vendor": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "taxes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "capex": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ma": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dividends": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "intercompany": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "daily_flows": {
+  "unit": "USD millions",
+  "dates": [
+   "2026-12-18",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25",
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30",
+   "2026-12-31",
+   "2027-01-01",
+   "2027-01-04",
+   "2027-01-05",
+   "2027-01-06",
+   "2027-01-07",
+   "2027-01-08",
+   "2027-01-11",
+   "2027-01-12",
+   "2027-01-13",
+   "2027-01-14",
+   "2027-01-15"
+  ],
+  "rows": [
+   {
+    "date": "2026-12-18",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 63.6,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-18",
+    "entity": "Offshore",
+    "line_key": "collections",
+    "amount": 61.7,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-18",
+    "entity": "Onshore",
+    "line_key": "vendor",
+    "amount": -79.5,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-18",
+    "entity": "Onshore",
+    "line_key": "payroll",
+    "amount": -89.3,
+    "description": "Sample Payroll & Benefits",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-18",
+    "entity": "Onshore",
+    "line_key": "taxes",
+    "amount": -48.4,
+    "description": "Sample Tax Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-18",
+    "entity": "Offshore",
+    "line_key": "taxes",
+    "amount": 39.0,
+    "description": "Sample Tax Refund",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-18",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -161.0,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-18",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 63.8,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-18",
+    "entity": "Offshore",
+    "line_key": "ma",
+    "amount": 37.0,
+    "description": "Sample Licensing Receipt",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-18",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -9.7,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-21",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 141.3,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-21",
+    "entity": "Offshore",
+    "line_key": "collections",
+    "amount": 80.3,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-21",
+    "entity": "Offshore",
+    "line_key": "vendor",
+    "amount": -53.5,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-21",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -134.8,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-21",
+    "entity": "Onshore",
+    "line_key": "intercompany",
+    "amount": -38.3,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-21",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -27.6,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-22",
+    "entity": "Offshore",
+    "line_key": "collections",
+    "amount": 68.3,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-22",
+    "entity": "Onshore",
+    "line_key": "payroll",
+    "amount": -30.0,
+    "description": "Sample Payroll & Benefits",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-22",
+    "entity": "Onshore",
+    "line_key": "taxes",
+    "amount": -36.6,
+    "description": "Sample Tax Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-22",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -40.1,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-22",
+    "entity": "Onshore",
+    "line_key": "intercompany",
+    "amount": -36.7,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-22",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 19.0,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-22",
+    "entity": "Offshore",
+    "line_key": "ma",
+    "amount": 28.7,
+    "description": "Sample Licensing Receipt",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-23",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 55.9,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-23",
+    "entity": "Offshore",
+    "line_key": "collections",
+    "amount": 84.4,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-23",
+    "entity": "Offshore",
+    "line_key": "vendor",
+    "amount": -58.2,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-23",
+    "entity": "Offshore",
+    "line_key": "taxes",
+    "amount": 25.9,
+    "description": "Sample Tax Refund",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-23",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -108.7,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-23",
+    "entity": "Onshore",
+    "line_key": "intercompany",
+    "amount": -59.7,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-24",
+    "entity": "Onshore",
+    "line_key": "vendor",
+    "amount": -66.6,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-24",
+    "entity": "Offshore",
+    "line_key": "vendor",
+    "amount": -69.9,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-24",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -107.6,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-24",
+    "entity": "Onshore",
+    "line_key": "intercompany",
+    "amount": -40.7,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-24",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 40.9,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-24",
+    "entity": "Offshore",
+    "line_key": "ma",
+    "amount": 48.0,
+    "description": "Sample Licensing Receipt",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-24",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -7.8,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-25",
+    "entity": "Onshore",
+    "line_key": "vendor",
+    "amount": -94.7,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-25",
+    "entity": "Onshore",
+    "line_key": "taxes",
+    "amount": -51.2,
+    "description": "Sample Tax Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-25",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -149.3,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-25",
+    "entity": "Offshore",
+    "line_key": "ma",
+    "amount": 19.9,
+    "description": "Sample Licensing Receipt",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-25",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -23.0,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-28",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 79.9,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-28",
+    "entity": "Offshore",
+    "line_key": "collections",
+    "amount": 61.3,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-28",
+    "entity": "Onshore",
+    "line_key": "vendor",
+    "amount": -30.1,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-28",
+    "entity": "Onshore",
+    "line_key": "payroll",
+    "amount": -90.5,
+    "description": "Sample Payroll & Benefits",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-28",
+    "entity": "Onshore",
+    "line_key": "taxes",
+    "amount": -59.8,
+    "description": "Sample Tax Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-28",
+    "entity": "Onshore",
+    "line_key": "intercompany",
+    "amount": -61.7,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-28",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 32.0,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-28",
+    "entity": "Offshore",
+    "line_key": "ma",
+    "amount": 8.3,
+    "description": "Sample Licensing Receipt",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-28",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -11.2,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-29",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 38.7,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-29",
+    "entity": "Offshore",
+    "line_key": "collections",
+    "amount": 62.7,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-29",
+    "entity": "Onshore",
+    "line_key": "payroll",
+    "amount": -90.5,
+    "description": "Sample Payroll & Benefits",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-29",
+    "entity": "Onshore",
+    "line_key": "taxes",
+    "amount": -50.2,
+    "description": "Sample Tax Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-29",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -42.5,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-29",
+    "entity": "Onshore",
+    "line_key": "intercompany",
+    "amount": -60.1,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-29",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 41.5,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-29",
+    "entity": "Offshore",
+    "line_key": "ma",
+    "amount": 15.8,
+    "description": "Sample Licensing Receipt",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-30",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 111.2,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-30",
+    "entity": "Offshore",
+    "line_key": "vendor",
+    "amount": -60.2,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-30",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -128.5,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-30",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 63.9,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-30",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -13.7,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-31",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 127.8,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-31",
+    "entity": "Offshore",
+    "line_key": "collections",
+    "amount": 43.2,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-31",
+    "entity": "Onshore",
+    "line_key": "vendor",
+    "amount": -31.1,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-31",
+    "entity": "Onshore",
+    "line_key": "taxes",
+    "amount": -29.9,
+    "description": "Sample Tax Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-31",
+    "entity": "Offshore",
+    "line_key": "taxes",
+    "amount": 7.0,
+    "description": "Sample Tax Refund",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-31",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -148.9,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-31",
+    "entity": "Offshore",
+    "line_key": "ma",
+    "amount": 11.6,
+    "description": "Sample Licensing Receipt",
+    "is_actual": false
+   },
+   {
+    "date": "2026-12-31",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -15.2,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-01",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 29.6,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-01",
+    "entity": "Offshore",
+    "line_key": "collections",
+    "amount": 61.6,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-01",
+    "entity": "Onshore",
+    "line_key": "vendor",
+    "amount": -132.4,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-01",
+    "entity": "Onshore",
+    "line_key": "payroll",
+    "amount": -81.7,
+    "description": "Sample Payroll & Benefits",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-01",
+    "entity": "Offshore",
+    "line_key": "taxes",
+    "amount": 10.8,
+    "description": "Sample Tax Refund",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-01",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -113.5,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-01",
+    "entity": "Onshore",
+    "line_key": "intercompany",
+    "amount": -26.4,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-01",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 16.4,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-01",
+    "entity": "Offshore",
+    "line_key": "ma",
+    "amount": 47.7,
+    "description": "Sample Licensing Receipt",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-04",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 81.4,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-04",
+    "entity": "Offshore",
+    "line_key": "collections",
+    "amount": 69.5,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-04",
+    "entity": "Onshore",
+    "line_key": "vendor",
+    "amount": -119.7,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-04",
+    "entity": "Onshore",
+    "line_key": "taxes",
+    "amount": -21.5,
+    "description": "Sample Tax Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-04",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -118.2,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-04",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 20.9,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-04",
+    "entity": "Offshore",
+    "line_key": "ma",
+    "amount": 34.7,
+    "description": "Sample Licensing Receipt",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-04",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -5.4,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-05",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 144.8,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-05",
+    "entity": "Offshore",
+    "line_key": "collections",
+    "amount": 34.9,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-05",
+    "entity": "Offshore",
+    "line_key": "vendor",
+    "amount": -56.7,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-05",
+    "entity": "Onshore",
+    "line_key": "payroll",
+    "amount": -69.7,
+    "description": "Sample Payroll & Benefits",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-05",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -113.9,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-05",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 23.9,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-05",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -30.1,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-06",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 158.3,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-06",
+    "entity": "Onshore",
+    "line_key": "vendor",
+    "amount": -130.9,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-06",
+    "entity": "Onshore",
+    "line_key": "taxes",
+    "amount": -53.8,
+    "description": "Sample Tax Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-06",
+    "entity": "Offshore",
+    "line_key": "taxes",
+    "amount": 21.9,
+    "description": "Sample Tax Refund",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-06",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -51.4,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-06",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -14.2,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-07",
+    "entity": "Offshore",
+    "line_key": "collections",
+    "amount": 25.6,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-07",
+    "entity": "Offshore",
+    "line_key": "vendor",
+    "amount": -23.1,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-07",
+    "entity": "Onshore",
+    "line_key": "payroll",
+    "amount": -63.4,
+    "description": "Sample Payroll & Benefits",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-07",
+    "entity": "Offshore",
+    "line_key": "taxes",
+    "amount": 25.7,
+    "description": "Sample Tax Refund",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-07",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 33.9,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-07",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -33.6,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-08",
+    "entity": "Offshore",
+    "line_key": "collections",
+    "amount": 74.3,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-08",
+    "entity": "Onshore",
+    "line_key": "vendor",
+    "amount": -134.9,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-08",
+    "entity": "Offshore",
+    "line_key": "vendor",
+    "amount": -38.9,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-08",
+    "entity": "Onshore",
+    "line_key": "payroll",
+    "amount": -45.2,
+    "description": "Sample Payroll & Benefits",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-08",
+    "entity": "Onshore",
+    "line_key": "taxes",
+    "amount": -54.2,
+    "description": "Sample Tax Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-08",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -196.4,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-08",
+    "entity": "Onshore",
+    "line_key": "intercompany",
+    "amount": -52.1,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-08",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 34.0,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-08",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -9.9,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-11",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 35.6,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-11",
+    "entity": "Onshore",
+    "line_key": "vendor",
+    "amount": -103.8,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-11",
+    "entity": "Offshore",
+    "line_key": "vendor",
+    "amount": -60.0,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-11",
+    "entity": "Onshore",
+    "line_key": "taxes",
+    "amount": -42.1,
+    "description": "Sample Tax Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-11",
+    "entity": "Offshore",
+    "line_key": "taxes",
+    "amount": 24.1,
+    "description": "Sample Tax Refund",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-11",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -85.5,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-11",
+    "entity": "Onshore",
+    "line_key": "intercompany",
+    "amount": -75.7,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-11",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 77.3,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-11",
+    "entity": "Offshore",
+    "line_key": "ma",
+    "amount": 54.5,
+    "description": "Sample Licensing Receipt",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-11",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -28.7,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-12",
+    "entity": "Offshore",
+    "line_key": "collections",
+    "amount": 74.6,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-12",
+    "entity": "Onshore",
+    "line_key": "vendor",
+    "amount": -94.0,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-12",
+    "entity": "Onshore",
+    "line_key": "taxes",
+    "amount": -49.6,
+    "description": "Sample Tax Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-12",
+    "entity": "Offshore",
+    "line_key": "ma",
+    "amount": 22.0,
+    "description": "Sample Licensing Receipt",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-13",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 152.1,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-13",
+    "entity": "Onshore",
+    "line_key": "vendor",
+    "amount": -94.2,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-13",
+    "entity": "Offshore",
+    "line_key": "taxes",
+    "amount": 9.1,
+    "description": "Sample Tax Refund",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-13",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 54.6,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-13",
+    "entity": "Offshore",
+    "line_key": "ma",
+    "amount": 38.2,
+    "description": "Sample Licensing Receipt",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-13",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -24.2,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-14",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 150.6,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-14",
+    "entity": "Onshore",
+    "line_key": "vendor",
+    "amount": -73.5,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-14",
+    "entity": "Offshore",
+    "line_key": "vendor",
+    "amount": -15.5,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-14",
+    "entity": "Offshore",
+    "line_key": "taxes",
+    "amount": 8.9,
+    "description": "Sample Tax Refund",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-14",
+    "entity": "Onshore",
+    "line_key": "intercompany",
+    "amount": -42.9,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-14",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 14.5,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-14",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -23.4,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-15",
+    "entity": "Onshore",
+    "line_key": "collections",
+    "amount": 27.0,
+    "description": "Sample Customer Collections",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-15",
+    "entity": "Onshore",
+    "line_key": "vendor",
+    "amount": -127.9,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-15",
+    "entity": "Offshore",
+    "line_key": "vendor",
+    "amount": -40.3,
+    "description": "Sample Vendor Payments",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-15",
+    "entity": "Onshore",
+    "line_key": "dividends",
+    "amount": -58.9,
+    "description": "Sample Dividend",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-15",
+    "entity": "Onshore",
+    "line_key": "intercompany",
+    "amount": -27.0,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-15",
+    "entity": "Offshore",
+    "line_key": "intercompany",
+    "amount": 53.2,
+    "description": "Sample Intercompany Transfer",
+    "is_actual": false
+   },
+   {
+    "date": "2027-01-15",
+    "entity": "Onshore",
+    "line_key": "capex",
+    "amount": -17.1,
+    "description": "Sample CapEx Payment",
+    "is_actual": false
+   }
+  ]
+ }
+}

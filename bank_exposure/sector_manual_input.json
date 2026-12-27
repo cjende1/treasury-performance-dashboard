@@ -1,0 +1,32 @@
+{
+  "_comment": "Manual fallback sector breakdowns, used only when the fund page cannot be fetched or parsed and no previous stored value exists. Update by hand from the fund pages. Weights in percent.",
+  "state_street_usd_lvnav": {
+    "holdings_as_of": "2026-11-30",
+    "sectors": {
+      "Commercial Paper": 26.66,
+      "Certificates of Deposit": 23.34,
+      "Time Deposits": 20.2,
+      "Asset Backed Commercial Paper": 8.68,
+      "Repurchase Agreement": 8.54,
+      "Collateralised Commercial Paper": 4.49,
+      "Corporate and Bank Notes": 3.13,
+      "Government Agency": 2.33,
+      "Cash": 1.24,
+      "Government Guaranteed": 0.78,
+      "Government Commercial Paper": 0.62
+    }
+  },
+  "jpm_usd_lvnav": {
+    "holdings_as_of": "2026-11-30",
+    "sectors": {
+      "Financial Co. Com Paper": 28.1,
+      "Certificate of Deposit": 23.7,
+      "Non-Financial Co. Com Paper": 19,
+      "U.S. Treasury Repo Agreement": 12.7,
+      "Non-Negotiable Time Deposit": 11.6,
+      "U.S. Treasury Debt": 2.4,
+      "Asset Backed Commercial Paper": 2.1,
+      "Other Inv - Medium Term Note": 0.3
+    }
+  }
+}

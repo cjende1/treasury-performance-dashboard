@@ -1,0 +1,679 @@
+{
+  "schema": "cashflow_table.v1",
+  "meta": {
+    "title": "Cash Flow: Past Week and Week Ahead",
+    "as_of": "2026-12-18",
+    "unit": "USD millions",
+    "synthetic": true,
+    "entity_labels": {
+      "Consolidated": "Consolidated",
+      "Onshore": "Onshore (4ZT2)",
+      "Offshore": "Offshore (4ZTI)"
+    },
+    "account_labels": {
+      "4ZT2": "Onshore (4ZT2)",
+      "4ZTI": "Offshore (4ZTI)"
+    },
+    "past_window": {
+      "start": "2026-12-11",
+      "end": "2026-12-17",
+      "days": 7
+    },
+    "ahead_window": {
+      "start": "2026-12-18",
+      "end": "2026-12-31",
+      "days": 14
+    },
+    "top_n_in": 5,
+    "top_n_out": 5,
+    "min_amount": 0.0,
+    "sources": {
+      "past_week": {
+        "name": "Forecast snapshot (actuals)",
+        "layout": "snapshot",
+        "last_actual_date": "2026-12-17"
+      },
+      "week_ahead": {
+        "name": "Forecast snapshot (forecast)",
+        "source": "forecast_snapshot",
+        "cycle": "Synthetic Cycle Dec 2026",
+        "granularity": "daily"
+      }
+    },
+    "placement": "full_width_below_two_stage_waterfall_row"
+  },
+  "scopes": {
+    "combined": {
+      "past_week": {
+        "available": true,
+        "note": null,
+        "detail_kind": "line",
+        "inflows": [
+          {
+            "date": "2026-12-16",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 107.8,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-16",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 56.6,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-15",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 55.6,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-15",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 40.9,
+            "detail": "Sample Tax Refund \u00b7 Taxes",
+            "line_key": null,
+            "label": "Sample Tax Refund \u00b7 Taxes"
+          },
+          {
+            "date": "2026-12-14",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 37.7,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          }
+        ],
+        "outflows": [
+          {
+            "date": "2026-12-16",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -189.0,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          },
+          {
+            "date": "2026-12-11",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -119.3,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          },
+          {
+            "date": "2026-12-14",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -99.1,
+            "detail": "Sample Vendor Payments \u00b7 Operating Payments",
+            "line_key": null,
+            "label": "Sample Vendor Payments \u00b7 Operating Payments"
+          },
+          {
+            "date": "2026-12-17",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -94.9,
+            "detail": "Sample Payroll & Benefits \u00b7 Operating Payments",
+            "line_key": null,
+            "label": "Sample Payroll & Benefits \u00b7 Operating Payments"
+          },
+          {
+            "date": "2026-12-17",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -93.3,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          }
+        ],
+        "totals": {
+          "inflows": 463.8,
+          "outflows": -1179.2,
+          "net": -715.4,
+          "inflow_count": 12,
+          "outflow_count": 19,
+          "below_threshold_count": 0
+        }
+      },
+      "week_ahead": {
+        "available": true,
+        "note": null,
+        "detail_kind": "line",
+        "inflows": [
+          {
+            "date": "2026-12-28",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 166.1,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-21",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 120.7,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-22",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 100.3,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-22",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 95.2,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-23",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 93.1,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          }
+        ],
+        "outflows": [
+          {
+            "date": "2026-12-21",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -195.9,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          },
+          {
+            "date": "2026-12-25",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -190.1,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          },
+          {
+            "date": "2026-12-23",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -189.7,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          },
+          {
+            "date": "2026-12-30",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -168.1,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          },
+          {
+            "date": "2026-12-24",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -132.3,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          }
+        ],
+        "totals": {
+          "inflows": 920.1,
+          "outflows": -1828.0,
+          "net": -907.9,
+          "inflow_count": 15,
+          "outflow_count": 30,
+          "below_threshold_count": 0
+        }
+      }
+    },
+    "onshore": {
+      "past_week": {
+        "available": true,
+        "note": null,
+        "detail_kind": "line",
+        "inflows": [
+          {
+            "date": "2026-12-16",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 107.8,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          }
+        ],
+        "outflows": [
+          {
+            "date": "2026-12-16",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -189.0,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          },
+          {
+            "date": "2026-12-11",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -119.3,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          },
+          {
+            "date": "2026-12-14",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -99.1,
+            "detail": "Sample Vendor Payments \u00b7 Operating Payments",
+            "line_key": null,
+            "label": "Sample Vendor Payments \u00b7 Operating Payments"
+          },
+          {
+            "date": "2026-12-17",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -94.9,
+            "detail": "Sample Payroll & Benefits \u00b7 Operating Payments",
+            "line_key": null,
+            "label": "Sample Payroll & Benefits \u00b7 Operating Payments"
+          },
+          {
+            "date": "2026-12-17",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -93.3,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          }
+        ],
+        "totals": {
+          "inflows": 107.8,
+          "outflows": -1303.4,
+          "net": -1195.6,
+          "inflow_count": 1,
+          "outflow_count": 22,
+          "below_threshold_count": 0
+        }
+      },
+      "week_ahead": {
+        "available": true,
+        "note": null,
+        "detail_kind": "line",
+        "inflows": [
+          {
+            "date": "2026-12-28",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 166.1,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-21",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 120.7,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-22",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 95.2,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-23",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 64.9,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-30",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 58.3,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          }
+        ],
+        "outflows": [
+          {
+            "date": "2026-12-21",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -195.9,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          },
+          {
+            "date": "2026-12-25",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -190.1,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          },
+          {
+            "date": "2026-12-23",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -189.7,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          },
+          {
+            "date": "2026-12-30",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -168.1,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          },
+          {
+            "date": "2026-12-24",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -132.3,
+            "detail": "Sample Dividend \u00b7 Financing",
+            "line_key": null,
+            "label": "Sample Dividend \u00b7 Financing"
+          }
+        ],
+        "totals": {
+          "inflows": 541.2,
+          "outflows": -1845.6,
+          "net": -1304.4,
+          "inflow_count": 6,
+          "outflow_count": 29,
+          "below_threshold_count": 0
+        }
+      }
+    },
+    "offshore": {
+      "past_week": {
+        "available": true,
+        "note": null,
+        "detail_kind": "line",
+        "inflows": [
+          {
+            "date": "2026-12-11",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 76.5,
+            "detail": "Sample Intercompany Transfer \u00b7 Intercompany",
+            "line_key": null,
+            "label": "Sample Intercompany Transfer \u00b7 Intercompany"
+          },
+          {
+            "date": "2026-12-16",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 56.6,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-15",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 55.6,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-16",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 53.3,
+            "detail": "Sample Intercompany Transfer \u00b7 Intercompany",
+            "line_key": null,
+            "label": "Sample Intercompany Transfer \u00b7 Intercompany"
+          },
+          {
+            "date": "2026-12-17",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 45.0,
+            "detail": "Sample Intercompany Transfer \u00b7 Intercompany",
+            "line_key": null,
+            "label": "Sample Intercompany Transfer \u00b7 Intercompany"
+          }
+        ],
+        "outflows": [
+          {
+            "date": "2026-12-17",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Outflow",
+            "amount": -63.7,
+            "detail": "Sample Vendor Payments \u00b7 Operating Payments",
+            "line_key": null,
+            "label": "Sample Vendor Payments \u00b7 Operating Payments"
+          }
+        ],
+        "totals": {
+          "inflows": 543.9,
+          "outflows": -63.7,
+          "net": 480.2,
+          "inflow_count": 15,
+          "outflow_count": 1,
+          "below_threshold_count": 0
+        }
+      },
+      "week_ahead": {
+        "available": true,
+        "note": null,
+        "detail_kind": "line",
+        "inflows": [
+          {
+            "date": "2026-12-22",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 100.3,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-23",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 93.1,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          },
+          {
+            "date": "2026-12-31",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 77.3,
+            "detail": "Sample Intercompany Transfer \u00b7 Intercompany",
+            "line_key": null,
+            "label": "Sample Intercompany Transfer \u00b7 Intercompany"
+          },
+          {
+            "date": "2026-12-28",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 49.5,
+            "detail": "Sample Intercompany Transfer \u00b7 Intercompany",
+            "line_key": null,
+            "label": "Sample Intercompany Transfer \u00b7 Intercompany"
+          },
+          {
+            "date": "2026-12-24",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 48.6,
+            "detail": "Sample Customer Collections \u00b7 Operating Receipts",
+            "line_key": null,
+            "label": "Sample Customer Collections \u00b7 Operating Receipts"
+          }
+        ],
+        "outflows": [
+          {
+            "date": "2026-12-31",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Outflow",
+            "amount": -62.2,
+            "detail": "Sample Vendor Payments \u00b7 Operating Payments",
+            "line_key": null,
+            "label": "Sample Vendor Payments \u00b7 Operating Payments"
+          },
+          {
+            "date": "2026-12-30",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Outflow",
+            "amount": -40.9,
+            "detail": "Sample Vendor Payments \u00b7 Operating Payments",
+            "line_key": null,
+            "label": "Sample Vendor Payments \u00b7 Operating Payments"
+          },
+          {
+            "date": "2026-12-28",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Outflow",
+            "amount": -37.3,
+            "detail": "Sample Vendor Payments \u00b7 Operating Payments",
+            "line_key": null,
+            "label": "Sample Vendor Payments \u00b7 Operating Payments"
+          },
+          {
+            "date": "2026-12-21",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Outflow",
+            "amount": -28.4,
+            "detail": "Sample Vendor Payments \u00b7 Operating Payments",
+            "line_key": null,
+            "label": "Sample Vendor Payments \u00b7 Operating Payments"
+          },
+          {
+            "date": "2026-12-29",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Outflow",
+            "amount": -20.0,
+            "detail": "Sample Vendor Payments \u00b7 Operating Payments",
+            "line_key": null,
+            "label": "Sample Vendor Payments \u00b7 Operating Payments"
+          }
+        ],
+        "totals": {
+          "inflows": 597.9,
+          "outflows": -201.4,
+          "net": 396.5,
+          "inflow_count": 14,
+          "outflow_count": 6,
+          "below_threshold_count": 0
+        }
+      }
+    }
+  },
+  "warnings": [],
+  "footnotes": [
+    "Excluded 544 investment rows (204 typed Investment, 340 matched investment keywords) in the current version; only operating cash flows are shown."
+  ]
+}

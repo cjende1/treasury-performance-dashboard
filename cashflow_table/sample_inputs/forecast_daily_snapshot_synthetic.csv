@@ -1,0 +1,151 @@
+Unique_ID,Cash_Item,Section,Type_of_Account,entity,amount,date,is_actual,is_subtotal,source
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,63.6,2026-12-18,False,False,Sample Customer Group A
+SYN-OFF-collections,Sample Customer Collections,Synthetic,Flow,Offshore,61.7,2026-12-18,False,False,Sample Customer Group B
+SYN-ON-vendor,Sample Vendor Payments,Synthetic,Flow,Onshore,-79.5,2026-12-18,False,False,Sample Vendor Batch
+SYN-ON-payroll,Sample Payroll & Benefits,Synthetic,Flow,Onshore,-89.3,2026-12-18,False,False,
+SYN-ON-taxes,Sample Tax Payment,Synthetic,Flow,Onshore,-48.4,2026-12-18,False,False,Sample Tax Authority
+SYN-OFF-taxes,Sample Tax Refund,Synthetic,Flow,Offshore,39.0,2026-12-18,False,False,Sample Tax Authority
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-161.0,2026-12-18,False,False,
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,63.8,2026-12-18,False,False,Sample Internal Transfer
+SYN-OFF-ma,Sample Licensing Receipt,Synthetic,Flow,Offshore,37.0,2026-12-18,False,False,Sample Licensee
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-9.7,2026-12-18,False,False,
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,141.3,2026-12-21,False,False,Sample Customer Group A
+SYN-OFF-collections,Sample Customer Collections,Synthetic,Flow,Offshore,80.3,2026-12-21,False,False,Sample Customer Group B
+SYN-OFF-vendor,Sample Vendor Payments,Synthetic,Flow,Offshore,-53.5,2026-12-21,False,False,
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-134.8,2026-12-21,False,False,
+SYN-ON-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Onshore,-38.3,2026-12-21,False,False,Sample Internal Transfer
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-27.6,2026-12-21,False,False,
+SYN-OFF-collections,Sample Customer Collections,Synthetic,Flow,Offshore,68.3,2026-12-22,False,False,Sample Customer Group B
+SYN-ON-payroll,Sample Payroll & Benefits,Synthetic,Flow,Onshore,-30.0,2026-12-22,False,False,
+SYN-ON-taxes,Sample Tax Payment,Synthetic,Flow,Onshore,-36.6,2026-12-22,False,False,Sample Tax Authority
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-40.1,2026-12-22,False,False,
+SYN-ON-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Onshore,-36.7,2026-12-22,False,False,Sample Internal Transfer
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,19.0,2026-12-22,False,False,Sample Internal Transfer
+SYN-OFF-ma,Sample Licensing Receipt,Synthetic,Flow,Offshore,28.7,2026-12-22,False,False,Sample Licensee
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,55.9,2026-12-23,False,False,Sample Customer Group A
+SYN-OFF-collections,Sample Customer Collections,Synthetic,Flow,Offshore,84.4,2026-12-23,False,False,Sample Customer Group B
+SYN-OFF-vendor,Sample Vendor Payments,Synthetic,Flow,Offshore,-58.2,2026-12-23,False,False,
+SYN-OFF-taxes,Sample Tax Refund,Synthetic,Flow,Offshore,25.9,2026-12-23,False,False,Sample Tax Authority
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-108.7,2026-12-23,False,False,
+SYN-ON-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Onshore,-59.7,2026-12-23,False,False,Sample Internal Transfer
+SYN-ON-vendor,Sample Vendor Payments,Synthetic,Flow,Onshore,-66.6,2026-12-24,False,False,Sample Vendor Batch
+SYN-OFF-vendor,Sample Vendor Payments,Synthetic,Flow,Offshore,-69.9,2026-12-24,False,False,
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-107.6,2026-12-24,False,False,
+SYN-ON-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Onshore,-40.7,2026-12-24,False,False,Sample Internal Transfer
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,40.9,2026-12-24,False,False,Sample Internal Transfer
+SYN-OFF-ma,Sample Licensing Receipt,Synthetic,Flow,Offshore,48.0,2026-12-24,False,False,Sample Licensee
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-7.8,2026-12-24,False,False,
+SYN-ON-vendor,Sample Vendor Payments,Synthetic,Flow,Onshore,-94.7,2026-12-25,False,False,Sample Vendor Batch
+SYN-ON-taxes,Sample Tax Payment,Synthetic,Flow,Onshore,-51.2,2026-12-25,False,False,Sample Tax Authority
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-149.3,2026-12-25,False,False,
+SYN-OFF-ma,Sample Licensing Receipt,Synthetic,Flow,Offshore,19.9,2026-12-25,False,False,Sample Licensee
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-23.0,2026-12-25,False,False,
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,79.9,2026-12-28,False,False,Sample Customer Group A
+SYN-OFF-collections,Sample Customer Collections,Synthetic,Flow,Offshore,61.3,2026-12-28,False,False,Sample Customer Group B
+SYN-ON-vendor,Sample Vendor Payments,Synthetic,Flow,Onshore,-30.1,2026-12-28,False,False,Sample Vendor Batch
+SYN-ON-payroll,Sample Payroll & Benefits,Synthetic,Flow,Onshore,-90.5,2026-12-28,False,False,
+SYN-ON-taxes,Sample Tax Payment,Synthetic,Flow,Onshore,-59.8,2026-12-28,False,False,Sample Tax Authority
+SYN-ON-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Onshore,-61.7,2026-12-28,False,False,Sample Internal Transfer
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,32.0,2026-12-28,False,False,Sample Internal Transfer
+SYN-OFF-ma,Sample Licensing Receipt,Synthetic,Flow,Offshore,8.3,2026-12-28,False,False,Sample Licensee
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-11.2,2026-12-28,False,False,
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,38.7,2026-12-29,False,False,Sample Customer Group A
+SYN-OFF-collections,Sample Customer Collections,Synthetic,Flow,Offshore,62.7,2026-12-29,False,False,Sample Customer Group B
+SYN-ON-payroll,Sample Payroll & Benefits,Synthetic,Flow,Onshore,-90.5,2026-12-29,False,False,
+SYN-ON-taxes,Sample Tax Payment,Synthetic,Flow,Onshore,-50.2,2026-12-29,False,False,Sample Tax Authority
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-42.5,2026-12-29,False,False,
+SYN-ON-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Onshore,-60.1,2026-12-29,False,False,Sample Internal Transfer
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,41.5,2026-12-29,False,False,Sample Internal Transfer
+SYN-OFF-ma,Sample Licensing Receipt,Synthetic,Flow,Offshore,15.8,2026-12-29,False,False,Sample Licensee
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,111.2,2026-12-30,False,False,Sample Customer Group A
+SYN-OFF-vendor,Sample Vendor Payments,Synthetic,Flow,Offshore,-60.2,2026-12-30,False,False,
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-128.5,2026-12-30,False,False,
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,63.9,2026-12-30,False,False,Sample Internal Transfer
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-13.7,2026-12-30,False,False,
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,127.8,2026-12-31,False,False,Sample Customer Group A
+SYN-OFF-collections,Sample Customer Collections,Synthetic,Flow,Offshore,43.2,2026-12-31,False,False,Sample Customer Group B
+SYN-ON-vendor,Sample Vendor Payments,Synthetic,Flow,Onshore,-31.1,2026-12-31,False,False,Sample Vendor Batch
+SYN-ON-taxes,Sample Tax Payment,Synthetic,Flow,Onshore,-29.9,2026-12-31,False,False,Sample Tax Authority
+SYN-OFF-taxes,Sample Tax Refund,Synthetic,Flow,Offshore,7.0,2026-12-31,False,False,Sample Tax Authority
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-148.9,2026-12-31,False,False,
+SYN-OFF-ma,Sample Licensing Receipt,Synthetic,Flow,Offshore,11.6,2026-12-31,False,False,Sample Licensee
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-15.2,2026-12-31,False,False,
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,29.6,2027-01-01,False,False,Sample Customer Group A
+SYN-OFF-collections,Sample Customer Collections,Synthetic,Flow,Offshore,61.6,2027-01-01,False,False,Sample Customer Group B
+SYN-ON-vendor,Sample Vendor Payments,Synthetic,Flow,Onshore,-132.4,2027-01-01,False,False,Sample Vendor Batch
+SYN-ON-payroll,Sample Payroll & Benefits,Synthetic,Flow,Onshore,-81.7,2027-01-01,False,False,
+SYN-OFF-taxes,Sample Tax Refund,Synthetic,Flow,Offshore,10.8,2027-01-01,False,False,Sample Tax Authority
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-113.5,2027-01-01,False,False,
+SYN-ON-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Onshore,-26.4,2027-01-01,False,False,Sample Internal Transfer
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,16.4,2027-01-01,False,False,Sample Internal Transfer
+SYN-OFF-ma,Sample Licensing Receipt,Synthetic,Flow,Offshore,47.7,2027-01-01,False,False,Sample Licensee
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,81.4,2027-01-04,False,False,Sample Customer Group A
+SYN-OFF-collections,Sample Customer Collections,Synthetic,Flow,Offshore,69.5,2027-01-04,False,False,Sample Customer Group B
+SYN-ON-vendor,Sample Vendor Payments,Synthetic,Flow,Onshore,-119.7,2027-01-04,False,False,Sample Vendor Batch
+SYN-ON-taxes,Sample Tax Payment,Synthetic,Flow,Onshore,-21.5,2027-01-04,False,False,Sample Tax Authority
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-118.2,2027-01-04,False,False,
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,20.9,2027-01-04,False,False,Sample Internal Transfer
+SYN-OFF-ma,Sample Licensing Receipt,Synthetic,Flow,Offshore,34.7,2027-01-04,False,False,Sample Licensee
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-5.4,2027-01-04,False,False,
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,144.8,2027-01-05,False,False,Sample Customer Group A
+SYN-OFF-collections,Sample Customer Collections,Synthetic,Flow,Offshore,34.9,2027-01-05,False,False,Sample Customer Group B
+SYN-OFF-vendor,Sample Vendor Payments,Synthetic,Flow,Offshore,-56.7,2027-01-05,False,False,
+SYN-ON-payroll,Sample Payroll & Benefits,Synthetic,Flow,Onshore,-69.7,2027-01-05,False,False,
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-113.9,2027-01-05,False,False,
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,23.9,2027-01-05,False,False,Sample Internal Transfer
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-30.1,2027-01-05,False,False,
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,158.3,2027-01-06,False,False,Sample Customer Group A
+SYN-ON-vendor,Sample Vendor Payments,Synthetic,Flow,Onshore,-130.9,2027-01-06,False,False,Sample Vendor Batch
+SYN-ON-taxes,Sample Tax Payment,Synthetic,Flow,Onshore,-53.8,2027-01-06,False,False,Sample Tax Authority
+SYN-OFF-taxes,Sample Tax Refund,Synthetic,Flow,Offshore,21.9,2027-01-06,False,False,Sample Tax Authority
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-51.4,2027-01-06,False,False,
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-14.2,2027-01-06,False,False,
+SYN-OFF-collections,Sample Customer Collections,Synthetic,Flow,Offshore,25.6,2027-01-07,False,False,Sample Customer Group B
+SYN-OFF-vendor,Sample Vendor Payments,Synthetic,Flow,Offshore,-23.1,2027-01-07,False,False,
+SYN-ON-payroll,Sample Payroll & Benefits,Synthetic,Flow,Onshore,-63.4,2027-01-07,False,False,
+SYN-OFF-taxes,Sample Tax Refund,Synthetic,Flow,Offshore,25.7,2027-01-07,False,False,Sample Tax Authority
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,33.9,2027-01-07,False,False,Sample Internal Transfer
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-33.6,2027-01-07,False,False,
+SYN-OFF-collections,Sample Customer Collections,Synthetic,Flow,Offshore,74.3,2027-01-08,False,False,Sample Customer Group B
+SYN-ON-vendor,Sample Vendor Payments,Synthetic,Flow,Onshore,-134.9,2027-01-08,False,False,Sample Vendor Batch
+SYN-OFF-vendor,Sample Vendor Payments,Synthetic,Flow,Offshore,-38.9,2027-01-08,False,False,
+SYN-ON-payroll,Sample Payroll & Benefits,Synthetic,Flow,Onshore,-45.2,2027-01-08,False,False,
+SYN-ON-taxes,Sample Tax Payment,Synthetic,Flow,Onshore,-54.2,2027-01-08,False,False,Sample Tax Authority
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-196.4,2027-01-08,False,False,
+SYN-ON-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Onshore,-52.1,2027-01-08,False,False,Sample Internal Transfer
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,34.0,2027-01-08,False,False,Sample Internal Transfer
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-9.9,2027-01-08,False,False,
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,35.6,2027-01-11,False,False,Sample Customer Group A
+SYN-ON-vendor,Sample Vendor Payments,Synthetic,Flow,Onshore,-103.8,2027-01-11,False,False,Sample Vendor Batch
+SYN-OFF-vendor,Sample Vendor Payments,Synthetic,Flow,Offshore,-60.0,2027-01-11,False,False,
+SYN-ON-taxes,Sample Tax Payment,Synthetic,Flow,Onshore,-42.1,2027-01-11,False,False,Sample Tax Authority
+SYN-OFF-taxes,Sample Tax Refund,Synthetic,Flow,Offshore,24.1,2027-01-11,False,False,Sample Tax Authority
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-85.5,2027-01-11,False,False,
+SYN-ON-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Onshore,-75.7,2027-01-11,False,False,Sample Internal Transfer
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,77.3,2027-01-11,False,False,Sample Internal Transfer
+SYN-OFF-ma,Sample Licensing Receipt,Synthetic,Flow,Offshore,54.5,2027-01-11,False,False,Sample Licensee
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-28.7,2027-01-11,False,False,
+SYN-OFF-collections,Sample Customer Collections,Synthetic,Flow,Offshore,74.6,2027-01-12,False,False,Sample Customer Group B
+SYN-ON-vendor,Sample Vendor Payments,Synthetic,Flow,Onshore,-94.0,2027-01-12,False,False,Sample Vendor Batch
+SYN-ON-taxes,Sample Tax Payment,Synthetic,Flow,Onshore,-49.6,2027-01-12,False,False,Sample Tax Authority
+SYN-OFF-ma,Sample Licensing Receipt,Synthetic,Flow,Offshore,22.0,2027-01-12,False,False,Sample Licensee
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,152.1,2027-01-13,False,False,Sample Customer Group A
+SYN-ON-vendor,Sample Vendor Payments,Synthetic,Flow,Onshore,-94.2,2027-01-13,False,False,Sample Vendor Batch
+SYN-OFF-taxes,Sample Tax Refund,Synthetic,Flow,Offshore,9.1,2027-01-13,False,False,Sample Tax Authority
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,54.6,2027-01-13,False,False,Sample Internal Transfer
+SYN-OFF-ma,Sample Licensing Receipt,Synthetic,Flow,Offshore,38.2,2027-01-13,False,False,Sample Licensee
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-24.2,2027-01-13,False,False,
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,150.6,2027-01-14,False,False,Sample Customer Group A
+SYN-ON-vendor,Sample Vendor Payments,Synthetic,Flow,Onshore,-73.5,2027-01-14,False,False,Sample Vendor Batch
+SYN-OFF-vendor,Sample Vendor Payments,Synthetic,Flow,Offshore,-15.5,2027-01-14,False,False,
+SYN-OFF-taxes,Sample Tax Refund,Synthetic,Flow,Offshore,8.9,2027-01-14,False,False,Sample Tax Authority
+SYN-ON-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Onshore,-42.9,2027-01-14,False,False,Sample Internal Transfer
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,14.5,2027-01-14,False,False,Sample Internal Transfer
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-23.4,2027-01-14,False,False,
+SYN-ON-collections,Sample Customer Collections,Synthetic,Flow,Onshore,27.0,2027-01-15,False,False,Sample Customer Group A
+SYN-ON-vendor,Sample Vendor Payments,Synthetic,Flow,Onshore,-127.9,2027-01-15,False,False,Sample Vendor Batch
+SYN-OFF-vendor,Sample Vendor Payments,Synthetic,Flow,Offshore,-40.3,2027-01-15,False,False,
+SYN-ON-dividends,Sample Dividend,Synthetic,Flow,Onshore,-58.9,2027-01-15,False,False,
+SYN-ON-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Onshore,-27.0,2027-01-15,False,False,Sample Internal Transfer
+SYN-OFF-intercompany,Sample Intercompany Transfer,Synthetic,Flow,Offshore,53.2,2027-01-15,False,False,Sample Internal Transfer
+SYN-ON-capex,Sample CapEx Payment,Synthetic,Flow,Onshore,-17.1,2027-01-15,False,False,

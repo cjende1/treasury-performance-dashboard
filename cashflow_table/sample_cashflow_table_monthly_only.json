@@ -1,0 +1,392 @@
+{
+  "schema": "cashflow_table.v1",
+  "meta": {
+    "title": "Cash Flow: Past Week and Week Ahead",
+    "as_of": "2026-12-18",
+    "unit": "USD millions",
+    "synthetic": true,
+    "entity_labels": {
+      "Consolidated": "Consolidated",
+      "Onshore": "Onshore (SYN-A)",
+      "Offshore": "Offshore (SYN-B)"
+    },
+    "account_labels": {
+      "4ZT2": "Onshore (SYN-A)",
+      "4ZTI": "Offshore (SYN-B)"
+    },
+    "past_window": {
+      "start": "2026-12-11",
+      "end": "2026-12-17",
+      "days": 7
+    },
+    "ahead_window": {
+      "start": "2026-12-18",
+      "end": "2026-12-31",
+      "days": 14
+    },
+    "top_n_in": 5,
+    "top_n_out": 5,
+    "min_amount": 0.0,
+    "sources": {
+      "past_week": {
+        "name": "Daily Master",
+        "layout": "transactions",
+        "last_actual_date": "2026-12-17"
+      },
+      "week_ahead": {
+        "name": "Cash forecast (daily detail)",
+        "source": null,
+        "cycle": "Dec 2026 Cycle (synthetic)",
+        "granularity": null
+      }
+    },
+    "placement": "full_width_below_two_stage_waterfall_row"
+  },
+  "scopes": {
+    "combined": {
+      "past_week": {
+        "available": true,
+        "note": null,
+        "detail_kind": "line",
+        "inflows": [
+          {
+            "date": "2026-12-17",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 141.8,
+            "detail": "Sample Customer Collections",
+            "line_key": null,
+            "label": "Sample Customer Collections"
+          },
+          {
+            "date": "2026-12-11",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 121.0,
+            "detail": "Sample Customer Collections",
+            "line_key": null,
+            "label": "Sample Customer Collections"
+          },
+          {
+            "date": "2026-12-16",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 118.8,
+            "detail": "Sample Customer Collections",
+            "line_key": null,
+            "label": "Sample Customer Collections"
+          },
+          {
+            "date": "2026-12-15",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 77.4,
+            "detail": "Sample Customer Collections",
+            "line_key": null,
+            "label": "Sample Customer Collections"
+          },
+          {
+            "date": "2026-12-11",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 44.7,
+            "detail": "Sample Tax Refund",
+            "line_key": null,
+            "label": "Sample Tax Refund"
+          }
+        ],
+        "outflows": [
+          {
+            "date": "2026-12-16",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -192.2,
+            "detail": "Sample Dividend",
+            "line_key": null,
+            "label": "Sample Dividend"
+          },
+          {
+            "date": "2026-12-17",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -160.9,
+            "detail": "Sample Dividend",
+            "line_key": null,
+            "label": "Sample Dividend"
+          },
+          {
+            "date": "2026-12-14",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -155.8,
+            "detail": "Sample Dividend",
+            "line_key": null,
+            "label": "Sample Dividend"
+          },
+          {
+            "date": "2026-12-15",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -138.2,
+            "detail": "Sample Vendor Payments",
+            "line_key": null,
+            "label": "Sample Vendor Payments"
+          },
+          {
+            "date": "2026-12-17",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -92.7,
+            "detail": "Sample Payroll & Benefits",
+            "line_key": null,
+            "label": "Sample Payroll & Benefits"
+          }
+        ],
+        "totals": {
+          "inflows": 602.8,
+          "outflows": -1135.6,
+          "net": -532.8,
+          "inflow_count": 8,
+          "outflow_count": 15,
+          "below_threshold_count": 0
+        }
+      },
+      "week_ahead": {
+        "available": false,
+        "note": "Daily forecast detail not supplied; monthly forecast values are not spread across days.",
+        "detail_kind": "line",
+        "inflows": [],
+        "outflows": [],
+        "totals": null
+      }
+    },
+    "onshore": {
+      "past_week": {
+        "available": true,
+        "note": null,
+        "detail_kind": "line",
+        "inflows": [
+          {
+            "date": "2026-12-17",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 141.8,
+            "detail": "Sample Customer Collections",
+            "line_key": null,
+            "label": "Sample Customer Collections"
+          },
+          {
+            "date": "2026-12-11",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 121.0,
+            "detail": "Sample Customer Collections",
+            "line_key": null,
+            "label": "Sample Customer Collections"
+          },
+          {
+            "date": "2026-12-15",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Inflow",
+            "amount": 77.4,
+            "detail": "Sample Customer Collections",
+            "line_key": null,
+            "label": "Sample Customer Collections"
+          }
+        ],
+        "outflows": [
+          {
+            "date": "2026-12-16",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -192.2,
+            "detail": "Sample Dividend",
+            "line_key": null,
+            "label": "Sample Dividend"
+          },
+          {
+            "date": "2026-12-17",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -160.9,
+            "detail": "Sample Dividend",
+            "line_key": null,
+            "label": "Sample Dividend"
+          },
+          {
+            "date": "2026-12-14",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -155.8,
+            "detail": "Sample Dividend",
+            "line_key": null,
+            "label": "Sample Dividend"
+          },
+          {
+            "date": "2026-12-15",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -138.2,
+            "detail": "Sample Vendor Payments",
+            "line_key": null,
+            "label": "Sample Vendor Payments"
+          },
+          {
+            "date": "2026-12-17",
+            "account": "4ZT2",
+            "entity": "Onshore",
+            "flow_type": "Outflow",
+            "amount": -92.7,
+            "detail": "Sample Payroll & Benefits",
+            "line_key": null,
+            "label": "Sample Payroll & Benefits"
+          }
+        ],
+        "totals": {
+          "inflows": 340.2,
+          "outflows": -1049.5,
+          "net": -709.3,
+          "inflow_count": 3,
+          "outflow_count": 13,
+          "below_threshold_count": 0
+        }
+      },
+      "week_ahead": {
+        "available": false,
+        "note": "Daily forecast detail not supplied; monthly forecast values are not spread across days.",
+        "detail_kind": "line",
+        "inflows": [],
+        "outflows": [],
+        "totals": null
+      }
+    },
+    "offshore": {
+      "past_week": {
+        "available": true,
+        "note": null,
+        "detail_kind": "line",
+        "inflows": [
+          {
+            "date": "2026-12-16",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 118.8,
+            "detail": "Sample Customer Collections",
+            "line_key": null,
+            "label": "Sample Customer Collections"
+          },
+          {
+            "date": "2026-12-16",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 66.4,
+            "detail": "Sample Intercompany Transfer",
+            "line_key": null,
+            "label": "Sample Intercompany Transfer"
+          },
+          {
+            "date": "2026-12-11",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 44.7,
+            "detail": "Sample Tax Refund",
+            "line_key": null,
+            "label": "Sample Tax Refund"
+          },
+          {
+            "date": "2026-12-14",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 44.2,
+            "detail": "Sample Tax Refund",
+            "line_key": null,
+            "label": "Sample Tax Refund"
+          },
+          {
+            "date": "2026-12-14",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Inflow",
+            "amount": 34.5,
+            "detail": "Sample Customer Collections",
+            "line_key": null,
+            "label": "Sample Customer Collections"
+          }
+        ],
+        "outflows": [
+          {
+            "date": "2026-12-15",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Outflow",
+            "amount": -58.5,
+            "detail": "Sample Vendor Payments",
+            "line_key": null,
+            "label": "Sample Vendor Payments"
+          },
+          {
+            "date": "2026-12-14",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Outflow",
+            "amount": -41.9,
+            "detail": "Sample Vendor Payments",
+            "line_key": null,
+            "label": "Sample Vendor Payments"
+          },
+          {
+            "date": "2026-12-17",
+            "account": "4ZTI",
+            "entity": "Offshore",
+            "flow_type": "Outflow",
+            "amount": -30.3,
+            "detail": "Sample Vendor Payments",
+            "line_key": null,
+            "label": "Sample Vendor Payments"
+          }
+        ],
+        "totals": {
+          "inflows": 329.0,
+          "outflows": -130.7,
+          "net": 198.3,
+          "inflow_count": 6,
+          "outflow_count": 3,
+          "below_threshold_count": 0
+        }
+      },
+      "week_ahead": {
+        "available": false,
+        "note": "Daily forecast detail not supplied; monthly forecast values are not spread across days.",
+        "detail_kind": "line",
+        "inflows": [],
+        "outflows": [],
+        "totals": null
+      }
+    }
+  },
+  "warnings": [
+    "Forecast payload has monthly values only (no daily_flows); Week Ahead needs daily detail"
+  ],
+  "footnotes": []
+}

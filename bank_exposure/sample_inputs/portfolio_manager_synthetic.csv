@@ -1,0 +1,24 @@
+Account Code,Issuer,Name,Ticker,Maturity,Price,Position,MV(N),Maturity (Days From Today),Last Trade Date,M-Mkt Short Moody's Rating,Moody's Outlook Rating,M-Mkt Program S&P Rating,FullPCname,S&P Rating Outlook,Industry Group,Ask Yield Value,Industry Subgroup
+4ZT2,syn bank a,synbka 01/15/27 CP,SYNBKA,01/15/27,4.10,60000,59810,28,12/17/26,P-1,STABLE,A-1,Synthetic Bank A,STABLE,Banks,4.12,Superregional Banks
+4ZT2,syn bank b,synbkb 02/10/27 CP,SYNBKB,02/10/27,4.15,45000,44720,54,12/16/26,P-1,STABLE,A-1+,Synthetic Bank B,STABLE,Banks,4.17,Money Center Banks
+4ZT2,syn industrials,syncorp1 01/29/27 CP,SYNCORP1,01/29/27,4.05,40000,39860,42,12/15/26,P-1,STABLE,A-1,Synthetic Industrials,STABLE,Electronics,4.07,Instruments-Controls
+4ZT2,syn consumer,syncorp2 03/05/27 CP,SYNCORP2,03/05/27,4.08,30000,29810,77,12/14/26,P-2,STABLE,A-2,Synthetic Consumer,STABLE,Consumer Products,4.10,Household Products
+4ZT2,syn agency,synagy 01/22/27 CP,SYNAGY,01/22/27,3.98,35000,34910,35,12/17/26,P-1,STABLE,A-1+,Synthetic Development Bank,STABLE,Supranational,4.00,Supranational
+4ZT2,syn unknown,synunk 02/19/27 CP,SYNUNK,02/19/27,4.20,15000,14920,63,12/17/26,,,(blank),,,
+4ZT2,sweep,Sweep,,,-,23200000,23200000,,12/18/26,,,,Sweep,,,Money Market Fund,4.10,
+4ZT2,blackrock,BlackRock MMF,,,1,250000,250000,,12/18/26,,,,BlackRock,,,Money Market Fund,4.04,
+4ZT2,fidelity,Fidelity MMF,,,1,31000000,31000000,,12/18/26,,,,Fidelity,,,Money Market Fund,4.08,
+4ZT2,morgan stanley,Morgan Stanley MMF,,,1,26500000,26500000,,12/18/26,,,,Morgan Stanley,,,Money Market Fund,4.09,
+4ZT2,goldman sachs,Goldman Sachs MMF,,,1,33300000,33300000,,12/18/26,,,,Goldman Sachs,,,Money Market Fund,4.05,
+4ZTI,syn bank c,synbkc 01/08/27 CP,SYNBKC,01/08/27,4.18,90000,89760,21,12/17/26,P-1,STABLE,A-1,Synthetic Bank C,STABLE,Banks,4.20,Diversified Banks
+4ZTI,syn bank d,synbkd 02/26/27 CP,SYNBKD,02/26/27,4.22,70000,69610,70,12/16/26,P-1,NEG,A-1,Synthetic Bank D,STABLE,Banks,4.24,Regional Banks
+4ZTI,syn bank e,synbke 03/19/27 CP,SYNBKE,03/19/27,4.25,50000,49620,91,12/15/26,P-1,STABLE,A-1,Synthetic Bank E,STABLE,Banks,4.27,Commercial Banks
+4ZTI,syn auto fin,synauto 01/20/27 CP,SYNAUTO,01/20/27,4.12,55000,54830,33,12/17/26,P-1,STABLE,A-1,Synthetic Auto Finance,STABLE,Automotive,4.14,Auto Manufacturers
+4ZTI,syn div fin,synfin 02/05/27 CP,SYNFIN,02/05/27,4.16,23200,23100,49,12/16/26,P-2,STABLE,A-1,Synthetic Diversified Finance,STABLE,Diversified Finan Serv,4.18,Finance-Other Services
+4ZTI,syn sovereign,synsov 01/27/27 CP,SYNSOV,01/27/27,3.95,45000,44890,40,12/17/26,P-1,STABLE,A-1+,Synthetic Sovereign,STABLE,Sovereign,3.97,Sovereign
+4ZTI,syn industrials,syncorp1 03/12/27 CP,SYNCORP1,03/12/27,4.07,25000,24830,84,12/14/26,P-1,STABLE,A-1,Synthetic Industrials,STABLE,Electronics,4.09,Instruments-Controls
+4ZTI,sweep,Sweep,,,-,9000000,9000000,,12/18/26,,,,Sweep,,,Money Market Fund,4.24,
+4ZT1,ssb direct,SSB DIR,,,-,1500000000,1500000000,,12/18/26,,,,SSB Direct,,,Money Market Fund,4.29,
+4ZT1,jpm,JPM LVNAV,,,-,600000000,600000000,,12/18/26,,,,JPM,,,Money Market Fund,4.27,
+4ZT1,blackrock,BlackRock LVNAV,,,-,1400000000,1400000000,,12/18/26,,,,BlackRock,,,Money Market Fund,4.27,
+Total,,,,,,,,,,,,,,,,,,,

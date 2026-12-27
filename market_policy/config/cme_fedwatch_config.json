@@ -1,0 +1,11 @@
+{
+  "description": "Optional CME FedWatch End-of-Day API adapter (~$25/mo, OAuth2). Disabled by default.",
+  "enabled": false,
+  "auth_type": "oauth2_client_credentials",
+  "token_url": "https://auth.cmegroup.com/as/token.oauth2",
+  "api_base_url": "https://markets.api.cmegroup.com/fedwatch/v1",
+  "client_id_env": "CME_FEDWATCH_CLIENT_ID",
+  "client_secret_env": "CME_FEDWATCH_CLIENT_SECRET",
+  "timeout_seconds": 15,
+  "notes": "Set enabled=true and populate environment variables to pull daily EOD probabilities from CME FedWatch API."
+}

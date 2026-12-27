@@ -1,0 +1,21 @@
+match,classification,category,note
+AGENCE CENTRALE DES ORGANISMES DE SECURITE SOCIALE,non_bank,agency,French social security agency (ACOSS/URSSAF)
+NRW BANK,non_bank,development_bank,German state development bank (NRW.BANK)
+CAISSE DES DEPOTS ET CONSIGNATIONS,non_bank,sovereign_backed,French public financial institution
+ASIAN DEVELOPMENT BANK,non_bank,supranational,Multilateral development bank
+KFW,non_bank,development_bank,German federal development bank
+BNG BANK,non_bank,development_bank,Dutch municipal bank (public sector)
+KUNTARAHOITUS,non_bank,development_bank,Municipality Finance Plc (Finland)
+CDP FINANCIAL,non_bank,sovereign_backed,Caisse de depot et placement du Quebec subsidiary
+KOREA DEVELOPMENT BANK,non_bank,development_bank,Korean state policy bank
+INTERNATIONAL DEVELOPMENT ASSOCIATION,non_bank,supranational,World Bank Group
+LANDWIRTSCHAFTLICHE RENTENBANK,non_bank,development_bank,German agricultural development bank
+KOMMUNALBANKEN,non_bank,development_bank,Norwegian municipal funding agency (KBN)
+OESTERREICHISCHE KONTROLLBANK,non_bank,development_bank,Austrian export credit / development bank
+EXPORT DEVELOPMENT CANADA,non_bank,sovereign_backed,Canadian crown export credit agency
+KOMMUNINVEST,non_bank,development_bank,Swedish local government funding agency
+EUROFIMA,non_bank,supranational,European rail financing supranational
+TOYOTA,non_bank,corporate,Corporate captive finance (non-bank)
+ENSEMBLE INVESTMENT,non_bank,corporate,Corporate issuer
+PSP CAPITAL,non_bank,sovereign_backed,Canadian public sector pension funding vehicle
+BANK OF ENGLAND,non_bank,sovereign,Central bank

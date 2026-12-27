@@ -1,0 +1,19 @@
+field,pattern,classification,note,industry_bucket
+industry_subgroup,Money Center Banks,bank,BICS subgroup,Banks
+industry_subgroup,Superregional Banks,bank,BICS subgroup,Banks
+industry_subgroup,Regional Banks,bank,BICS subgroup,Banks
+industry_subgroup,Thrifts,bank,BICS subgroup,Banks
+industry_subgroup,Commercial Banks,bank,BICS subgroup,Banks
+industry_subgroup,Diversified Banks,bank,BICS subgroup,Banks
+industry_subgroup,Investment Banks,bank,treat as bank (edit if treasury prefers non-bank),Banks
+industry_subgroup,Custody Banks,bank,BICS subgroup,Banks
+industry_group,Banks,bank,BICS group,Banks
+industry_group,Money Market Fund,fund,fund balance - handled by look-through / fund balances,Money Market Funds
+industry_group,Sovereign,non_bank,government,Sovereign / Agency / Supranational
+industry_group,Government,non_bank,government,Sovereign / Agency / Supranational
+industry_group,Supranational,non_bank,supranational,Sovereign / Agency / Supranational
+industry_group,Agency,non_bank,agency,Sovereign / Agency / Supranational
+industry_group,Municipal,non_bank,municipal,Sovereign / Agency / Supranational
+industry_group,Diversified Finan Serv,non_bank,non-bank financials (edit per issuer via cp_issuer_map override if needed),Diversified Financials
+industry_group,Asset Backed,abcp,asset-backed CP - reported separately,Asset-Backed CP
+industry_group,ABS,abcp,asset-backed CP - reported separately,Asset-Backed CP

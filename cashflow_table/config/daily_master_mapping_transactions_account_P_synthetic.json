@@ -1,0 +1,110 @@
+{
+  "_comment": "SECONDARY adapter mapping for the Daily Master workbook (the PRIMARY input is the saved forecast snapshot, see snapshot_config.json). Layout 'transactions': live sheet 'Main', transaction list starting at row 19, B = Value_Date, I = Amount, K = Process_Status, L = Cash_Flow_Type, O = Desc. The account column is unknown and left configurable (null = not mapped; such rows are flagged). The older 'wide' and 'long' layouts are still supported. Excel is read only on the app side when openpyxl is installed. daily_master_mapping_transactions_account_P_synthetic.json is a copy with the synthetic sample's account column P mapped, for demonstration only.",
+  "sheet": "Main",
+  "layout": "auto",
+  "wide": {
+    "date_row": 1,
+    "first_date_col": "D",
+    "label_col": "A",
+    "account_col": "B",
+    "source_col": "C",
+    "first_data_row": 4,
+    "unit": "USD millions",
+    "include_labels": [],
+    "exclude_label_patterns": [
+      "issuer cap",
+      "beginning",
+      "opening",
+      "ending",
+      "closing",
+      "balance",
+      "total",
+      "subtotal",
+      "net cash",
+      "headroom",
+      "liquidity",
+      "floor",
+      "day of week"
+    ],
+    "account_label_patterns": {
+      "4ZT2": [
+        "onshore",
+        "4zt2"
+      ],
+      "4ZTI": [
+        "offshore",
+        "4zti",
+        "4zt1"
+      ]
+    },
+    "section_header_patterns": {
+      "Onshore": [
+        "onshore"
+      ],
+      "Offshore": [
+        "offshore",
+        "4zti",
+        "4zt1"
+      ]
+    },
+    "actual_flag_row_label": null
+  },
+  "long": {
+    "header_row": 1,
+    "columns": {
+      "date": "date",
+      "account": "entity",
+      "label": "Cash_Item",
+      "amount": "amount",
+      "source": null,
+      "type_of_account": "Type_of_Account",
+      "is_actual": "is_actual",
+      "is_subtotal": "is_subtotal",
+      "unique_id": "Unique_ID"
+    },
+    "unit": "USD millions",
+    "flow_type_values": [
+      "flow"
+    ],
+    "unique_id_entity_prefixes": {}
+  },
+  "account_aliases": {
+    "4ZT2": "4ZT2",
+    "4ZT1": "4ZTI",
+    "4ZTI": "4ZTI",
+    "onshore": "4ZT2",
+    "offshore": "4ZTI"
+  },
+  "transactions": {
+    "first_data_row": 19,
+    "columns": {
+      "value_date": "B",
+      "amount": "I",
+      "process_status": "K",
+      "cash_flow_type": "L",
+      "desc": "O",
+      "account": "P",
+      "unique_id": null
+    },
+    "unit": "USD millions",
+    "include_process_status": [],
+    "exclude_process_status": [],
+    "account_value_map": {}
+  },
+  "exclude_patterns": [
+    "\\bcommercial paper\\b",
+    "\\bcp\\b",
+    "\\bmoney[ -]?market(\\s+funds?)?\\b",
+    "\\bmmf\\b",
+    "\\bmmkt\\b",
+    "\\bgov(ernmen)?t\\.?\\s*(money[ -]?market|mmf|mmkt)\\b",
+    "\\blvnav\\b",
+    "\\bsweep",
+    "\\bfunds?\\s+(purchases?|redemptions?|subscriptions?|rolls?|maturit(y|ies))\\b",
+    "\\b(purchases?|redemptions?|subscriptions?|rolls?)\\s+(of\\s+|in\\s+)?(money[ -]?market\\s+)?funds?\\b",
+    "\\bmaturity\\s+of\\s+(cp|commercial paper)\\b",
+    "\\b(cp|commercial paper)\\s+maturit(y|ies)\\b",
+    "\\binvestments?\\b",
+    "\\btreasury\\s+investments?\\b"
+  ]
+}

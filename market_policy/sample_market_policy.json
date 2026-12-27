@@ -1,0 +1,1888 @@
+{
+  "schema": "market_policy/v1",
+  "meta": {
+    "title": "Market & Policy \u2014 Fed Rate Path & Portfolio Rate Sensitivity",
+    "as_of": "2026-12-18",
+    "generated_at": "2026-12-27T19:45:04+00:00",
+    "source": "bloomberg_wirp",
+    "synthetic": true,
+    "entity_labels": {
+      "combined": "Combined",
+      "onshore": "Onshore (4ZT2)",
+      "offshore": "Offshore (4ZTI)"
+    },
+    "scopes": [
+      "combined",
+      "onshore",
+      "offshore"
+    ],
+    "breakeven_engine": "reference_adapter",
+    "cp_opportunity_cost_note": "CP holdings are held to maturity: mark-to-market impacts under a rate hike represent opportunity cost vs. rolling overnight, not realized accounting losses."
+  },
+  "policy": {
+    "current_rate_pct": 4.33,
+    "next_meeting": {
+      "meeting_date": "2027-01-28",
+      "implied_rate_pct": 4.28,
+      "prob_cut_pct": 22.5,
+      "prob_hold_pct": 71.0,
+      "prob_hike_pct": 6.5,
+      "implied_change_bps": -5.0,
+      "num_hikes_cuts": -0.2,
+      "days_away": 41
+    },
+    "meetings": [
+      {
+        "meeting_date": "2027-01-28",
+        "implied_rate_pct": 4.28,
+        "prob_cut_pct": 22.5,
+        "prob_hold_pct": 71.0,
+        "prob_hike_pct": 6.5,
+        "implied_change_bps": -5.0,
+        "num_hikes_cuts": -0.2,
+        "days_away": 41
+      },
+      {
+        "meeting_date": "2027-03-18",
+        "implied_rate_pct": 4.21,
+        "prob_cut_pct": 38.0,
+        "prob_hold_pct": 54.5,
+        "prob_hike_pct": 7.5,
+        "implied_change_bps": -12.0,
+        "num_hikes_cuts": -0.48,
+        "days_away": 90
+      },
+      {
+        "meeting_date": "2027-05-06",
+        "implied_rate_pct": 4.13,
+        "prob_cut_pct": 52.0,
+        "prob_hold_pct": 41.0,
+        "prob_hike_pct": 7.0,
+        "implied_change_bps": -20.0,
+        "num_hikes_cuts": -0.8,
+        "days_away": 139
+      },
+      {
+        "meeting_date": "2027-06-17",
+        "implied_rate_pct": 4.04,
+        "prob_cut_pct": 64.0,
+        "prob_hold_pct": 30.5,
+        "prob_hike_pct": 5.5,
+        "implied_change_bps": -29.0,
+        "num_hikes_cuts": -1.16,
+        "days_away": 181
+      },
+      {
+        "meeting_date": "2027-07-29",
+        "implied_rate_pct": 3.96,
+        "prob_cut_pct": 71.5,
+        "prob_hold_pct": 24.0,
+        "prob_hike_pct": 4.5,
+        "implied_change_bps": -37.0,
+        "num_hikes_cuts": -1.48,
+        "days_away": 223
+      },
+      {
+        "meeting_date": "2027-09-16",
+        "implied_rate_pct": 3.88,
+        "prob_cut_pct": 76.0,
+        "prob_hold_pct": 20.0,
+        "prob_hike_pct": 4.0,
+        "implied_change_bps": -45.0,
+        "num_hikes_cuts": -1.8,
+        "days_away": 272
+      }
+    ]
+  },
+  "scopes": {
+    "combined": {
+      "portfolio_mv_usd": 4602000000.0,
+      "weighted_wam_days": 38.2,
+      "holding_count": 14,
+      "impacts": {
+        "-25bp": 1221159.74,
+        "+25bp": -1221159.74,
+        "+50bp": -2442319.46,
+        "+100bp": -4884638.89
+      },
+      "top3_sensitive": [
+        {
+          "parent": "Synthetic Pacific Banking Corp",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 2,
+          "mv_usd": 155000000.0,
+          "weighted_days": 82.2,
+          "weighted_yield_pct": 4.5284,
+          "impacts": {
+            "-25bp": 88437.5,
+            "+25bp": -88437.5,
+            "+50bp": -176875.0,
+            "+100bp": -353750.0
+          },
+          "impact_25bp": -88437.5,
+          "impact_50bp": -176875.0,
+          "impact_100bp": -353750.0,
+          "breakeven_overnight_pct": 4.726,
+          "cushion_25bp_bps": 7.3,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Northstar Financial",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 95000000.0,
+          "weighted_days": 97.0,
+          "weighted_yield_pct": 4.58,
+          "impacts": {
+            "-25bp": 63993.06,
+            "+25bp": -63993.06,
+            "+50bp": -127986.11,
+            "+100bp": -255972.22
+          },
+          "impact_25bp": -63993.06,
+          "impact_50bp": -127986.11,
+          "impact_100bp": -255972.22,
+          "breakeven_overnight_pct": 4.763,
+          "cushion_25bp_bps": 10.6,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Meridian Capital",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 85000000.0,
+          "weighted_days": 77.0,
+          "weighted_yield_pct": 4.51,
+          "impacts": {
+            "-25bp": 45451.39,
+            "+25bp": -45451.39,
+            "+50bp": -90902.78,
+            "+100bp": -181805.56
+          },
+          "impact_25bp": -45451.39,
+          "impact_50bp": -90902.78,
+          "impact_100bp": -181805.56,
+          "breakeven_overnight_pct": 4.715,
+          "cushion_25bp_bps": 6.3,
+          "is_cp": true
+        }
+      ],
+      "by_parent": [
+        {
+          "parent": "BlackRock ICS USD Liquidity",
+          "instrument_types": [
+            "LVNAV"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 880000000.0,
+          "weighted_days": 41.0,
+          "weighted_yield_pct": 4.42,
+          "impacts": {
+            "-25bp": 250555.56,
+            "+25bp": -250555.56,
+            "+50bp": -501111.11,
+            "+100bp": -1002222.22
+          },
+          "impact_25bp": -250555.56,
+          "impact_50bp": -501111.11,
+          "impact_100bp": -1002222.22,
+          "breakeven_overnight_pct": 4.42,
+          "cushion_25bp_bps": 9.0,
+          "is_cp": false
+        },
+        {
+          "parent": "State Street USD Liquidity",
+          "instrument_types": [
+            "LVNAV"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 760000000.0,
+          "weighted_days": 38.0,
+          "weighted_yield_pct": 4.4,
+          "impacts": {
+            "-25bp": 200555.56,
+            "+25bp": -200555.56,
+            "+50bp": -401111.11,
+            "+100bp": -802222.22
+          },
+          "impact_25bp": -200555.56,
+          "impact_50bp": -401111.11,
+          "impact_100bp": -802222.22,
+          "breakeven_overnight_pct": 4.4,
+          "cushion_25bp_bps": 7.0,
+          "is_cp": false
+        },
+        {
+          "parent": "Synthetic Govt MMF Alpha",
+          "instrument_types": [
+            "MMF"
+          ],
+          "accounts": [
+            "4ZT2"
+          ],
+          "holding_count": 1,
+          "mv_usd": 920000000.0,
+          "weighted_days": 28.0,
+          "weighted_yield_pct": 4.34,
+          "impacts": {
+            "-25bp": 178888.89,
+            "+25bp": -178888.89,
+            "+50bp": -357777.78,
+            "+100bp": -715555.56
+          },
+          "impact_25bp": -178888.89,
+          "impact_50bp": -357777.78,
+          "impact_100bp": -715555.56,
+          "breakeven_overnight_pct": 4.34,
+          "cushion_25bp_bps": 1.0,
+          "is_cp": false
+        },
+        {
+          "parent": "JPM USD Liquidity",
+          "instrument_types": [
+            "LVNAV"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 690000000.0,
+          "weighted_days": 35.0,
+          "weighted_yield_pct": 4.39,
+          "impacts": {
+            "-25bp": 167708.33,
+            "+25bp": -167708.33,
+            "+50bp": -335416.67,
+            "+100bp": -670833.33
+          },
+          "impact_25bp": -167708.33,
+          "impact_50bp": -335416.67,
+          "impact_100bp": -670833.33,
+          "breakeven_overnight_pct": 4.39,
+          "cushion_25bp_bps": 6.0,
+          "is_cp": false
+        },
+        {
+          "parent": "Synthetic Govt MMF Beta",
+          "instrument_types": [
+            "MMF"
+          ],
+          "accounts": [
+            "4ZT2"
+          ],
+          "holding_count": 1,
+          "mv_usd": 680000000.0,
+          "weighted_days": 24.0,
+          "weighted_yield_pct": 4.33,
+          "impacts": {
+            "-25bp": 113333.33,
+            "+25bp": -113333.33,
+            "+50bp": -226666.67,
+            "+100bp": -453333.33
+          },
+          "impact_25bp": -113333.33,
+          "impact_50bp": -226666.67,
+          "impact_100bp": -453333.33,
+          "breakeven_overnight_pct": 4.33,
+          "cushion_25bp_bps": 0.0,
+          "is_cp": false
+        },
+        {
+          "parent": "Synthetic Pacific Banking Corp",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 2,
+          "mv_usd": 155000000.0,
+          "weighted_days": 82.2,
+          "weighted_yield_pct": 4.5284,
+          "impacts": {
+            "-25bp": 88437.5,
+            "+25bp": -88437.5,
+            "+50bp": -176875.0,
+            "+100bp": -353750.0
+          },
+          "impact_25bp": -88437.5,
+          "impact_50bp": -176875.0,
+          "impact_100bp": -353750.0,
+          "breakeven_overnight_pct": 4.726,
+          "cushion_25bp_bps": 7.3,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Northstar Financial",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 95000000.0,
+          "weighted_days": 97.0,
+          "weighted_yield_pct": 4.58,
+          "impacts": {
+            "-25bp": 63993.06,
+            "+25bp": -63993.06,
+            "+50bp": -127986.11,
+            "+100bp": -255972.22
+          },
+          "impact_25bp": -63993.06,
+          "impact_50bp": -127986.11,
+          "impact_100bp": -255972.22,
+          "breakeven_overnight_pct": 4.763,
+          "cushion_25bp_bps": 10.6,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Meridian Capital",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 85000000.0,
+          "weighted_days": 77.0,
+          "weighted_yield_pct": 4.51,
+          "impacts": {
+            "-25bp": 45451.39,
+            "+25bp": -45451.39,
+            "+50bp": -90902.78,
+            "+100bp": -181805.56
+          },
+          "impact_25bp": -45451.39,
+          "impact_50bp": -90902.78,
+          "impact_100bp": -181805.56,
+          "breakeven_overnight_pct": 4.715,
+          "cushion_25bp_bps": 6.3,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Alpine Industrial",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 78000000.0,
+          "weighted_days": 70.0,
+          "weighted_yield_pct": 4.49,
+          "impacts": {
+            "-25bp": 37916.67,
+            "+25bp": -37916.67,
+            "+50bp": -75833.33,
+            "+100bp": -151666.67
+          },
+          "impact_25bp": -37916.67,
+          "impact_50bp": -75833.33,
+          "impact_100bp": -151666.67,
+          "breakeven_overnight_pct": 4.716,
+          "cushion_25bp_bps": 5.6,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Harbor Energy",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 64000000.0,
+          "weighted_days": 56.0,
+          "weighted_yield_pct": 4.46,
+          "impacts": {
+            "-25bp": 24888.89,
+            "+25bp": -24888.89,
+            "+50bp": -49777.78,
+            "+100bp": -99555.56
+          },
+          "impact_25bp": -24888.89,
+          "impact_50bp": -49777.78,
+          "impact_100bp": -99555.56,
+          "breakeven_overnight_pct": 4.815,
+          "cushion_25bp_bps": 6.3,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Summit Consumer",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZT2"
+          ],
+          "holding_count": 1,
+          "mv_usd": 72000000.0,
+          "weighted_days": 49.0,
+          "weighted_yield_pct": 4.44,
+          "impacts": {
+            "-25bp": 24500.0,
+            "+25bp": -24500.0,
+            "+50bp": -49000.0,
+            "+100bp": -98000.0
+          },
+          "impact_25bp": -24500.0,
+          "impact_50bp": -49000.0,
+          "impact_100bp": -98000.0,
+          "breakeven_overnight_pct": 5.004,
+          "cushion_25bp_bps": 6.9,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Crest Healthcare",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZT2"
+          ],
+          "holding_count": 1,
+          "mv_usd": 68000000.0,
+          "weighted_days": 35.0,
+          "weighted_yield_pct": 4.41,
+          "impacts": {
+            "-25bp": 16527.78,
+            "+25bp": -16527.78,
+            "+50bp": -33055.56,
+            "+100bp": -66111.11
+          },
+          "impact_25bp": -16527.78,
+          "impact_50bp": -33055.56,
+          "impact_100bp": -66111.11,
+          "breakeven_overnight_pct": 4.41,
+          "cushion_25bp_bps": 8.0,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Vanguardia Tech",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZT2"
+          ],
+          "holding_count": 1,
+          "mv_usd": 55000000.0,
+          "weighted_days": 22.0,
+          "weighted_yield_pct": 4.38,
+          "impacts": {
+            "-25bp": 8402.78,
+            "+25bp": -8402.78,
+            "+50bp": -16805.56,
+            "+100bp": -33611.11
+          },
+          "impact_25bp": -8402.78,
+          "impact_50bp": -16805.56,
+          "impact_100bp": -33611.11,
+          "breakeven_overnight_pct": 4.38,
+          "cushion_25bp_bps": 5.0,
+          "is_cp": true
+        }
+      ],
+      "holdings": [
+        {
+          "name": "BlackRock ICS USD Liquidity LVNAV",
+          "parent": "BlackRock ICS USD Liquidity",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "LVNAV",
+          "days_to_maturity": 41.0,
+          "mv_usd": 880000000.0,
+          "ask_yield_pct": 4.42,
+          "impacts": {
+            "-25bp": 250555.56,
+            "+25bp": -250555.56,
+            "+50bp": -501111.11,
+            "+100bp": -1002222.22
+          },
+          "impact_25bp": -250555.56,
+          "impact_50bp": -501111.11,
+          "impact_100bp": -1002222.22,
+          "breakeven_overnight_pct": 4.42,
+          "cushion_25bp_bps": 9.0,
+          "cushion_50bp_bps": 9.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": false
+        },
+        {
+          "name": "State Street USD Liquidity LVNAV",
+          "parent": "State Street USD Liquidity",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "LVNAV",
+          "days_to_maturity": 38.0,
+          "mv_usd": 760000000.0,
+          "ask_yield_pct": 4.4,
+          "impacts": {
+            "-25bp": 200555.56,
+            "+25bp": -200555.56,
+            "+50bp": -401111.11,
+            "+100bp": -802222.22
+          },
+          "impact_25bp": -200555.56,
+          "impact_50bp": -401111.11,
+          "impact_100bp": -802222.22,
+          "breakeven_overnight_pct": 4.4,
+          "cushion_25bp_bps": 7.0,
+          "cushion_50bp_bps": 7.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": false
+        },
+        {
+          "name": "Synthetic Govt MMF Alpha",
+          "parent": "Synthetic Govt MMF Alpha",
+          "scope": "onshore",
+          "account": "4ZT2",
+          "instrument_type": "MMF",
+          "days_to_maturity": 28.0,
+          "mv_usd": 920000000.0,
+          "ask_yield_pct": 4.34,
+          "impacts": {
+            "-25bp": 178888.89,
+            "+25bp": -178888.89,
+            "+50bp": -357777.78,
+            "+100bp": -715555.56
+          },
+          "impact_25bp": -178888.89,
+          "impact_50bp": -357777.78,
+          "impact_100bp": -715555.56,
+          "breakeven_overnight_pct": 4.34,
+          "cushion_25bp_bps": 1.0,
+          "cushion_50bp_bps": 1.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": false
+        },
+        {
+          "name": "JPM USD Liquidity LVNAV",
+          "parent": "JPM USD Liquidity",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "LVNAV",
+          "days_to_maturity": 35.0,
+          "mv_usd": 690000000.0,
+          "ask_yield_pct": 4.39,
+          "impacts": {
+            "-25bp": 167708.33,
+            "+25bp": -167708.33,
+            "+50bp": -335416.67,
+            "+100bp": -670833.33
+          },
+          "impact_25bp": -167708.33,
+          "impact_50bp": -335416.67,
+          "impact_100bp": -670833.33,
+          "breakeven_overnight_pct": 4.39,
+          "cushion_25bp_bps": 6.0,
+          "cushion_50bp_bps": 6.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": false
+        },
+        {
+          "name": "Synthetic Govt MMF Beta",
+          "parent": "Synthetic Govt MMF Beta",
+          "scope": "onshore",
+          "account": "4ZT2",
+          "instrument_type": "MMF",
+          "days_to_maturity": 24.0,
+          "mv_usd": 680000000.0,
+          "ask_yield_pct": 4.33,
+          "impacts": {
+            "-25bp": 113333.33,
+            "+25bp": -113333.33,
+            "+50bp": -226666.67,
+            "+100bp": -453333.33
+          },
+          "impact_25bp": -113333.33,
+          "impact_50bp": -226666.67,
+          "impact_100bp": -453333.33,
+          "breakeven_overnight_pct": 4.33,
+          "cushion_25bp_bps": 0.0,
+          "cushion_50bp_bps": 0.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": false
+        },
+        {
+          "name": "SYNTH CP PACIFIC 03/18/27",
+          "parent": "Synthetic Pacific Banking Corp",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "CP",
+          "days_to_maturity": 90.0,
+          "mv_usd": 110000000.0,
+          "ask_yield_pct": 4.54,
+          "impacts": {
+            "-25bp": 68750.0,
+            "+25bp": -68750.0,
+            "+50bp": -137500.0,
+            "+100bp": -275000.0
+          },
+          "impact_25bp": -68750.0,
+          "impact_50bp": -137500.0,
+          "impact_100bp": -275000.0,
+          "breakeven_overnight_pct": 4.716,
+          "cushion_25bp_bps": 7.4,
+          "cushion_50bp_bps": -6.2,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP NORTHSTAR 03/25/27",
+          "parent": "Synthetic Northstar Financial",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "CP",
+          "days_to_maturity": 97.0,
+          "mv_usd": 95000000.0,
+          "ask_yield_pct": 4.58,
+          "impacts": {
+            "-25bp": 63993.06,
+            "+25bp": -63993.06,
+            "+50bp": -127986.11,
+            "+100bp": -255972.22
+          },
+          "impact_25bp": -63993.06,
+          "impact_50bp": -127986.11,
+          "impact_100bp": -255972.22,
+          "breakeven_overnight_pct": 4.763,
+          "cushion_25bp_bps": 10.6,
+          "cushion_50bp_bps": -3.9,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP MERIDIAN 03/05/27",
+          "parent": "Synthetic Meridian Capital",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "CP",
+          "days_to_maturity": 77.0,
+          "mv_usd": 85000000.0,
+          "ask_yield_pct": 4.51,
+          "impacts": {
+            "-25bp": 45451.39,
+            "+25bp": -45451.39,
+            "+50bp": -90902.78,
+            "+100bp": -181805.56
+          },
+          "impact_25bp": -45451.39,
+          "impact_50bp": -90902.78,
+          "impact_100bp": -181805.56,
+          "breakeven_overnight_pct": 4.715,
+          "cushion_25bp_bps": 6.3,
+          "cushion_50bp_bps": -5.4,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP ALPINE 02/26/27",
+          "parent": "Synthetic Alpine Industrial",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "CP",
+          "days_to_maturity": 70.0,
+          "mv_usd": 78000000.0,
+          "ask_yield_pct": 4.49,
+          "impacts": {
+            "-25bp": 37916.67,
+            "+25bp": -37916.67,
+            "+50bp": -75833.33,
+            "+100bp": -151666.67
+          },
+          "impact_25bp": -37916.67,
+          "impact_50bp": -75833.33,
+          "impact_100bp": -151666.67,
+          "breakeven_overnight_pct": 4.716,
+          "cushion_25bp_bps": 5.6,
+          "cushion_50bp_bps": -4.7,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP HARBOR 02/12/27",
+          "parent": "Synthetic Harbor Energy",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "CP",
+          "days_to_maturity": 56.0,
+          "mv_usd": 64000000.0,
+          "ask_yield_pct": 4.46,
+          "impacts": {
+            "-25bp": 24888.89,
+            "+25bp": -24888.89,
+            "+50bp": -49777.78,
+            "+100bp": -99555.56
+          },
+          "impact_25bp": -24888.89,
+          "impact_50bp": -49777.78,
+          "impact_100bp": -99555.56,
+          "breakeven_overnight_pct": 4.815,
+          "cushion_25bp_bps": 6.3,
+          "cushion_50bp_bps": -0.4,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP SUMMIT 02/05/27",
+          "parent": "Synthetic Summit Consumer",
+          "scope": "onshore",
+          "account": "4ZT2",
+          "instrument_type": "CP",
+          "days_to_maturity": 49.0,
+          "mv_usd": 72000000.0,
+          "ask_yield_pct": 4.44,
+          "impacts": {
+            "-25bp": 24500.0,
+            "+25bp": -24500.0,
+            "+50bp": -49000.0,
+            "+100bp": -98000.0
+          },
+          "impact_25bp": -24500.0,
+          "impact_50bp": -49000.0,
+          "impact_100bp": -98000.0,
+          "breakeven_overnight_pct": 5.004,
+          "cushion_25bp_bps": 6.9,
+          "cushion_50bp_bps": 2.8,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP PACIFIC 02/19/27",
+          "parent": "Synthetic Pacific Banking Corp",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "CP",
+          "days_to_maturity": 63.0,
+          "mv_usd": 45000000.0,
+          "ask_yield_pct": 4.5,
+          "impacts": {
+            "-25bp": 19687.5,
+            "+25bp": -19687.5,
+            "+50bp": -39375.0,
+            "+100bp": -78750.0
+          },
+          "impact_25bp": -19687.5,
+          "impact_50bp": -39375.0,
+          "impact_100bp": -78750.0,
+          "breakeven_overnight_pct": 4.817,
+          "cushion_25bp_bps": 8.3,
+          "cushion_50bp_bps": -0.5,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP CREST 01/22/27",
+          "parent": "Synthetic Crest Healthcare",
+          "scope": "onshore",
+          "account": "4ZT2",
+          "instrument_type": "CP",
+          "days_to_maturity": 35.0,
+          "mv_usd": 68000000.0,
+          "ask_yield_pct": 4.41,
+          "impacts": {
+            "-25bp": 16527.78,
+            "+25bp": -16527.78,
+            "+50bp": -33055.56,
+            "+100bp": -66111.11
+          },
+          "impact_25bp": -16527.78,
+          "impact_50bp": -33055.56,
+          "impact_100bp": -66111.11,
+          "breakeven_overnight_pct": 4.41,
+          "cushion_25bp_bps": 8.0,
+          "cushion_50bp_bps": 8.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP VANGUARDIA 01/09/27",
+          "parent": "Synthetic Vanguardia Tech",
+          "scope": "onshore",
+          "account": "4ZT2",
+          "instrument_type": "CP",
+          "days_to_maturity": 22.0,
+          "mv_usd": 55000000.0,
+          "ask_yield_pct": 4.38,
+          "impacts": {
+            "-25bp": 8402.78,
+            "+25bp": -8402.78,
+            "+50bp": -16805.56,
+            "+100bp": -33611.11
+          },
+          "impact_25bp": -8402.78,
+          "impact_50bp": -16805.56,
+          "impact_100bp": -33611.11,
+          "breakeven_overnight_pct": 4.38,
+          "cushion_25bp_bps": 5.0,
+          "cushion_50bp_bps": 5.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        }
+      ],
+      "lvnav_nav_drift": [
+        {
+          "name": "BlackRock ICS USD Liquidity LVNAV",
+          "account": "4ZTI",
+          "mv_usd": 880000000.0,
+          "wam_days": 41.0,
+          "nav_drift_25bp_bps": -2.85,
+          "nav_drift_50bp_bps": -5.69,
+          "nav_drift_100bp_bps": -11.39,
+          "impact_25bp": -250555.56,
+          "impact_50bp": -501111.11,
+          "impact_100bp": -1002222.22
+        },
+        {
+          "name": "State Street USD Liquidity LVNAV",
+          "account": "4ZTI",
+          "mv_usd": 760000000.0,
+          "wam_days": 38.0,
+          "nav_drift_25bp_bps": -2.64,
+          "nav_drift_50bp_bps": -5.28,
+          "nav_drift_100bp_bps": -10.56,
+          "impact_25bp": -200555.56,
+          "impact_50bp": -401111.11,
+          "impact_100bp": -802222.22
+        },
+        {
+          "name": "JPM USD Liquidity LVNAV",
+          "account": "4ZTI",
+          "mv_usd": 690000000.0,
+          "wam_days": 35.0,
+          "nav_drift_25bp_bps": -2.43,
+          "nav_drift_50bp_bps": -4.86,
+          "nav_drift_100bp_bps": -9.72,
+          "impact_25bp": -167708.33,
+          "impact_50bp": -335416.67,
+          "impact_100bp": -670833.33
+        }
+      ]
+    },
+    "onshore": {
+      "portfolio_mv_usd": 1795000000.0,
+      "weighted_wam_days": 27.4,
+      "holding_count": 5,
+      "impacts": {
+        "-25bp": 341652.78,
+        "+25bp": -341652.78,
+        "+50bp": -683305.57,
+        "+100bp": -1366611.11
+      },
+      "top3_sensitive": [
+        {
+          "parent": "Synthetic Summit Consumer",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZT2"
+          ],
+          "holding_count": 1,
+          "mv_usd": 72000000.0,
+          "weighted_days": 49.0,
+          "weighted_yield_pct": 4.44,
+          "impacts": {
+            "-25bp": 24500.0,
+            "+25bp": -24500.0,
+            "+50bp": -49000.0,
+            "+100bp": -98000.0
+          },
+          "impact_25bp": -24500.0,
+          "impact_50bp": -49000.0,
+          "impact_100bp": -98000.0,
+          "breakeven_overnight_pct": 5.004,
+          "cushion_25bp_bps": 6.9,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Crest Healthcare",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZT2"
+          ],
+          "holding_count": 1,
+          "mv_usd": 68000000.0,
+          "weighted_days": 35.0,
+          "weighted_yield_pct": 4.41,
+          "impacts": {
+            "-25bp": 16527.78,
+            "+25bp": -16527.78,
+            "+50bp": -33055.56,
+            "+100bp": -66111.11
+          },
+          "impact_25bp": -16527.78,
+          "impact_50bp": -33055.56,
+          "impact_100bp": -66111.11,
+          "breakeven_overnight_pct": 4.41,
+          "cushion_25bp_bps": 8.0,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Vanguardia Tech",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZT2"
+          ],
+          "holding_count": 1,
+          "mv_usd": 55000000.0,
+          "weighted_days": 22.0,
+          "weighted_yield_pct": 4.38,
+          "impacts": {
+            "-25bp": 8402.78,
+            "+25bp": -8402.78,
+            "+50bp": -16805.56,
+            "+100bp": -33611.11
+          },
+          "impact_25bp": -8402.78,
+          "impact_50bp": -16805.56,
+          "impact_100bp": -33611.11,
+          "breakeven_overnight_pct": 4.38,
+          "cushion_25bp_bps": 5.0,
+          "is_cp": true
+        }
+      ],
+      "by_parent": [
+        {
+          "parent": "Synthetic Govt MMF Alpha",
+          "instrument_types": [
+            "MMF"
+          ],
+          "accounts": [
+            "4ZT2"
+          ],
+          "holding_count": 1,
+          "mv_usd": 920000000.0,
+          "weighted_days": 28.0,
+          "weighted_yield_pct": 4.34,
+          "impacts": {
+            "-25bp": 178888.89,
+            "+25bp": -178888.89,
+            "+50bp": -357777.78,
+            "+100bp": -715555.56
+          },
+          "impact_25bp": -178888.89,
+          "impact_50bp": -357777.78,
+          "impact_100bp": -715555.56,
+          "breakeven_overnight_pct": 4.34,
+          "cushion_25bp_bps": 1.0,
+          "is_cp": false
+        },
+        {
+          "parent": "Synthetic Govt MMF Beta",
+          "instrument_types": [
+            "MMF"
+          ],
+          "accounts": [
+            "4ZT2"
+          ],
+          "holding_count": 1,
+          "mv_usd": 680000000.0,
+          "weighted_days": 24.0,
+          "weighted_yield_pct": 4.33,
+          "impacts": {
+            "-25bp": 113333.33,
+            "+25bp": -113333.33,
+            "+50bp": -226666.67,
+            "+100bp": -453333.33
+          },
+          "impact_25bp": -113333.33,
+          "impact_50bp": -226666.67,
+          "impact_100bp": -453333.33,
+          "breakeven_overnight_pct": 4.33,
+          "cushion_25bp_bps": 0.0,
+          "is_cp": false
+        },
+        {
+          "parent": "Synthetic Summit Consumer",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZT2"
+          ],
+          "holding_count": 1,
+          "mv_usd": 72000000.0,
+          "weighted_days": 49.0,
+          "weighted_yield_pct": 4.44,
+          "impacts": {
+            "-25bp": 24500.0,
+            "+25bp": -24500.0,
+            "+50bp": -49000.0,
+            "+100bp": -98000.0
+          },
+          "impact_25bp": -24500.0,
+          "impact_50bp": -49000.0,
+          "impact_100bp": -98000.0,
+          "breakeven_overnight_pct": 5.004,
+          "cushion_25bp_bps": 6.9,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Crest Healthcare",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZT2"
+          ],
+          "holding_count": 1,
+          "mv_usd": 68000000.0,
+          "weighted_days": 35.0,
+          "weighted_yield_pct": 4.41,
+          "impacts": {
+            "-25bp": 16527.78,
+            "+25bp": -16527.78,
+            "+50bp": -33055.56,
+            "+100bp": -66111.11
+          },
+          "impact_25bp": -16527.78,
+          "impact_50bp": -33055.56,
+          "impact_100bp": -66111.11,
+          "breakeven_overnight_pct": 4.41,
+          "cushion_25bp_bps": 8.0,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Vanguardia Tech",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZT2"
+          ],
+          "holding_count": 1,
+          "mv_usd": 55000000.0,
+          "weighted_days": 22.0,
+          "weighted_yield_pct": 4.38,
+          "impacts": {
+            "-25bp": 8402.78,
+            "+25bp": -8402.78,
+            "+50bp": -16805.56,
+            "+100bp": -33611.11
+          },
+          "impact_25bp": -8402.78,
+          "impact_50bp": -16805.56,
+          "impact_100bp": -33611.11,
+          "breakeven_overnight_pct": 4.38,
+          "cushion_25bp_bps": 5.0,
+          "is_cp": true
+        }
+      ],
+      "holdings": [
+        {
+          "name": "Synthetic Govt MMF Alpha",
+          "parent": "Synthetic Govt MMF Alpha",
+          "scope": "onshore",
+          "account": "4ZT2",
+          "instrument_type": "MMF",
+          "days_to_maturity": 28.0,
+          "mv_usd": 920000000.0,
+          "ask_yield_pct": 4.34,
+          "impacts": {
+            "-25bp": 178888.89,
+            "+25bp": -178888.89,
+            "+50bp": -357777.78,
+            "+100bp": -715555.56
+          },
+          "impact_25bp": -178888.89,
+          "impact_50bp": -357777.78,
+          "impact_100bp": -715555.56,
+          "breakeven_overnight_pct": 4.34,
+          "cushion_25bp_bps": 1.0,
+          "cushion_50bp_bps": 1.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": false
+        },
+        {
+          "name": "Synthetic Govt MMF Beta",
+          "parent": "Synthetic Govt MMF Beta",
+          "scope": "onshore",
+          "account": "4ZT2",
+          "instrument_type": "MMF",
+          "days_to_maturity": 24.0,
+          "mv_usd": 680000000.0,
+          "ask_yield_pct": 4.33,
+          "impacts": {
+            "-25bp": 113333.33,
+            "+25bp": -113333.33,
+            "+50bp": -226666.67,
+            "+100bp": -453333.33
+          },
+          "impact_25bp": -113333.33,
+          "impact_50bp": -226666.67,
+          "impact_100bp": -453333.33,
+          "breakeven_overnight_pct": 4.33,
+          "cushion_25bp_bps": 0.0,
+          "cushion_50bp_bps": 0.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": false
+        },
+        {
+          "name": "SYNTH CP SUMMIT 02/05/27",
+          "parent": "Synthetic Summit Consumer",
+          "scope": "onshore",
+          "account": "4ZT2",
+          "instrument_type": "CP",
+          "days_to_maturity": 49.0,
+          "mv_usd": 72000000.0,
+          "ask_yield_pct": 4.44,
+          "impacts": {
+            "-25bp": 24500.0,
+            "+25bp": -24500.0,
+            "+50bp": -49000.0,
+            "+100bp": -98000.0
+          },
+          "impact_25bp": -24500.0,
+          "impact_50bp": -49000.0,
+          "impact_100bp": -98000.0,
+          "breakeven_overnight_pct": 5.004,
+          "cushion_25bp_bps": 6.9,
+          "cushion_50bp_bps": 2.8,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP CREST 01/22/27",
+          "parent": "Synthetic Crest Healthcare",
+          "scope": "onshore",
+          "account": "4ZT2",
+          "instrument_type": "CP",
+          "days_to_maturity": 35.0,
+          "mv_usd": 68000000.0,
+          "ask_yield_pct": 4.41,
+          "impacts": {
+            "-25bp": 16527.78,
+            "+25bp": -16527.78,
+            "+50bp": -33055.56,
+            "+100bp": -66111.11
+          },
+          "impact_25bp": -16527.78,
+          "impact_50bp": -33055.56,
+          "impact_100bp": -66111.11,
+          "breakeven_overnight_pct": 4.41,
+          "cushion_25bp_bps": 8.0,
+          "cushion_50bp_bps": 8.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP VANGUARDIA 01/09/27",
+          "parent": "Synthetic Vanguardia Tech",
+          "scope": "onshore",
+          "account": "4ZT2",
+          "instrument_type": "CP",
+          "days_to_maturity": 22.0,
+          "mv_usd": 55000000.0,
+          "ask_yield_pct": 4.38,
+          "impacts": {
+            "-25bp": 8402.78,
+            "+25bp": -8402.78,
+            "+50bp": -16805.56,
+            "+100bp": -33611.11
+          },
+          "impact_25bp": -8402.78,
+          "impact_50bp": -16805.56,
+          "impact_100bp": -33611.11,
+          "breakeven_overnight_pct": 4.38,
+          "cushion_25bp_bps": 5.0,
+          "cushion_50bp_bps": 5.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        }
+      ],
+      "lvnav_nav_drift": []
+    },
+    "offshore": {
+      "portfolio_mv_usd": 2807000000.0,
+      "weighted_wam_days": 45.1,
+      "holding_count": 9,
+      "impacts": {
+        "-25bp": 879506.96,
+        "+25bp": -879506.96,
+        "+50bp": -1759013.89,
+        "+100bp": -3518027.78
+      },
+      "top3_sensitive": [
+        {
+          "parent": "Synthetic Pacific Banking Corp",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 2,
+          "mv_usd": 155000000.0,
+          "weighted_days": 82.2,
+          "weighted_yield_pct": 4.5284,
+          "impacts": {
+            "-25bp": 88437.5,
+            "+25bp": -88437.5,
+            "+50bp": -176875.0,
+            "+100bp": -353750.0
+          },
+          "impact_25bp": -88437.5,
+          "impact_50bp": -176875.0,
+          "impact_100bp": -353750.0,
+          "breakeven_overnight_pct": 4.726,
+          "cushion_25bp_bps": 7.3,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Northstar Financial",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 95000000.0,
+          "weighted_days": 97.0,
+          "weighted_yield_pct": 4.58,
+          "impacts": {
+            "-25bp": 63993.06,
+            "+25bp": -63993.06,
+            "+50bp": -127986.11,
+            "+100bp": -255972.22
+          },
+          "impact_25bp": -63993.06,
+          "impact_50bp": -127986.11,
+          "impact_100bp": -255972.22,
+          "breakeven_overnight_pct": 4.763,
+          "cushion_25bp_bps": 10.6,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Meridian Capital",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 85000000.0,
+          "weighted_days": 77.0,
+          "weighted_yield_pct": 4.51,
+          "impacts": {
+            "-25bp": 45451.39,
+            "+25bp": -45451.39,
+            "+50bp": -90902.78,
+            "+100bp": -181805.56
+          },
+          "impact_25bp": -45451.39,
+          "impact_50bp": -90902.78,
+          "impact_100bp": -181805.56,
+          "breakeven_overnight_pct": 4.715,
+          "cushion_25bp_bps": 6.3,
+          "is_cp": true
+        }
+      ],
+      "by_parent": [
+        {
+          "parent": "BlackRock ICS USD Liquidity",
+          "instrument_types": [
+            "LVNAV"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 880000000.0,
+          "weighted_days": 41.0,
+          "weighted_yield_pct": 4.42,
+          "impacts": {
+            "-25bp": 250555.56,
+            "+25bp": -250555.56,
+            "+50bp": -501111.11,
+            "+100bp": -1002222.22
+          },
+          "impact_25bp": -250555.56,
+          "impact_50bp": -501111.11,
+          "impact_100bp": -1002222.22,
+          "breakeven_overnight_pct": 4.42,
+          "cushion_25bp_bps": 9.0,
+          "is_cp": false
+        },
+        {
+          "parent": "State Street USD Liquidity",
+          "instrument_types": [
+            "LVNAV"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 760000000.0,
+          "weighted_days": 38.0,
+          "weighted_yield_pct": 4.4,
+          "impacts": {
+            "-25bp": 200555.56,
+            "+25bp": -200555.56,
+            "+50bp": -401111.11,
+            "+100bp": -802222.22
+          },
+          "impact_25bp": -200555.56,
+          "impact_50bp": -401111.11,
+          "impact_100bp": -802222.22,
+          "breakeven_overnight_pct": 4.4,
+          "cushion_25bp_bps": 7.0,
+          "is_cp": false
+        },
+        {
+          "parent": "JPM USD Liquidity",
+          "instrument_types": [
+            "LVNAV"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 690000000.0,
+          "weighted_days": 35.0,
+          "weighted_yield_pct": 4.39,
+          "impacts": {
+            "-25bp": 167708.33,
+            "+25bp": -167708.33,
+            "+50bp": -335416.67,
+            "+100bp": -670833.33
+          },
+          "impact_25bp": -167708.33,
+          "impact_50bp": -335416.67,
+          "impact_100bp": -670833.33,
+          "breakeven_overnight_pct": 4.39,
+          "cushion_25bp_bps": 6.0,
+          "is_cp": false
+        },
+        {
+          "parent": "Synthetic Pacific Banking Corp",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 2,
+          "mv_usd": 155000000.0,
+          "weighted_days": 82.2,
+          "weighted_yield_pct": 4.5284,
+          "impacts": {
+            "-25bp": 88437.5,
+            "+25bp": -88437.5,
+            "+50bp": -176875.0,
+            "+100bp": -353750.0
+          },
+          "impact_25bp": -88437.5,
+          "impact_50bp": -176875.0,
+          "impact_100bp": -353750.0,
+          "breakeven_overnight_pct": 4.726,
+          "cushion_25bp_bps": 7.3,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Northstar Financial",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 95000000.0,
+          "weighted_days": 97.0,
+          "weighted_yield_pct": 4.58,
+          "impacts": {
+            "-25bp": 63993.06,
+            "+25bp": -63993.06,
+            "+50bp": -127986.11,
+            "+100bp": -255972.22
+          },
+          "impact_25bp": -63993.06,
+          "impact_50bp": -127986.11,
+          "impact_100bp": -255972.22,
+          "breakeven_overnight_pct": 4.763,
+          "cushion_25bp_bps": 10.6,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Meridian Capital",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 85000000.0,
+          "weighted_days": 77.0,
+          "weighted_yield_pct": 4.51,
+          "impacts": {
+            "-25bp": 45451.39,
+            "+25bp": -45451.39,
+            "+50bp": -90902.78,
+            "+100bp": -181805.56
+          },
+          "impact_25bp": -45451.39,
+          "impact_50bp": -90902.78,
+          "impact_100bp": -181805.56,
+          "breakeven_overnight_pct": 4.715,
+          "cushion_25bp_bps": 6.3,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Alpine Industrial",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 78000000.0,
+          "weighted_days": 70.0,
+          "weighted_yield_pct": 4.49,
+          "impacts": {
+            "-25bp": 37916.67,
+            "+25bp": -37916.67,
+            "+50bp": -75833.33,
+            "+100bp": -151666.67
+          },
+          "impact_25bp": -37916.67,
+          "impact_50bp": -75833.33,
+          "impact_100bp": -151666.67,
+          "breakeven_overnight_pct": 4.716,
+          "cushion_25bp_bps": 5.6,
+          "is_cp": true
+        },
+        {
+          "parent": "Synthetic Harbor Energy",
+          "instrument_types": [
+            "CP"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 64000000.0,
+          "weighted_days": 56.0,
+          "weighted_yield_pct": 4.46,
+          "impacts": {
+            "-25bp": 24888.89,
+            "+25bp": -24888.89,
+            "+50bp": -49777.78,
+            "+100bp": -99555.56
+          },
+          "impact_25bp": -24888.89,
+          "impact_50bp": -49777.78,
+          "impact_100bp": -99555.56,
+          "breakeven_overnight_pct": 4.815,
+          "cushion_25bp_bps": 6.3,
+          "is_cp": true
+        }
+      ],
+      "holdings": [
+        {
+          "name": "BlackRock ICS USD Liquidity LVNAV",
+          "parent": "BlackRock ICS USD Liquidity",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "LVNAV",
+          "days_to_maturity": 41.0,
+          "mv_usd": 880000000.0,
+          "ask_yield_pct": 4.42,
+          "impacts": {
+            "-25bp": 250555.56,
+            "+25bp": -250555.56,
+            "+50bp": -501111.11,
+            "+100bp": -1002222.22
+          },
+          "impact_25bp": -250555.56,
+          "impact_50bp": -501111.11,
+          "impact_100bp": -1002222.22,
+          "breakeven_overnight_pct": 4.42,
+          "cushion_25bp_bps": 9.0,
+          "cushion_50bp_bps": 9.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": false
+        },
+        {
+          "name": "State Street USD Liquidity LVNAV",
+          "parent": "State Street USD Liquidity",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "LVNAV",
+          "days_to_maturity": 38.0,
+          "mv_usd": 760000000.0,
+          "ask_yield_pct": 4.4,
+          "impacts": {
+            "-25bp": 200555.56,
+            "+25bp": -200555.56,
+            "+50bp": -401111.11,
+            "+100bp": -802222.22
+          },
+          "impact_25bp": -200555.56,
+          "impact_50bp": -401111.11,
+          "impact_100bp": -802222.22,
+          "breakeven_overnight_pct": 4.4,
+          "cushion_25bp_bps": 7.0,
+          "cushion_50bp_bps": 7.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": false
+        },
+        {
+          "name": "JPM USD Liquidity LVNAV",
+          "parent": "JPM USD Liquidity",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "LVNAV",
+          "days_to_maturity": 35.0,
+          "mv_usd": 690000000.0,
+          "ask_yield_pct": 4.39,
+          "impacts": {
+            "-25bp": 167708.33,
+            "+25bp": -167708.33,
+            "+50bp": -335416.67,
+            "+100bp": -670833.33
+          },
+          "impact_25bp": -167708.33,
+          "impact_50bp": -335416.67,
+          "impact_100bp": -670833.33,
+          "breakeven_overnight_pct": 4.39,
+          "cushion_25bp_bps": 6.0,
+          "cushion_50bp_bps": 6.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": false
+        },
+        {
+          "name": "SYNTH CP PACIFIC 03/18/27",
+          "parent": "Synthetic Pacific Banking Corp",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "CP",
+          "days_to_maturity": 90.0,
+          "mv_usd": 110000000.0,
+          "ask_yield_pct": 4.54,
+          "impacts": {
+            "-25bp": 68750.0,
+            "+25bp": -68750.0,
+            "+50bp": -137500.0,
+            "+100bp": -275000.0
+          },
+          "impact_25bp": -68750.0,
+          "impact_50bp": -137500.0,
+          "impact_100bp": -275000.0,
+          "breakeven_overnight_pct": 4.716,
+          "cushion_25bp_bps": 7.4,
+          "cushion_50bp_bps": -6.2,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP NORTHSTAR 03/25/27",
+          "parent": "Synthetic Northstar Financial",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "CP",
+          "days_to_maturity": 97.0,
+          "mv_usd": 95000000.0,
+          "ask_yield_pct": 4.58,
+          "impacts": {
+            "-25bp": 63993.06,
+            "+25bp": -63993.06,
+            "+50bp": -127986.11,
+            "+100bp": -255972.22
+          },
+          "impact_25bp": -63993.06,
+          "impact_50bp": -127986.11,
+          "impact_100bp": -255972.22,
+          "breakeven_overnight_pct": 4.763,
+          "cushion_25bp_bps": 10.6,
+          "cushion_50bp_bps": -3.9,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP MERIDIAN 03/05/27",
+          "parent": "Synthetic Meridian Capital",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "CP",
+          "days_to_maturity": 77.0,
+          "mv_usd": 85000000.0,
+          "ask_yield_pct": 4.51,
+          "impacts": {
+            "-25bp": 45451.39,
+            "+25bp": -45451.39,
+            "+50bp": -90902.78,
+            "+100bp": -181805.56
+          },
+          "impact_25bp": -45451.39,
+          "impact_50bp": -90902.78,
+          "impact_100bp": -181805.56,
+          "breakeven_overnight_pct": 4.715,
+          "cushion_25bp_bps": 6.3,
+          "cushion_50bp_bps": -5.4,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP ALPINE 02/26/27",
+          "parent": "Synthetic Alpine Industrial",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "CP",
+          "days_to_maturity": 70.0,
+          "mv_usd": 78000000.0,
+          "ask_yield_pct": 4.49,
+          "impacts": {
+            "-25bp": 37916.67,
+            "+25bp": -37916.67,
+            "+50bp": -75833.33,
+            "+100bp": -151666.67
+          },
+          "impact_25bp": -37916.67,
+          "impact_50bp": -75833.33,
+          "impact_100bp": -151666.67,
+          "breakeven_overnight_pct": 4.716,
+          "cushion_25bp_bps": 5.6,
+          "cushion_50bp_bps": -4.7,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP HARBOR 02/12/27",
+          "parent": "Synthetic Harbor Energy",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "CP",
+          "days_to_maturity": 56.0,
+          "mv_usd": 64000000.0,
+          "ask_yield_pct": 4.46,
+          "impacts": {
+            "-25bp": 24888.89,
+            "+25bp": -24888.89,
+            "+50bp": -49777.78,
+            "+100bp": -99555.56
+          },
+          "impact_25bp": -24888.89,
+          "impact_50bp": -49777.78,
+          "impact_100bp": -99555.56,
+          "breakeven_overnight_pct": 4.815,
+          "cushion_25bp_bps": 6.3,
+          "cushion_50bp_bps": -0.4,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        },
+        {
+          "name": "SYNTH CP PACIFIC 02/19/27",
+          "parent": "Synthetic Pacific Banking Corp",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "CP",
+          "days_to_maturity": 63.0,
+          "mv_usd": 45000000.0,
+          "ask_yield_pct": 4.5,
+          "impacts": {
+            "-25bp": 19687.5,
+            "+25bp": -19687.5,
+            "+50bp": -39375.0,
+            "+100bp": -78750.0
+          },
+          "impact_25bp": -19687.5,
+          "impact_50bp": -39375.0,
+          "impact_100bp": -78750.0,
+          "breakeven_overnight_pct": 4.817,
+          "cushion_25bp_bps": 8.3,
+          "cushion_50bp_bps": -0.5,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": true
+        }
+      ],
+      "lvnav_nav_drift": [
+        {
+          "name": "BlackRock ICS USD Liquidity LVNAV",
+          "account": "4ZTI",
+          "mv_usd": 880000000.0,
+          "wam_days": 41.0,
+          "nav_drift_25bp_bps": -2.85,
+          "nav_drift_50bp_bps": -5.69,
+          "nav_drift_100bp_bps": -11.39,
+          "impact_25bp": -250555.56,
+          "impact_50bp": -501111.11,
+          "impact_100bp": -1002222.22
+        },
+        {
+          "name": "State Street USD Liquidity LVNAV",
+          "account": "4ZTI",
+          "mv_usd": 760000000.0,
+          "wam_days": 38.0,
+          "nav_drift_25bp_bps": -2.64,
+          "nav_drift_50bp_bps": -5.28,
+          "nav_drift_100bp_bps": -10.56,
+          "impact_25bp": -200555.56,
+          "impact_50bp": -401111.11,
+          "impact_100bp": -802222.22
+        },
+        {
+          "name": "JPM USD Liquidity LVNAV",
+          "account": "4ZTI",
+          "mv_usd": 690000000.0,
+          "wam_days": 35.0,
+          "nav_drift_25bp_bps": -2.43,
+          "nav_drift_50bp_bps": -4.86,
+          "nav_drift_100bp_bps": -9.72,
+          "impact_25bp": -167708.33,
+          "impact_50bp": -335416.67,
+          "impact_100bp": -670833.33
+        }
+      ]
+    }
+  },
+  "strip": {
+    "combined": {
+      "next_meeting_date": "2027-01-28",
+      "days_to_fomc": 41,
+      "prob_cut_pct": 22.5,
+      "prob_hold_pct": 71.0,
+      "prob_hike_pct": 6.5,
+      "implied_rate_pct": 4.28,
+      "portfolio_impact_25bp": -1221159.74,
+      "portfolio_impact_50bp": -2442319.46,
+      "portfolio_impact_100bp": -4884638.89,
+      "top3_sensitive": [
+        {
+          "parent": "Synthetic Pacific Banking Corp",
+          "mv_usd": 155000000.0,
+          "weighted_days": 82.2,
+          "impact_25bp": -88437.5,
+          "impact_50bp": -176875.0,
+          "breakeven_overnight_pct": 4.726
+        },
+        {
+          "parent": "Synthetic Northstar Financial",
+          "mv_usd": 95000000.0,
+          "weighted_days": 97.0,
+          "impact_25bp": -63993.06,
+          "impact_50bp": -127986.11,
+          "breakeven_overnight_pct": 4.763
+        },
+        {
+          "parent": "Synthetic Meridian Capital",
+          "mv_usd": 85000000.0,
+          "weighted_days": 77.0,
+          "impact_25bp": -45451.39,
+          "impact_50bp": -90902.78,
+          "breakeven_overnight_pct": 4.715
+        }
+      ]
+    },
+    "onshore": {
+      "next_meeting_date": "2027-01-28",
+      "days_to_fomc": 41,
+      "prob_cut_pct": 22.5,
+      "prob_hold_pct": 71.0,
+      "prob_hike_pct": 6.5,
+      "implied_rate_pct": 4.28,
+      "portfolio_impact_25bp": -341652.78,
+      "portfolio_impact_50bp": -683305.57,
+      "portfolio_impact_100bp": -1366611.11,
+      "top3_sensitive": [
+        {
+          "parent": "Synthetic Summit Consumer",
+          "mv_usd": 72000000.0,
+          "weighted_days": 49.0,
+          "impact_25bp": -24500.0,
+          "impact_50bp": -49000.0,
+          "breakeven_overnight_pct": 5.004
+        },
+        {
+          "parent": "Synthetic Crest Healthcare",
+          "mv_usd": 68000000.0,
+          "weighted_days": 35.0,
+          "impact_25bp": -16527.78,
+          "impact_50bp": -33055.56,
+          "breakeven_overnight_pct": 4.41
+        },
+        {
+          "parent": "Synthetic Vanguardia Tech",
+          "mv_usd": 55000000.0,
+          "weighted_days": 22.0,
+          "impact_25bp": -8402.78,
+          "impact_50bp": -16805.56,
+          "breakeven_overnight_pct": 4.38
+        }
+      ]
+    },
+    "offshore": {
+      "next_meeting_date": "2027-01-28",
+      "days_to_fomc": 41,
+      "prob_cut_pct": 22.5,
+      "prob_hold_pct": 71.0,
+      "prob_hike_pct": 6.5,
+      "implied_rate_pct": 4.28,
+      "portfolio_impact_25bp": -879506.96,
+      "portfolio_impact_50bp": -1759013.89,
+      "portfolio_impact_100bp": -3518027.78,
+      "top3_sensitive": [
+        {
+          "parent": "Synthetic Pacific Banking Corp",
+          "mv_usd": 155000000.0,
+          "weighted_days": 82.2,
+          "impact_25bp": -88437.5,
+          "impact_50bp": -176875.0,
+          "breakeven_overnight_pct": 4.726
+        },
+        {
+          "parent": "Synthetic Northstar Financial",
+          "mv_usd": 95000000.0,
+          "weighted_days": 97.0,
+          "impact_25bp": -63993.06,
+          "impact_50bp": -127986.11,
+          "breakeven_overnight_pct": 4.763
+        },
+        {
+          "parent": "Synthetic Meridian Capital",
+          "mv_usd": 85000000.0,
+          "weighted_days": 77.0,
+          "impact_25bp": -45451.39,
+          "impact_50bp": -90902.78,
+          "breakeven_overnight_pct": 4.715
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

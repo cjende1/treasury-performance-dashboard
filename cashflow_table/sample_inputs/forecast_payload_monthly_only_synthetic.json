@@ -1,0 +1,24 @@
+{
+ "meta": {
+  "title": "Monthly Cash Flow Forecast (synthetic)",
+  "current_cycle": "Dec 2026 Cycle (synthetic)",
+  "entities": [
+   "Consolidated",
+   "Onshore",
+   "Offshore"
+  ],
+  "synthetic": true,
+  "entity_labels": {
+   "Consolidated": "Consolidated",
+   "Onshore": "Onshore (SYN-A)",
+   "Offshore": "Offshore (SYN-B)"
+  }
+ },
+ "lines": [],
+ "flow_keys": [
+  "collections",
+  "vendor"
+ ],
+ "groups": {},
+ "current": {}
+}

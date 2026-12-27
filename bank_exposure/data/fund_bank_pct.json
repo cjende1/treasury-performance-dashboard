@@ -1,0 +1,1560 @@
+{
+  "schema": "fund_bank_pct/v1",
+  "generated_at": "2026-12-27T14:34:12-05:00",
+  "notes": [
+    "Public fund data only. Percentages are % of each fund's holdings (BlackRock: amortized cost).",
+    "unsecured_bank_pct excludes repo; bank_repo_pct is reported separately.",
+    "sector_estimate funds use editable bank-share assumptions (sector_assumptions.json).",
+    "AMBIGUITY: the blotter line 'SSB DIR' (SSB Direct) may be a State Street Bank direct deposit rather than the State Street USD Liquidity LVNAV Fund. See fund_map.json -> ssb_dir_treatment."
+  ],
+  "funds": {
+    "blackrock_ics_usd": {
+      "fund_id": "blackrock_ics_usd",
+      "fund_name": "BlackRock ICS US Dollar Liquidity Fund",
+      "short_name": "BlackRock",
+      "isin": null,
+      "method": "line_level",
+      "source_url": "https://www.blackrock.com/cash/en-gb/products/349918/fund/1464253357814.ajax?fileType=csv&fileName=holdings&dataType=fund",
+      "holdings_as_of": "2026-12-24",
+      "line_count": 479,
+      "total_amortized_cost": 115456681197.0,
+      "unsecured_bank_pct": 60.1408,
+      "bank_repo_pct": 16.4044,
+      "abcp_pct": 6.0839,
+      "non_bank_pct": 17.3708,
+      "breakdown_pct": {
+        "abcp_conduit": 6.0839,
+        "agency": 1.5179,
+        "bank_cd_td": 46.4751,
+        "bank_cp": 13.6657,
+        "corporate": 0.4967,
+        "development_bank": 5.6191,
+        "repo_counterparty": 16.4044,
+        "sovereign": 1.8081,
+        "sovereign_agency_corporate": 4.242,
+        "sovereign_backed": 2.2484,
+        "supranational": 1.4385
+      },
+      "asset_type_pct": {
+        "Certificate of Deposit": 40.8823,
+        "Financial Company Commercial Paper": 24.0451,
+        "Government Agency Repurchase Agreement": 9.899,
+        "Treasury Repurchase Agreement": 6.5055,
+        "Other Commercial Paper": 6.1072,
+        "Asset Backed Commercial Paper": 6.0839,
+        "Other Instrument (Time Deposit)": 5.5929,
+        "Other Note": 0.6256,
+        "Treasury Debt": 0.2586
+      },
+      "industry_pct": {
+        "Banks": 76.5452,
+        "Sovereign / Agency / Supranational": 16.8741,
+        "Asset-Backed CP": 6.0839,
+        "Corporates": 0.4967
+      },
+      "top_issuers": [
+        {
+          "issuer": "WELLS FARGO",
+          "weight_pct": 7.9623,
+          "unsecured_bank_pct": 1.8059,
+          "bank_repo_pct": 6.1564,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 9193000000.0
+        },
+        {
+          "issuer": "ROYAL BANK OF CANADA",
+          "weight_pct": 6.2613,
+          "unsecured_bank_pct": 4.685,
+          "bank_repo_pct": 1.5763,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 7229088363.0
+        },
+        {
+          "issuer": "BANK OF MONTREAL",
+          "weight_pct": 3.9442,
+          "unsecured_bank_pct": 3.9442,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 4553896833.0
+        },
+        {
+          "issuer": "CREDIT AGRICOLE",
+          "weight_pct": 3.5736,
+          "unsecured_bank_pct": 1.3035,
+          "bank_repo_pct": 2.2701,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 4125951218.0
+        },
+        {
+          "issuer": "NETHERLANDS (KINGDOM OF)",
+          "weight_pct": 3.4818,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 3.4818,
+          "amount": 4019921903.0
+        },
+        {
+          "issuer": "BNP PARIBAS",
+          "weight_pct": 3.4377,
+          "unsecured_bank_pct": 1.1069,
+          "bank_repo_pct": 2.3307,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 3969000000.0
+        },
+        {
+          "issuer": "OVERSEA-CHINESE BANKING CORPORATION",
+          "weight_pct": 3.1572,
+          "unsecured_bank_pct": 3.1572,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 3645184118.0
+        },
+        {
+          "issuer": "TORONTO-DOMINION BANK",
+          "weight_pct": 2.5246,
+          "unsecured_bank_pct": 2.5237,
+          "bank_repo_pct": 0.0009,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 2914781548.0
+        },
+        {
+          "issuer": "FIRST ABU DHABI BANK",
+          "weight_pct": 2.1852,
+          "unsecured_bank_pct": 2.1852,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 2523000000.0
+        },
+        {
+          "issuer": "JPMORGAN CHASE",
+          "weight_pct": 2.0536,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 2.0536,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 2371000000.0
+        },
+        {
+          "issuer": "CITIGROUP",
+          "weight_pct": 2.0068,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 2.0068,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 2317000000.0
+        },
+        {
+          "issuer": "MITSUBISHI UFJ TRUST AND BANKING CORP",
+          "weight_pct": 1.9346,
+          "unsecured_bank_pct": 1.9346,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 2233664823.0
+        },
+        {
+          "issuer": "DEUTSCHE BANK AG",
+          "weight_pct": 1.8666,
+          "unsecured_bank_pct": 1.8666,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 2155167590.0
+        },
+        {
+          "issuer": "BANK OF ENGLAND",
+          "weight_pct": 1.8081,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 1.8081,
+          "amount": 2087592469.0
+        },
+        {
+          "issuer": "NATIONAL BANK OF CANADA",
+          "weight_pct": 1.7862,
+          "unsecured_bank_pct": 1.7862,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 2062336670.0
+        },
+        {
+          "issuer": "GOLDMAN SACHS INTERNATIONAL BANK",
+          "weight_pct": 1.7243,
+          "unsecured_bank_pct": 1.7243,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 1990875756.0
+        },
+        {
+          "issuer": "BANK OF AMERICA",
+          "weight_pct": 1.7167,
+          "unsecured_bank_pct": 1.7071,
+          "bank_repo_pct": 0.0095,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 1982000000.0
+        },
+        {
+          "issuer": "BARCLAYS BANK PLC",
+          "weight_pct": 1.6881,
+          "unsecured_bank_pct": 1.6881,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 1949002125.0
+        },
+        {
+          "issuer": "SUMITOMO MITSUI TRUST BANK LTD",
+          "weight_pct": 1.6398,
+          "unsecured_bank_pct": 1.6398,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 1893286477.0
+        },
+        {
+          "issuer": "CANADIAN IMPERIAL BANK OF COMMERCE",
+          "weight_pct": 1.6378,
+          "unsecured_bank_pct": 1.6378,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 1891000000.0
+        },
+        {
+          "issuer": "MACQUARIE BANK LTD",
+          "weight_pct": 1.5702,
+          "unsecured_bank_pct": 1.5702,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 1812921102.0
+        },
+        {
+          "issuer": "MIZUHO BANK LTD",
+          "weight_pct": 1.5675,
+          "unsecured_bank_pct": 1.5675,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 1809792144.0
+        },
+        {
+          "issuer": "AGENCE CENTRALE DES ORGANISMES DE SECURITE SOCIALE",
+          "weight_pct": 1.5179,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 1.5179,
+          "amount": 1752562090.0
+        },
+        {
+          "issuer": "NRW BANK",
+          "weight_pct": 1.4726,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 1.4726,
+          "amount": 1700272725.0
+        },
+        {
+          "issuer": "NORDEA BANK ABP",
+          "weight_pct": 1.3546,
+          "unsecured_bank_pct": 1.3546,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0,
+          "amount": 1563933087.0
+        }
+      ],
+      "issuer_weights": [
+        {
+          "issuer": "WELLS FARGO",
+          "weight_pct": 7.9623,
+          "unsecured_bank_pct": 1.8059,
+          "bank_repo_pct": 6.1564,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "ROYAL BANK OF CANADA",
+          "weight_pct": 6.2613,
+          "unsecured_bank_pct": 4.685,
+          "bank_repo_pct": 1.5763,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "BANK OF MONTREAL",
+          "weight_pct": 3.9442,
+          "unsecured_bank_pct": 3.9442,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "CREDIT AGRICOLE",
+          "weight_pct": 3.5736,
+          "unsecured_bank_pct": 1.3035,
+          "bank_repo_pct": 2.2701,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "NETHERLANDS (KINGDOM OF)",
+          "weight_pct": 3.4818,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 3.4818
+        },
+        {
+          "issuer": "BNP PARIBAS",
+          "weight_pct": 3.4377,
+          "unsecured_bank_pct": 1.1069,
+          "bank_repo_pct": 2.3307,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "OVERSEA-CHINESE BANKING CORPORATION",
+          "weight_pct": 3.1572,
+          "unsecured_bank_pct": 3.1572,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "TORONTO-DOMINION BANK",
+          "weight_pct": 2.5246,
+          "unsecured_bank_pct": 2.5237,
+          "bank_repo_pct": 0.0009,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "FIRST ABU DHABI BANK",
+          "weight_pct": 2.1852,
+          "unsecured_bank_pct": 2.1852,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "JPMORGAN CHASE",
+          "weight_pct": 2.0536,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 2.0536,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "CITIGROUP",
+          "weight_pct": 2.0068,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 2.0068,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "MITSUBISHI UFJ TRUST AND BANKING CORP",
+          "weight_pct": 1.9346,
+          "unsecured_bank_pct": 1.9346,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "DEUTSCHE BANK AG",
+          "weight_pct": 1.8666,
+          "unsecured_bank_pct": 1.8666,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "BANK OF ENGLAND",
+          "weight_pct": 1.8081,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 1.8081
+        },
+        {
+          "issuer": "NATIONAL BANK OF CANADA",
+          "weight_pct": 1.7862,
+          "unsecured_bank_pct": 1.7862,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "GOLDMAN SACHS INTERNATIONAL BANK",
+          "weight_pct": 1.7243,
+          "unsecured_bank_pct": 1.7243,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "BANK OF AMERICA",
+          "weight_pct": 1.7167,
+          "unsecured_bank_pct": 1.7071,
+          "bank_repo_pct": 0.0095,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "BARCLAYS BANK PLC",
+          "weight_pct": 1.6881,
+          "unsecured_bank_pct": 1.6881,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "SUMITOMO MITSUI TRUST BANK LTD",
+          "weight_pct": 1.6398,
+          "unsecured_bank_pct": 1.6398,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "CANADIAN IMPERIAL BANK OF COMMERCE",
+          "weight_pct": 1.6378,
+          "unsecured_bank_pct": 1.6378,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "MACQUARIE BANK LTD",
+          "weight_pct": 1.5702,
+          "unsecured_bank_pct": 1.5702,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "MIZUHO BANK LTD",
+          "weight_pct": 1.5675,
+          "unsecured_bank_pct": 1.5675,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "AGENCE CENTRALE DES ORGANISMES DE SECURITE SOCIALE",
+          "weight_pct": 1.5179,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 1.5179
+        },
+        {
+          "issuer": "NRW BANK",
+          "weight_pct": 1.4726,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 1.4726
+        },
+        {
+          "issuer": "NORDEA BANK ABP",
+          "weight_pct": 1.3546,
+          "unsecured_bank_pct": 1.3546,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "ANZ",
+          "weight_pct": 1.3018,
+          "unsecured_bank_pct": 1.3018,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "SUMITOMO MITSUI BANKING CORP",
+          "weight_pct": 1.2039,
+          "unsecured_bank_pct": 1.2039,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "KOREA DEVELOPMENT BANK",
+          "weight_pct": 1.1836,
+          "unsecured_bank_pct": 0.4494,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.7342
+        },
+        {
+          "issuer": "CITIBANK NA",
+          "weight_pct": 1.1441,
+          "unsecured_bank_pct": 1.1441,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "BRED BANQUE POPULAIRE",
+          "weight_pct": 1.0963,
+          "unsecured_bank_pct": 1.0963,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "STANDARD CHARTERED BANK",
+          "weight_pct": 1.0959,
+          "unsecured_bank_pct": 1.0959,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "VERTO CAP C SCREENED",
+          "weight_pct": 1.0658,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 1.0658,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "BANK OF NOVA SCOTIA",
+          "weight_pct": 1.0108,
+          "unsecured_bank_pct": 1.0108,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "ASIAN DEVELOPMENT BANK",
+          "weight_pct": 0.9881,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.9881
+        },
+        {
+          "issuer": "UBS",
+          "weight_pct": 0.9476,
+          "unsecured_bank_pct": 0.9476,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "CAISSE DES DEPOTS ET CONSIGNATIONS",
+          "weight_pct": 0.9451,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.9451
+        },
+        {
+          "issuer": "ING BANK",
+          "weight_pct": 0.8309,
+          "unsecured_bank_pct": 0.8309,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "CREDIT INDUSTRIEL ET COMMERCIAL SA",
+          "weight_pct": 0.8246,
+          "unsecured_bank_pct": 0.8246,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "KFW",
+          "weight_pct": 0.8132,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.8132
+        },
+        {
+          "issuer": "LLOYDS BANK PLC",
+          "weight_pct": 0.7977,
+          "unsecured_bank_pct": 0.7977,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "BANQUE FEDERATIVE DU CREDIT MUTUEL SA",
+          "weight_pct": 0.789,
+          "unsecured_bank_pct": 0.789,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "AQUITAINE FUNDING COMPANY LLC",
+          "weight_pct": 0.7287,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.7287,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "COOPERATIEVE RABOBANK UA",
+          "weight_pct": 0.7014,
+          "unsecured_bank_pct": 0.7014,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "STANDARD CHARTERED BANK (SINGAPORE) LTD",
+          "weight_pct": 0.6984,
+          "unsecured_bank_pct": 0.6984,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "BNG BANK NV",
+          "weight_pct": 0.6864,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.6864
+        },
+        {
+          "issuer": "KBC BANK NV",
+          "weight_pct": 0.6841,
+          "unsecured_bank_pct": 0.6841,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "KUNTARAHOITUS OYJ",
+          "weight_pct": 0.665,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.665
+        },
+        {
+          "issuer": "ERSTE GROUP BANK",
+          "weight_pct": 0.6519,
+          "unsecured_bank_pct": 0.6519,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "TRUIST BANK",
+          "weight_pct": 0.6496,
+          "unsecured_bank_pct": 0.6496,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "CDP FINANCIAL INC",
+          "weight_pct": 0.6235,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.6235
+        },
+        {
+          "issuer": "DNB BANK ASA",
+          "weight_pct": 0.6218,
+          "unsecured_bank_pct": 0.6218,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "COMMONWEALTH BANK OF AUSTRALIA",
+          "weight_pct": 0.5606,
+          "unsecured_bank_pct": 0.5606,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "VERTO CAP A SCREENED",
+          "weight_pct": 0.5472,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.5472,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "GLENCOVE FUNDING DAC",
+          "weight_pct": 0.4935,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.4935,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "UNITED OVERSEAS BANK LTD",
+          "weight_pct": 0.488,
+          "unsecured_bank_pct": 0.488,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "BPCE SA",
+          "weight_pct": 0.4839,
+          "unsecured_bank_pct": 0.4839,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "SVENSKA HANDELSBANKEN AB (NEW YORK",
+          "weight_pct": 0.4764,
+          "unsecured_bank_pct": 0.4764,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "SWEDBANK AB",
+          "weight_pct": 0.4478,
+          "unsecured_bank_pct": 0.4478,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "VERTO CAP D SCREENED",
+          "weight_pct": 0.4377,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.4377,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "INTERNATIONAL DEVELOPMENT ASSOCIATION",
+          "weight_pct": 0.4159,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.4159
+        },
+        {
+          "issuer": "LANDWIRTSCHAFTLICHE RENTENBANK",
+          "weight_pct": 0.4147,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.4147
+        },
+        {
+          "issuer": "VERTO CAP B SCREENED",
+          "weight_pct": 0.3981,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.3981,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "MUFG BANK LTD",
+          "weight_pct": 0.3907,
+          "unsecured_bank_pct": 0.3907,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "PSP CAPITAL INC",
+          "weight_pct": 0.3839,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.3839
+        },
+        {
+          "issuer": "KOMMUNALBANKEN AS",
+          "weight_pct": 0.3806,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.3806
+        },
+        {
+          "issuer": "BRITANNIA FUNDING COMPANY LLC",
+          "weight_pct": 0.3662,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.3662,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "SKANDINAVISKA ENSKILDA BANKEN",
+          "weight_pct": 0.3361,
+          "unsecured_bank_pct": 0.3361,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "OESTERREICHISCHE KONTROLLBANK AG",
+          "weight_pct": 0.3244,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.3244
+        },
+        {
+          "issuer": "NATIONAL AUSTRALIA BANK LTD",
+          "weight_pct": 0.3097,
+          "unsecured_bank_pct": 0.3097,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "EXPORT DEVELOPMENT CANADA",
+          "weight_pct": 0.296,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.296
+        },
+        {
+          "issuer": "HELVETICA FUNDING CO LLC",
+          "weight_pct": 0.2864,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.2864,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "NATIXIS",
+          "weight_pct": 0.2685,
+          "unsecured_bank_pct": 0.2685,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "NEW ZEALAND (GOVERNMENT OF)",
+          "weight_pct": 0.2681,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.2681
+        },
+        {
+          "issuer": "ENSEMBLE INVESTMENT CORPORATION SA",
+          "weight_pct": 0.2598,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.2598
+        },
+        {
+          "issuer": "CHESHAM FIN LTD / CHESHAM FIN LLC SERIES 1",
+          "weight_pct": 0.2597,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.2597,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "TREASURY BILL",
+          "weight_pct": 0.2586,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.2586
+        },
+        {
+          "issuer": "PORTDALON SAS",
+          "weight_pct": 0.2571,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.2571,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "WESTPAC BANKING CORP",
+          "weight_pct": 0.2555,
+          "unsecured_bank_pct": 0.2555,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "VERTO CAP E SCREENED",
+          "weight_pct": 0.2498,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.2498,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "COLUMBIA FUNDING COMPANY LLC",
+          "weight_pct": 0.2165,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.2165,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "CODEIS SECURITIES SA",
+          "weight_pct": 0.1923,
+          "unsecured_bank_pct": 0.1923,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "ALINGHI FUNDING COMPANY LLC",
+          "weight_pct": 0.1732,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.1732,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "NATIONAL WESTMINSTER BANK PLC",
+          "weight_pct": 0.1715,
+          "unsecured_bank_pct": 0.1715,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "SOCIETE GENERALE SA",
+          "weight_pct": 0.1687,
+          "unsecured_bank_pct": 0.1687,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "DBS BANK LTD",
+          "weight_pct": 0.1555,
+          "unsecured_bank_pct": 0.1555,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "TOYOTA MOTOR FINANCE (NETHERLANDS) B.V.",
+          "weight_pct": 0.1503,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.1503
+        },
+        {
+          "issuer": "ENDEAVOUR FUNDING COMPANY LLC",
+          "weight_pct": 0.1484,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.1484,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "ABN AMRO BANK NV",
+          "weight_pct": 0.1439,
+          "unsecured_bank_pct": 0.1439,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "ONTARIO (PROVINCE OF)",
+          "weight_pct": 0.1397,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.1397
+        },
+        {
+          "issuer": "BANCO SANTANDER SA",
+          "weight_pct": 0.1325,
+          "unsecured_bank_pct": 0.1325,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "AQUITAINE FUNDING COMPANY (EUROPE) LTD",
+          "weight_pct": 0.1295,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.1295,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "KOMMUNINVEST I SVERIGE AB",
+          "weight_pct": 0.1281,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.1281
+        },
+        {
+          "issuer": "BANK OF NEW YORK MELLON CORP",
+          "weight_pct": 0.1074,
+          "unsecured_bank_pct": 0.1074,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "WESTPAC BANKING CORPORATION",
+          "weight_pct": 0.1057,
+          "unsecured_bank_pct": 0.1057,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "NIEUW AMSTERDAM RECEIVABLES CORPORATION BV",
+          "weight_pct": 0.0972,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0972,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "SATELLITE SAS",
+          "weight_pct": 0.0963,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0963,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "ANTALIS SA",
+          "weight_pct": 0.0949,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0949,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "TOYOTA MOTOR CREDIT CORP",
+          "weight_pct": 0.0866,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0866
+        },
+        {
+          "issuer": "RABOBANK AUSTRALIA LTD",
+          "weight_pct": 0.073,
+          "unsecured_bank_pct": 0.073,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "FINLAND (REPUBLIC OF)",
+          "weight_pct": 0.0682,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0682
+        },
+        {
+          "issuer": "SVENSKA HANDELSBANKEN AB",
+          "weight_pct": 0.065,
+          "unsecured_bank_pct": 0.065,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "ASB BANK LIMITED",
+          "weight_pct": 0.0437,
+          "unsecured_bank_pct": 0.0437,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "DZ PRIVATBANK SA",
+          "weight_pct": 0.0389,
+          "unsecured_bank_pct": 0.0389,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "ALLIED IRISH BANKS PLC",
+          "weight_pct": 0.0378,
+          "unsecured_bank_pct": 0.0378,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "MATCHPOINT FINANCE PLC",
+          "weight_pct": 0.0377,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0377,
+          "non_bank_pct": 0.0
+        },
+        {
+          "issuer": "EUROFIMA",
+          "weight_pct": 0.0345,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0345
+        },
+        {
+          "issuer": "NEW ZEALAND LOCAL GOVERNMENT FUNDING AGENCY LTD",
+          "weight_pct": 0.0256,
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 0.0,
+          "abcp_pct": 0.0,
+          "non_bank_pct": 0.0256
+        }
+      ],
+      "bank_issuer_weights": [
+        {
+          "issuer": "WELLS FARGO",
+          "unsecured_bank_pct": 1.8059,
+          "bank_repo_pct": 6.1564
+        },
+        {
+          "issuer": "ROYAL BANK OF CANADA",
+          "unsecured_bank_pct": 4.685,
+          "bank_repo_pct": 1.5763
+        },
+        {
+          "issuer": "BANK OF MONTREAL",
+          "unsecured_bank_pct": 3.9442,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "CREDIT AGRICOLE",
+          "unsecured_bank_pct": 1.3035,
+          "bank_repo_pct": 2.2701
+        },
+        {
+          "issuer": "BNP PARIBAS",
+          "unsecured_bank_pct": 1.1069,
+          "bank_repo_pct": 2.3307
+        },
+        {
+          "issuer": "OVERSEA-CHINESE BANKING CORPORATION",
+          "unsecured_bank_pct": 3.1572,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "TORONTO-DOMINION BANK",
+          "unsecured_bank_pct": 2.5237,
+          "bank_repo_pct": 0.0009
+        },
+        {
+          "issuer": "FIRST ABU DHABI BANK",
+          "unsecured_bank_pct": 2.1852,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "JPMORGAN CHASE",
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 2.0536
+        },
+        {
+          "issuer": "CITIGROUP",
+          "unsecured_bank_pct": 0.0,
+          "bank_repo_pct": 2.0068
+        },
+        {
+          "issuer": "MITSUBISHI UFJ TRUST AND BANKING CORP",
+          "unsecured_bank_pct": 1.9346,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "DEUTSCHE BANK AG",
+          "unsecured_bank_pct": 1.8666,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "NATIONAL BANK OF CANADA",
+          "unsecured_bank_pct": 1.7862,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "GOLDMAN SACHS INTERNATIONAL BANK",
+          "unsecured_bank_pct": 1.7243,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "BANK OF AMERICA",
+          "unsecured_bank_pct": 1.7071,
+          "bank_repo_pct": 0.0095
+        },
+        {
+          "issuer": "BARCLAYS BANK PLC",
+          "unsecured_bank_pct": 1.6881,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "SUMITOMO MITSUI TRUST BANK LTD",
+          "unsecured_bank_pct": 1.6398,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "CANADIAN IMPERIAL BANK OF COMMERCE",
+          "unsecured_bank_pct": 1.6378,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "MACQUARIE BANK LTD",
+          "unsecured_bank_pct": 1.5702,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "MIZUHO BANK LTD",
+          "unsecured_bank_pct": 1.5675,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "NORDEA BANK ABP",
+          "unsecured_bank_pct": 1.3546,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "ANZ",
+          "unsecured_bank_pct": 1.3018,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "SUMITOMO MITSUI BANKING CORP",
+          "unsecured_bank_pct": 1.2039,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "CITIBANK NA",
+          "unsecured_bank_pct": 1.1441,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "BRED BANQUE POPULAIRE",
+          "unsecured_bank_pct": 1.0963,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "STANDARD CHARTERED BANK",
+          "unsecured_bank_pct": 1.0959,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "BANK OF NOVA SCOTIA",
+          "unsecured_bank_pct": 1.0108,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "UBS",
+          "unsecured_bank_pct": 0.9476,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "ING BANK",
+          "unsecured_bank_pct": 0.8309,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "CREDIT INDUSTRIEL ET COMMERCIAL SA",
+          "unsecured_bank_pct": 0.8246,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "LLOYDS BANK PLC",
+          "unsecured_bank_pct": 0.7977,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "BANQUE FEDERATIVE DU CREDIT MUTUEL SA",
+          "unsecured_bank_pct": 0.789,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "COOPERATIEVE RABOBANK UA",
+          "unsecured_bank_pct": 0.7014,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "STANDARD CHARTERED BANK (SINGAPORE) LTD",
+          "unsecured_bank_pct": 0.6984,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "KBC BANK NV",
+          "unsecured_bank_pct": 0.6841,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "ERSTE GROUP BANK",
+          "unsecured_bank_pct": 0.6519,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "TRUIST BANK",
+          "unsecured_bank_pct": 0.6496,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "DNB BANK ASA",
+          "unsecured_bank_pct": 0.6218,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "COMMONWEALTH BANK OF AUSTRALIA",
+          "unsecured_bank_pct": 0.5606,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "UNITED OVERSEAS BANK LTD",
+          "unsecured_bank_pct": 0.488,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "BPCE SA",
+          "unsecured_bank_pct": 0.4839,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "SVENSKA HANDELSBANKEN AB (NEW YORK",
+          "unsecured_bank_pct": 0.4764,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "KOREA DEVELOPMENT BANK",
+          "unsecured_bank_pct": 0.4494,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "SWEDBANK AB",
+          "unsecured_bank_pct": 0.4478,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "MUFG BANK LTD",
+          "unsecured_bank_pct": 0.3907,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "SKANDINAVISKA ENSKILDA BANKEN",
+          "unsecured_bank_pct": 0.3361,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "NATIONAL AUSTRALIA BANK LTD",
+          "unsecured_bank_pct": 0.3097,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "NATIXIS",
+          "unsecured_bank_pct": 0.2685,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "WESTPAC BANKING CORP",
+          "unsecured_bank_pct": 0.2555,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "CODEIS SECURITIES SA",
+          "unsecured_bank_pct": 0.1923,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "NATIONAL WESTMINSTER BANK PLC",
+          "unsecured_bank_pct": 0.1715,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "SOCIETE GENERALE SA",
+          "unsecured_bank_pct": 0.1687,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "DBS BANK LTD",
+          "unsecured_bank_pct": 0.1555,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "ABN AMRO BANK NV",
+          "unsecured_bank_pct": 0.1439,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "BANCO SANTANDER SA",
+          "unsecured_bank_pct": 0.1325,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "BANK OF NEW YORK MELLON CORP",
+          "unsecured_bank_pct": 0.1074,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "WESTPAC BANKING CORPORATION",
+          "unsecured_bank_pct": 0.1057,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "RABOBANK AUSTRALIA LTD",
+          "unsecured_bank_pct": 0.073,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "SVENSKA HANDELSBANKEN AB",
+          "unsecured_bank_pct": 0.065,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "ASB BANK LIMITED",
+          "unsecured_bank_pct": 0.0437,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "DZ PRIVATBANK SA",
+          "unsecured_bank_pct": 0.0389,
+          "bank_repo_pct": 0.0
+        },
+        {
+          "issuer": "ALLIED IRISH BANKS PLC",
+          "unsecured_bank_pct": 0.0378,
+          "bank_repo_pct": 0.0
+        }
+      ],
+      "status": "ok",
+      "stale": false,
+      "fetch_source": "live",
+      "fetched_at": "2026-12-27T14:34:11-05:00"
+    },
+    "state_street_usd_lvnav": {
+      "fund_id": "state_street_usd_lvnav",
+      "fund_name": "State Street USD Liquidity LVNAV Fund",
+      "short_name": "State Street",
+      "isin": "IE00BBT33N09",
+      "method": "sector_estimate",
+      "source_url": "https://www.ssga.com/fi/en_gb/institutional/cash/state-street-usd-liquidity-lvnav-fund-premier-shares-ie00bbt33n09",
+      "unsecured_bank_pct": 65.0935,
+      "bank_repo_pct": 8.5391,
+      "abcp_pct": 13.1687,
+      "non_bank_pct": 13.1987,
+      "breakdown_pct": {
+        "bank_cd_td": 43.5356,
+        "bank_share_of_cp_assumed": 21.5578,
+        "bank_repo": 8.5391,
+        "abcp_incl_collateralised": 13.1687
+      },
+      "assumptions_used": {
+        "bank_share_of_cp": 0.75,
+        "repo_bank_share": 1.0,
+        "note": "Commercial Paper and Corporate and Bank Notes mix bank and non-bank issuers; the bank share is an assumption until line-level holdings (semi-annual / annual report or client-service holdings file) are available.",
+        "bank_share_of_corporate_and_bank_notes": 0.5
+      },
+      "sectors_pct": {
+        "Commercial Paper": 26.66,
+        "Certificates of Deposit": 23.34,
+        "Time Deposits": 20.2,
+        "Asset Backed Commercial Paper": 8.68,
+        "Repurchase Agreement": 8.54,
+        "Collateralised Commercial Paper": 4.49,
+        "Corporate and Bank Notes": 3.13,
+        "Government Agency": 2.33,
+        "Cash": 1.24,
+        "Government Guaranteed": 0.78,
+        "Government Commercial Paper": 0.62
+      },
+      "sector_total_pct": 100.01,
+      "industry_pct": {
+        "Banks": 73.6326,
+        "Diversified Financials": 8.2292,
+        "Asset-Backed CP": 13.1687,
+        "Sovereign / Agency / Supranational": 3.7296,
+        "Cash / Other": 1.2399
+      },
+      "top_issuers": [],
+      "issuer_weights": [],
+      "bank_issuer_weights": [],
+      "holdings_as_of": "2026-11-30",
+      "status": "ok",
+      "stale": false,
+      "fetch_source": "live",
+      "fetched_at": "2026-12-27T14:34:11-05:00"
+    },
+    "jpm_usd_lvnav": {
+      "fund_id": "jpm_usd_lvnav",
+      "fund_name": "JPMorgan Liquidity Funds - USD Liquidity LVNAV Fund",
+      "short_name": "JPM",
+      "isin": "LU1873131988",
+      "method": "sector_estimate",
+      "source_url": "https://am.jpmorgan.com/ch/en/asset-management/adv/products/jpm-usd-liquidity-lvnav-w-acc-lu1873131988.md",
+      "unsecured_bank_pct": 56.4314,
+      "bank_repo_pct": 12.7127,
+      "abcp_pct": 2.1021,
+      "non_bank_pct": 28.7538,
+      "breakdown_pct": {
+        "bank_cd_td": 35.3353,
+        "bank_share_of_cp_assumed": 21.0961,
+        "bank_repo": 12.7127,
+        "abcp_incl_collateralised": 2.1021
+      },
+      "assumptions_used": {
+        "bank_share_of_cp": 0.75,
+        "repo_bank_share": 1.0,
+        "note": "Financial Co. Com Paper includes some agency / supranational issuers, so the bank share is an assumption. U.S. Treasury Repo is partly with FICC (not a bank); repo is reported separately and excluded from unsecured bank, and repo_bank_share can be lowered if the FICC share is known."
+      },
+      "sectors_pct": {
+        "Financial Co. Com Paper": 28.1,
+        "Certificate of Deposit": 23.7,
+        "Non-Financial Co. Com Paper": 19.0,
+        "U.S. Treasury Repo Agreement": 12.7,
+        "Non-Negotiable Time Deposit": 11.6,
+        "U.S. Treasury Debt": 2.4,
+        "Asset Backed Commercial Paper": 2.1,
+        "Other Inv - Medium Term Note": 0.3
+      },
+      "sector_total_pct": 99.9,
+      "industry_pct": {
+        "Banks": 69.1441,
+        "Diversified Financials": 7.032,
+        "Corporates": 19.019,
+        "Asset-Backed CP": 2.1021,
+        "Sovereign / Agency / Supranational": 2.7027
+      },
+      "top_issuers": [],
+      "issuer_weights": [],
+      "bank_issuer_weights": [],
+      "holdings_as_of": "2026-11-30",
+      "status": "ok",
+      "stale": false,
+      "fetch_source": "live",
+      "fetched_at": "2026-12-27T14:34:12-05:00"
+    }
+  }
+}

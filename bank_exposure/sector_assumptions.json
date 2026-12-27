@@ -1,0 +1,13 @@
+{
+  "_comment": "Editable assumptions for funds that publish only a sector breakdown (no line-by-line holdings). All resulting percentages are ESTIMATES (method = sector_estimate).",
+  "state_street_usd_lvnav": {
+    "bank_share_of_commercial_paper": 0.75,
+    "bank_share_of_corporate_and_bank_notes": 0.5,
+    "note": "Commercial Paper and Corporate and Bank Notes mix bank and non-bank issuers; the bank share is an assumption until line-level holdings (semi-annual / annual report or client-service holdings file) are available."
+  },
+  "jpm_usd_lvnav": {
+    "bank_share_of_financial_cp": 0.75,
+    "repo_bank_share": 1,
+    "note": "Financial Co. Com Paper includes some agency / supranational issuers, so the bank share is an assumption. U.S. Treasury Repo is partly with FICC (not a bank); repo is reported separately and excluded from unsecured bank, and repo_bank_share can be lowered if the FICC share is known."
+  }
+}

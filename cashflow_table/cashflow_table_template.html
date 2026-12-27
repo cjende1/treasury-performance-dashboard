@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash Flow: Past Week and Week Ahead</title>
+<!--
+  Cash Flow: Past Week and Week Ahead - self-contained offline component for the Executive Dashboard.
+  Data: one JSON payload injected in place of the placeholder below (exactly once). No network calls.
+  The component is a table; it uses no chart library. Colours follow the dark navy dashboard palette.
+-->
+<style>
+.cf-wrap{
+  --bg:#0b0f17; --card:#111827; --card2:#0f1623; --border:#1f2937; --border2:#263244;
+  --text:#f3f4f6; --muted:#9ca3af; --dim:#6b7280;
+  --cyan:#38bdf8; --blue:#3b82f6; --indigo:#818cf8; --emerald:#10b981; --amber:#f59e0b; --rose:#ef4444;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Consolas,"Roboto Mono",Menlo,monospace;
+  --rowhover:rgba(56,189,248,.06); --inbg:rgba(16,185,129,.12); --outbg:rgba(239,68,68,.12);
+  --infg:#6ee7b7; --outfg:#fca5a5; --headbg:#0f1623;
+}
+html.light .cf-wrap, body.light .cf-wrap, .cf-wrap.light{
+  --bg:#f6f8fb; --card:#ffffff; --card2:#f8fafc; --border:#d9e0ea; --border2:#c9d3e0;
+  --text:#0f172a; --muted:#475569; --dim:#64748b;
+  --rowhover:#f1f5f9; --inbg:#ecfdf5; --outbg:#fef2f2; --infg:#047857; --outfg:#b91c1c; --headbg:#f8fafc;
+  --emerald:#059669; --rose:#dc2626; --cyan:#0284c7;
+}
+.cf-wrap, .cf-wrap *{box-sizing:border-box}
+body.cf-standalone{margin:0;padding:0;background:#0b0f17;color:#f3f4f6;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px;-webkit-font-smoothing:antialiased}
+.cf-wrap .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.cf-wrap{max-width:1600px;margin:0 auto;padding:14px 16px;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;-webkit-font-smoothing:antialiased}
+body.cf-standalone.light, html.light body.cf-standalone{background:#f6f8fb}
+.cf-wrap.cf-embedded{padding:0;max-width:none}
+.cf-wrap.cf-host-theme #cfPrint{display:none}
+.cf-wrap .card{background:linear-gradient(180deg,#121a2a 0%,var(--card) 100%);border:1px solid var(--border);border-radius:12px;box-shadow:0 1px 0 rgba(255,255,255,.025) inset,0 8px 24px rgba(0,0,0,.28)}
+html.light .cf-wrap .card, body.light .cf-wrap .card, .cf-wrap.light .card{background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.cf-wrap .cf-card{padding:12px 14px 10px}
+.cf-wrap .cf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.cf-wrap .cf-title{font-size:14px;font-weight:650;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cf-wrap .cf-title .dot{width:8px;height:8px;border-radius:2px;background:var(--cyan);box-shadow:0 0 8px rgba(56,189,248,.7);flex:none}
+.cf-wrap .cf-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+.cf-wrap .badge{font-size:10px;font-weight:600;letter-spacing:.08em;padding:2px 8px;border-radius:999px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;white-space:nowrap}
+.cf-wrap .badge.syn{border-color:#92400e;background:rgba(245,158,11,.12);color:#fcd34d}
+html.light .cf-wrap .badge, body.light .cf-wrap .badge, .cf-wrap.light .badge{border-color:#cbd5e1;background:#f1f5f9;color:#334155}
+html.light .cf-wrap .badge.syn, body.light .cf-wrap .badge.syn, .cf-wrap.light .badge.syn{border-color:#fcd34d;background:#fffbeb;color:#92400e}
+.cf-wrap .cf-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cf-wrap .seg{display:inline-flex;border:1px solid var(--border2);border-radius:8px;overflow:hidden;background:var(--card)}
+.cf-wrap .seg button{font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--muted);background:transparent;border:0;padding:6px 11px;cursor:pointer;border-right:1px solid var(--border)}
+.cf-wrap .seg button:last-child{border-right:0}
+.cf-wrap .seg button.on{color:#e0f2fe;background:rgba(56,189,248,.16)}
+html.light .cf-wrap .seg button.on, body.light .cf-wrap .seg button.on, .cf-wrap.light .seg button.on{color:#075985;background:#e0f2fe}
+.cf-wrap .btn{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:6px 12px;cursor:pointer}
+.cf-wrap .btn:hover{color:var(--text);border-color:#3b4a63}
+.cf-wrap .btn.on{color:#e0f2fe;background:rgba(56,189,248,.16);border-color:#38bdf8}
+html.light .cf-wrap .btn.on, body.light .cf-wrap .btn.on, .cf-wrap.light .btn.on{color:#075985;background:#e0f2fe}
+.cf-wrap .cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:980px){.cf-wrap .cf-grid{grid-template-columns:1fr}}
+.cf-wrap .cf-sec{border:1px solid var(--border);border-radius:10px;background:var(--card2);overflow:hidden;min-width:0}
+.cf-wrap .cf-sechead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.cf-wrap .cf-sectitle{font-size:12.5px;font-weight:650;display:flex;align-items:center;gap:8px}
+.cf-wrap .cf-sectitle .tag{font-size:10px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:5px;text-transform:uppercase}
+.cf-wrap .tag.past{color:#c7d2fe;background:rgba(129,140,248,.16);border:1px solid rgba(129,140,248,.35)}
+.cf-wrap .tag.ahead{color:#bae6fd;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35)}
+html.light .cf-wrap .tag.past, body.light .cf-wrap .tag.past, .cf-wrap.light .tag.past{color:#4338ca;background:#eef2ff;border-color:#c7d2fe}
+html.light .cf-wrap .tag.ahead, body.light .cf-wrap .tag.ahead, .cf-wrap.light .tag.ahead{color:#0369a1;background:#e0f2fe;border-color:#bae6fd}
+.cf-wrap .cf-range{font-size:11.5px;color:var(--muted)}
+.cf-wrap .cf-chips{display:flex;gap:6px;flex-wrap:wrap}
+.cf-wrap .chip{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--border2);color:var(--muted);white-space:nowrap}
+.cf-wrap .chip b{font-family:var(--mono);font-weight:600}
+.cf-wrap .chip.in b{color:var(--emerald)} .cf-wrap .chip.out b{color:var(--rose)} .cf-wrap .chip.net b{color:var(--text)}
+.cf-wrap .tblwrap{overflow:auto;max-width:100%}
+.cf-wrap table.cf{width:100%;border-collapse:collapse;font-size:12px}
+.cf-wrap table.cf th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;text-align:left;padding:7px 10px;background:var(--headbg);border-bottom:1px solid var(--border);white-space:nowrap}
+.cf-wrap table.cf td{padding:6px 10px;border-bottom:1px solid var(--border);white-space:nowrap;vertical-align:middle}
+.cf-wrap table.cf tbody tr:hover td{background:var(--rowhover)}
+.cf-wrap table.cf td.num, .cf-wrap table.cf th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.cf-wrap table.cf td.amt.in{color:var(--emerald);font-weight:600}
+.cf-wrap table.cf td.amt.out{color:var(--rose);font-weight:600}
+.cf-wrap table.cf td.desc{white-space:normal;min-width:150px}
+.cf-wrap table.cf tr.grp td{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;padding:5px 10px;background:transparent}
+.cf-wrap table.cf tr.grp.in td{color:var(--infg);background:var(--inbg)}
+.cf-wrap table.cf tr.grp.out td{color:var(--outfg);background:var(--outbg)}
+.cf-wrap .acct{font-size:11px;padding:1px 6px;border-radius:5px;border:1px solid var(--border2);color:var(--text)}
+.cf-wrap .acct.a2{border-color:rgba(56,189,248,.45)} .cf-wrap .acct.ai{border-color:rgba(129,140,248,.5)}
+.cf-wrap .ft{font-size:11px;font-weight:600;padding:1px 7px;border-radius:5px}
+.cf-wrap .ft.in{color:var(--infg);background:var(--inbg)} .cf-wrap .ft.out{color:var(--outfg);background:var(--outbg)}
+.cf-wrap .bar{display:inline-block;height:4px;border-radius:2px;vertical-align:middle;margin-right:7px;opacity:.75}
+.cf-wrap .bar.in{background:var(--emerald)} .cf-wrap .bar.out{background:var(--rose)}
+.cf-wrap .muted{color:var(--dim)}
+.cf-wrap .cf-empty{padding:18px 12px;color:var(--muted);font-size:12px;text-align:center}
+.cf-wrap .cf-note{font-size:11.5px;color:var(--muted);padding:7px 12px;border-top:1px solid var(--border);line-height:1.45}
+.cf-wrap .cf-footnote{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.45}
+.cf-wrap .cf-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--dim)}
+.cf-wrap .cf-warn{margin-top:8px;padding:7px 10px;border-radius:8px;border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.10);color:#fcd34d;font-size:11.5px}
+html.light .cf-wrap .cf-warn, body.light .cf-wrap .cf-warn, .cf-wrap.light .cf-warn{color:#92400e;background:#fffbeb;border-color:#fcd34d}
+.cf-wrap .cf-fail{padding:16px;color:var(--rose)}
+@media print{
+  .cf-wrap{background:#fff !important}
+  .cf-wrap .btn, .cf-wrap .seg{display:none !important}
+  .cf-wrap .card{box-shadow:none !important}
+  .cf-wrap .cf-sec{break-inside:avoid}
+}
+</style>
+</head>
+<body class="cf-standalone">
+<div class="cf-wrap" id="cfWrap">
+  <section class="card cf-card" id="cfRoot" aria-label="Cash Flow: Past Week and Week Ahead">
+    <div class="cf-head">
+      <div>
+        <div class="cf-title"><span class="dot"></span><span id="cfTitle">Cash Flow: Past Week and Week Ahead</span><span class="badge syn" id="cfSyn" hidden>SYNTHETIC SAMPLE DATA</span></div>
+        <div class="cf-sub" id="cfSub"></div>
+      </div>
+      <div class="cf-tools">
+        <div class="seg" id="cfScope" role="tablist" aria-label="Account scope"></div>
+        <button class="btn" id="cfPrint" type="button" title="Switch to the light Print Ready theme">Print Ready</button>
+      </div>
+    </div>
+    <div class="cf-grid">
+      <div class="cf-sec" id="cfPast"></div>
+      <div class="cf-sec" id="cfAhead"></div>
+    </div>
+    <div id="cfWarn"></div>
+    <div class="cf-footnote" id="cfFootnote" hidden></div>
+    <div class="cf-foot"><span id="cfFootL"></span><span id="cfFootR">Amounts in USD millions · inflows positive, outflows negative</span></div>
+  </section>
+</div>
+<script>
+(function () {
+  'use strict';
+  var DATA = /*__CASHFLOW_TABLE_JSON__*/null;
+  window.__CASHFLOW_TABLE_DATA__ = DATA;
+
+  var root = document.getElementById('cfRoot');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  if (!DATA || typeof DATA !== 'object' || !DATA.scopes) {
+    root.innerHTML = '<div class="cf-fail">Cash flow table: no data payload supplied.</div>';
+    window.__cashflow = { check: function () { return { failures: ['no payload'], rendered: false }; } };
+    return;
+  }
+  var meta = DATA.meta || {};
+  var state = { scope: 'combined', light: false };
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  function fmtDate(iso) {
+    if (!iso || iso.length < 10) return '—';
+    var p = iso.split('-');
+    return MON[parseInt(p[1], 10) - 1] + ' ' + parseInt(p[2], 10);
+  }
+  function fmtAmt(v) {
+    if (typeof v !== 'number' || !isFinite(v)) return '—';
+    var s = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return (v < 0 ? '−' : '+') + s;
+  }
+  function entityLabel(scope) {
+    var L = meta.entity_labels || {};
+    if (scope === 'combined') return L.Consolidated || 'Consolidated';
+    if (scope === 'onshore') return L.Onshore || 'Onshore';
+    return L.Offshore || 'Offshore';
+  }
+  function acctLabel(code) {
+    var L = meta.account_labels || {};
+    var E = meta.entity_labels || {};
+    if (code === '4ZT1' || code === '4ZTI') return L['4ZTI'] || E.Offshore || '4ZTI';
+    if (code === '4ZT2') return L['4ZT2'] || E.Onshore || '4ZT2';
+    return L[code] || code || '—';
+  }
+
+  function renderScopeButtons() {
+    var el = document.getElementById('cfScope');
+    el.innerHTML = ['combined', 'onshore', 'offshore'].map(function (s) {
+      return '<button type="button" role="tab" data-scope="' + s + '" class="' + (state.scope === s ? 'on' : '') + '">' + esc(entityLabel(s)) + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () { state.scope = b.getAttribute('data-scope'); render(); });
+    });
+  }
+
+  function rowsHtml(rows, kind, maxAbs, detailHeader) {
+    var cls = kind === 'in' ? 'in' : 'out';
+    var out = '<tr class="grp ' + cls + '"><td colspan="5">' + (kind === 'in' ? 'Largest inflows' : 'Largest outflows') + '</td></tr>';
+    if (!rows || !rows.length) {
+      out += '<tr><td colspan="5" class="cf-empty">No ' + (kind === 'in' ? 'inflows' : 'outflows') + ' above the threshold in this window.</td></tr>';
+      return out;
+    }
+    rows.forEach(function (r) {
+      var w = maxAbs > 0 ? Math.max(4, Math.round(46 * Math.abs(r.amount) / maxAbs)) : 4;
+      var acct = acctLabel(r.account);
+      out += '<tr data-kind="' + cls + '">' +
+        '<td class="mono">' + esc(fmtDate(r.date)) + '</td>' +
+        '<td><span class="acct ' + (r.account === '4ZT2' ? 'a2' : 'ai') + '">' + esc(acct) + '</span></td>' +
+        '<td><span class="ft ' + cls + '">' + esc(r.flow_type) + '</span></td>' +
+        '<td class="num amt ' + cls + '"><span class="bar ' + cls + '" style="width:' + w + 'px"></span>' + esc(fmtAmt(r.amount)) + '</td>' +
+        '<td class="desc">' + (r.detail ? esc(r.detail) : '<span class="muted">—</span>') + '</td>' +
+        '</tr>';
+    });
+    return out;
+  }
+
+  function sectionHtml(block, opts) {
+    block = block || { available: false, note: 'Not supplied.', inflows: [], outflows: [] };
+    var win = opts.window || {};
+    var head = '<div class="cf-sechead"><div><div class="cf-sectitle"><span class="tag ' + opts.tag + '">' + esc(opts.tagText) + '</span>' + esc(opts.title) + '</div>' +
+      '<div class="cf-range">' + esc(fmtDate(win.start)) + ' – ' + esc(fmtDate(win.end)) + ', ' + esc(String(win.days || '')) + ' days · ' + esc(opts.sourceText) + '</div></div>';
+    var t = block.totals;
+    if (block.available && t) {
+      head += '<div class="cf-chips"><span class="chip in">In <b>' + esc(fmtAmt(t.inflows)) + '</b></span>' +
+        '<span class="chip out">Out <b>' + esc(fmtAmt(t.outflows)) + '</b></span>' +
+        '<span class="chip net">Net <b>' + esc(fmtAmt(t.net)) + '</b></span></div>';
+    }
+    head += '</div>';
+    if (!block.available) {
+      return head + '<div class="cf-empty">' + esc(block.note || 'Data not supplied.') + '</div>';
+    }
+    var all = (block.inflows || []).concat(block.outflows || []);
+    var maxAbs = all.reduce(function (m, r) { return Math.max(m, Math.abs(r.amount || 0)); }, 0);
+    var detailHeader = 'Line / Detail';
+    var body = '<div class="tblwrap"><table class="cf"><thead><tr><th>Date</th><th>Account</th><th>Flow Type</th><th class="num">Amount ($M)</th><th>' + detailHeader + '</th></tr></thead><tbody>' +
+      rowsHtml(block.inflows, 'in', maxAbs, detailHeader) + rowsHtml(block.outflows, 'out', maxAbs, detailHeader) + '</tbody></table></div>';
+    var note = '';
+    if (block.note) note = '<div class="cf-note">' + esc(block.note) + '</div>';
+    else if (t) {
+      var shown = (block.inflows || []).length + (block.outflows || []).length;
+      var total = (t.inflow_count || 0) + (t.outflow_count || 0);
+      note = '<div class="cf-note">Showing top ' + (block.inflows || []).length + ' of ' + (t.inflow_count || 0) + ' inflows and top ' + (block.outflows || []).length + ' of ' + (t.outflow_count || 0) + ' outflows' +
+        (meta.min_amount ? ' (minimum ' + esc(String(meta.min_amount)) + ' $M)' : '') + '. Totals cover all ' + total + ' flows in the window' + (shown < total ? '' : '') + '.</div>';
+    }
+    return head + body + note;
+  }
+
+  function render() {
+    var sc = (DATA.scopes || {})[state.scope] || {};
+    var src = meta.sources || {};
+    document.getElementById('cfTitle').textContent = meta.title || 'Cash Flow: Past Week and Week Ahead';
+    document.getElementById('cfSyn').hidden = !meta.synthetic;
+    document.getElementById('cfSub').textContent = 'As of ' + fmtDate(meta.as_of) + (meta.as_of ? ', ' + meta.as_of.slice(0, 4) : '') + ' · ' + entityLabel(state.scope) +
+      ' · top ' + (meta.top_n_in || 5) + ' inflows and top ' + (meta.top_n_out || 5) + ' outflows per section';
+    var pw = src.past_week || {}, wa = src.week_ahead || {};
+    document.getElementById('cfPast').innerHTML = sectionHtml(sc.past_week, {
+      tag: 'past', tagText: 'Past week', title: 'Largest actual flows', window: meta.past_window,
+      sourceText: (pw.name || 'Daily Master') + (pw.last_actual_date ? ' · actuals through ' + fmtDate(pw.last_actual_date) : '')
+    });
+    document.getElementById('cfAhead').innerHTML = sectionHtml(sc.week_ahead, {
+      tag: 'ahead', tagText: 'Week ahead', title: 'Largest projected flows', window: meta.ahead_window,
+      sourceText: (wa.name || 'Cash forecast') + (wa.cycle ? ' · ' + wa.cycle : '')
+    });
+    var notes = DATA.footnotes || [];
+    var fn = document.getElementById('cfFootnote');
+    fn.hidden = !notes.length;
+    fn.textContent = notes.map(function (n) { return '* ' + n; }).join(' ');
+    var warns = DATA.warnings || [];
+    document.getElementById('cfWarn').innerHTML = warns.length ? '<div class="cf-warn">' + warns.map(esc).join('<br>') + '</div>' : '';
+    document.getElementById('cfFootL').textContent = 'Past Week: ' + (pw.name || 'Forecast snapshot (actuals)') + ' · Week Ahead: ' + (wa.name || 'Forecast snapshot (forecast)') + ' · Offshore = 4ZTI';
+    renderScopeButtons();
+  }
+
+  var wrap = document.getElementById('cfWrap');
+  var standalone = document.body.classList.contains('cf-standalone');
+  var hostTheme = !standalone;  // embedded: follow the host page's light class unless told otherwise
+
+  function setLight(on) {
+    state.light = !!on;
+    wrap.classList.toggle('light', state.light);
+    if (standalone) {
+      document.documentElement.classList.toggle('light', state.light);
+      document.body.classList.toggle('light', state.light);
+    }
+    var b = document.getElementById('cfPrint');
+    b.classList.toggle('on', state.light);
+    b.textContent = state.light ? 'Dark View' : 'Print Ready';
+  }
+  function hostIsLight() {
+    return document.documentElement.classList.contains('light') || document.body.classList.contains('light');
+  }
+  function syncHostTheme() { if (hostTheme) setLight(hostIsLight()); }
+  document.getElementById('cfPrint').addEventListener('click', function () { setLight(!state.light); });
+  window.addEventListener('beforeprint', function () { if (standalone && !state.light) setLight(true); });
+  if (/[?&]theme=light/.test(location.search)) setLight(true);
+  if (/[?&]scope=(onshore|offshore|combined)/.test(location.search)) state.scope = location.search.match(/[?&]scope=(onshore|offshore|combined)/)[1];
+  if (!standalone) {
+    wrap.classList.add('cf-embedded');
+    wrap.classList.add('cf-host-theme');
+    syncHostTheme();
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(syncHostTheme);
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  render();
+
+  function visibleText(el) {
+    var out = [];
+    (function walk(n) {
+      if (n.nodeType === 3) { out.push(n.nodeValue); return; }
+      if (n.nodeType !== 1 || n.tagName === 'SCRIPT' || n.tagName === 'STYLE') return;
+      for (var i = 0; i < n.childNodes.length; i++) walk(n.childNodes[i]);
+    })(el);
+    return out.join(' ');
+  }
+
+  // Self-check: rendered rows match the payload for every scope, signs and windows agree.
+  window.__cashflow = {
+    setScope: function (s) { state.scope = s; render(); },
+    setLight: setLight,
+    followHostTheme: function (on) { hostTheme = !!on; wrap.classList.toggle('cf-host-theme', hostTheme); if (hostTheme) syncHostTheme(); },
+    check: function () {
+      var failures = [];
+      var keep = state.scope;
+      ['combined', 'onshore', 'offshore'].forEach(function (s) {
+        state.scope = s; render();
+        var sc = DATA.scopes[s] || {};
+        [['cfPast', 'past_week'], ['cfAhead', 'week_ahead']].forEach(function (pair) {
+          var el = document.getElementById(pair[0]);
+          var b = sc[pair[1]] || {};
+          var nIn = el.querySelectorAll('tr[data-kind="in"]').length;
+          var nOut = el.querySelectorAll('tr[data-kind="out"]').length;
+          var eIn = b.available ? (b.inflows || []).length : 0, eOut = b.available ? (b.outflows || []).length : 0;
+          if (nIn !== eIn) failures.push(s + '.' + pair[1] + ': rendered ' + nIn + ' inflows, payload has ' + eIn);
+          if (nOut !== eOut) failures.push(s + '.' + pair[1] + ': rendered ' + nOut + ' outflows, payload has ' + eOut);
+          (b.inflows || []).forEach(function (r) { if (!(r.amount > 0)) failures.push(s + '.' + pair[1] + ': inflow sign'); });
+          (b.outflows || []).forEach(function (r) { if (!(r.amount < 0)) failures.push(s + '.' + pair[1] + ': outflow sign'); });
+          if (b.totals && Math.abs(b.totals.inflows + b.totals.outflows - b.totals.net) > 0.01) failures.push(s + '.' + pair[1] + ': totals do not reconcile');
+        });
+      });
+      state.scope = keep; render();
+      var shown = visibleText(document.getElementById('cfWrap'));
+      if (/domestic/i.test(shown)) failures.push('display uses "Domestic"');
+      if (/4ZT1\b/.test(shown)) failures.push('display shows legacy 4ZT1');
+      return { failures: failures, rendered: true };
+    }
+  };
+})();
+</script>
+</body>
+</html>
