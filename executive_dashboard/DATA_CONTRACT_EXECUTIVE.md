@@ -29,3 +29,21 @@ Follows `FORECAST_DASHBOARD_BUILD_BRIEF.md` Golden Rules:
 - `limit_utilization`: list of `{issuer, tier, exposure_usd, cap_usd, utilization_pct, status, account}` (amber >= 80%, red >= 100%)
 - `lvnav_stability`: list of `{fund_name, account, balance_usd, mtm_nav, par_nav: 1.0, drift_bps, flagged}` (`flagged` true when `|drift_bps| >= 10`)
 - `rate_sensitivity_100bp`: `{portfolio_impact_25bp_usd, portfolio_impact_50bp_usd, portfolio_impact_100bp_usd, cp_opportunity_cost_100bp_usd, lvnav_nav_impact_100bp_usd, by_bucket[]}`
+
+
+## Business-Day Noon Lock Metadata (`meta`, additive optional fields)
+
+| Field | Required | Type | Description |
+|---|---|---|---|
+| `meta.last_updated` | Optional | string (ISO-8601 w/ tz) | Snapshot generation timestamp with explicit timezone offset (e.g. `2026-12-28T12:05:00-05:00`). Validated by `validate_payload()` when present. |
+| `meta.today_status` | Optional | `"preliminary" \| "locked"` | `"preliminary"` before configured `lock_time`, on weekends, or on configured holidays; `"locked"` at/after `lock_time` on business days. |
+| `meta.lock_time` | Optional | string (`HH:MM`) | Configured 24-hour business-day lock cutoff (default `"12:05"`, timezone configurable in `config/executive_config.json`, default `"America/New_York"`). |
+
+
+## Approved Landing Page Contract Additions (Dec 27, 2026)
+
+- **Removed (deprecated & rejected by `validate_payload()`):** `scopes[scope].blotter.planned_count` and `scopes[scope].blotter.planned_usd` ("Executed vs Plan" and "Volume vs target" are removed — there is no daily trade plan).
+- **`scopes[scope].kpis.yield_windows`** *(optional object)*: `today`, `mtd`, `ytd` entries, each with annualized balance-weighted blended `yield_pct` (covering sweep, Gov MMFs, LVNAVs & CP) and `period_label` (`"Today · annualized"`, `"MTD (Dec 1–27) · annualized"`, `"YTD 2026 · annualized"`).
+- **`scopes[scope].blotter.pending_count`** *(optional int)* and **`scopes[scope].blotter.income_today_vs_budget`** *(optional object)*: `actual_usd`, `budget_usd`, `variance_usd`, `pct_of_budget`, `annualized_yield_pct`, `mtd_actual_usd`, `mtd_budget_usd`, `mtd_pct_of_budget`, `annual_budget_usd` (~400,000,000), `budget_basis` (`"rate_curve_x_projected_avg_balance"`), `coverage` (`"all_in_sweep_gov_mmf_lvnav_cp"`). Combined = exact sum of Onshore 4ZT2 + Offshore 4ZTI.
+- **`scopes[scope].maturity_ladder`** *(extended)*: `max_maturity_date` (`YYYY-MM-DD`), `max_maturity_days`, `bucketing_mode` (`"weekly"` when max ≤ ~13 weeks, else `"weekly_then_monthly"` for W1–W8 weekly then monthly through max maturity; no 6-month fixed horizon; Tier 2 ≤ 90 days), `subtitle`.
+- **`scopes[scope].industry_breakdown`** *(optional object)*: `rows` of `{group, exposure_usd, pct_of_portfolio}` sorted descending by `exposure_usd`, `total_usd` tying 100% to `total_portfolio_usd`, and `direct_bank_tie_note` reconciling Direct Banks vs LVNAV look-through.

@@ -1,27 +1,29 @@
 # WORK AGENT HANDOFF — Merck Treasury Performance, Exposure, Cash Flow & Executive Dashboard
 
 **CRITICAL VISUAL PRESERVATION RULE — READ FIRST**
-1. **Take the approved template files verbatim.**
-2. **Verify each template against its listed SHA-256 hash below before installing.**
-3. **Make NO visual, CSS, layout, or chart edits.**
-4. **ONLY wire data** (build payloads from internal sources, run `validate_payload()`, and inject via the provided page helpers).
+1. **Copy the approved template files verbatim.**
+2. **Verify every template against its listed SHA-256 hash below BEFORE AND AFTER copying.**
+3. **Make NO visual, CSS, chart, layout, or text edits — zero.**
+4. **ONLY wire data** through the JSON payload (build payloads from internal sources, ensure `validate_payload()` returns `[]`, and inject via the provided page helpers).
+5. **Report back with SHA-256 verification output, `validate_payload()` output (`[]`), and side-by-side screenshots compared against `mockups/exec_dashboard_mockup.html`.**
+6. **DO NOT TOUCH** the existing Performance (Clearwater tie-out) page, the CP Tie-Out Bridge, or any other local Streamlit app upgrades.
 
-> **Provisional Landing Page Note:** `executive_dashboard/executive_dashboard_template.html` visuals are **provisional** while Christian reviews the visual mockup at `mockups/exec_dashboard_mockup.html` (**pending Christian's approval**). Once Christian approves the mockup, its visual shell will replace `executive_dashboard/executive_dashboard_template.html` verbatim while keeping the exact same `/*__EXEC_DASHBOARD_JSON__*/null` and `<!--__CASHFLOW_TABLE_FRAGMENT__-->` payload contract.
+> **Executive Dashboard Landing Page — APPROVED (Dec 27, 2026):** Christian has reviewed and approved `mockups/exec_dashboard_mockup.html`. Its visual shell has been promoted **verbatim** into `executive_dashboard/executive_dashboard_template.html` (zero visual, CSS, chart, layout, or text differences — only the 3 non-visual injection hooks: `#cfFragmentHost` placeholder, `INJECTED_PAYLOAD` JSON hook, and hydration sync).
 
 ---
 
-## SHA-256 Manifest (Verify Before Installing)
+## SHA-256 Manifest (Verify BEFORE and AFTER Copying)
 
 | File | Status | SHA-256 |
 |---|---|---|
-| `perf_dashboard_template.html` | Original (byte-identical to `8cc091e`) | `68a03573bce9c60ebe6c5f9527f2aa5913afaeb158dd983a660c44dbeeabf5e1` |
+| `perf_dashboard_template.html` | Original (byte-identical to `8cc091e`) — **DO NOT TOUCH** | `68a03573bce9c60ebe6c5f9527f2aa5913afaeb158dd983a660c44dbeeabf5e1` |
 | `bank_exposure/bank_exposure_template.html` | Approved module template | `4200b0f8f24d5b5b6e7874e1815f37c58e22ae057e12c699beae82dea6d2fa0d` |
-| `cashflow_table/cashflow_table_template.html` | Approved module template (latest, investment exclusion + footnotes) | `62532c76d522ef1b9572cad996466df199e61b95fd1f874bd4e8ea58e3f0bccc` |
-| `market_policy/market_policy_template.html` | Market & Policy standalone template | `34326f72e41dfc6adbd721cc24cf5c8aef1b4a3e7bea9a9bfb3412e7bdf112be` |
-| `executive_dashboard/executive_dashboard_template.html` | Landing page template (**provisional** pending mockup approval) | `e49ed311d9916c348e53d1a25b36314980dac18af07e2b12585ff7bf1fcf9bdc` |
-| `mockups/exec_dashboard_mockup.html` | Visual reference mockup (**pending Christian's approval**) | `9c93031f2491e03809121c428a0d38004225545eb35c51b082bbe5e0a0898d35` |
+| `cashflow_table/cashflow_table_template.html` | Approved module template (investment exclusion + footnotes) | `62532c76d522ef1b9572cad996466df199e61b95fd1f874bd4e8ea58e3f0bccc` |
+| `market_policy/market_policy_template.html` | Approved Market & Policy standalone template | `34326f72e41dfc6adbd721cc24cf5c8aef1b4a3e7bea9a9bfb3412e7bdf112be` |
+| `executive_dashboard/executive_dashboard_template.html` | **APPROVED (Dec 27, 2026)** Landing page template | `d78d12d56eb74d0e1ddae26a132c60dbcaabb02938b0c5b89f418cb0cce44c3e` |
+| `mockups/exec_dashboard_mockup.html` | **APPROVED (Dec 27, 2026)** Visual reference mockup | `02353a62aa978b211a93579b39242e74a412f78dea4fbf177a0a2d9f0c2e29ba` |
 
-Verification command (PowerShell / Bash):
+Verification command (Bash / Git Bash):
 ```bash
 sha256sum perf_dashboard_template.html \
   bank_exposure/bank_exposure_template.html \
@@ -31,41 +33,73 @@ sha256sum perf_dashboard_template.html \
   mockups/exec_dashboard_mockup.html
 ```
 
+PowerShell equivalent:
+```powershell
+Get-FileHash perf_dashboard_template.html, `
+  bank_exposure/bank_exposure_template.html, `
+  cashflow_table/cashflow_table_template.html, `
+  market_policy/market_policy_template.html, `
+  executive_dashboard/executive_dashboard_template.html, `
+  mockups/exec_dashboard_mockup.html -Algorithm SHA256 | Format-Table -AutoSize
+```
+
 ---
 
-## OPEN ITEMS FOR THE WORK AGENT (non-blocking)
+## Approved Payload Contract Updates (Dec 27, 2026)
 
-These items are also mirrored as config comments in `executive_dashboard/config/executive_config.json`, `bank_exposure/config/limits.json`, and `bank_exposure/config/fund_map.json`:
+- **Removed (rejected by `validate_payload()`):** `scopes[s].blotter.planned_count` and `scopes[s].blotter.planned_usd`. There is **no daily trade plan** — do not emit "Executed vs Plan" or "Volume vs target".
+- **Added / Active fields:**
+  - `meta.last_updated` (ISO-8601 timestamp with timezone), `meta.today_status` (`"preliminary"` | `"locked"`), `meta.lock_time` (`"12:05"`).
+  - `scopes[s].kpis.yield_windows`: `today`, `mtd`, `ytd` annualized balance-weighted blended yields (all-in: sweep, Gov MMFs, LVNAVs, CP).
+  - `scopes[s].blotter.pending_count` and `scopes[s].blotter.income_today_vs_budget`: `actual_usd`, `budget_usd`, `variance_usd`, `pct_of_budget`, `annualized_yield_pct`, `mtd_actual_usd`, `mtd_budget_usd`, `mtd_pct_of_budget`, `annual_budget_usd` (`400_000_000`, 2027 annual budget where daily slice = rate curve × projected avg balance, all-in sweep/Gov MMFs/LVNAVs/CP). Combined = exact sum of 4ZT2 + 4ZTI.
+  - `scopes[s].maturity_ladder.max_maturity_date`, `max_maturity_days`, `bucketing_mode` (`"weekly"` when max ≤ ~13 weeks, else `"weekly_then_monthly"` with W1–W8 weekly then monthly through max maturity; no 6-month fixed horizon; Tier 2 ≤ 90 days).
+  - `scopes[s].industry_breakdown`: `rows` sorted descending by `exposure_usd`, totaling 100.00% of `total_portfolio_usd`, with `Banks` direct exposure tying to the Bank Exposure tab (LVNAV look-through inside `LVNAV Funds Look-Through`).
 
-1. **Tier 2 Portfolio Cap (3% PLACEHOLDER):** The Tier 2 combined portfolio cap is currently configured as a **3% PLACEHOLDER**. Christian's December 22 notes stated **5%**. Verify with Christian and update `tier2_portfolio_cap_pct` in `executive_dashboard/config/executive_config.json` and `tier2_combined_cap_pct` in `bank_exposure/config/limits.json`.
-2. **Per-Bank Direct CP Limits (empty slot):** The per-bank direct CP limits slot is currently empty and displays `"Waiting for direct bank limits file"`. When Christian provides his source Excel file, wire it into `direct_bank_limits_source` (and pass `direct_bank_limits_override` into `build_executive_payload()`).
-3. **SSB DIR Classification:** Confirm with Christian whether `SSB DIR` on the Trading Blotter represents the **State Street USD Liquidity LVNAV fund** or a **State Street Bank direct deposit account**, and set `ssb_dir_treatment` (`"fund"` vs `"direct_deposit"`) accordingly (currently defaults to `"fund"` with a warning).
+---
+
+## OPEN ITEMS FOR THE WORK AGENT (Non-Blocking)
+
+Do NOT block delivery on these items — keep current defaults and flag them in your handoff report for Christian:
+
+1. **Tier 2 Portfolio Cap (3% vs 5%):** Currently configured as a **3% PLACEHOLDER** in `executive_dashboard/config/executive_config.json` (`tier2_portfolio_cap_pct`) and `bank_exposure/config/limits.json` (`tier2_combined_cap_pct`). Christian's Dec 22 notes stated **5%**. Confirm final cap with Christian.
+2. **Per-Bank Direct CP Limits File:** Currently an empty slot displaying `"Waiting for direct bank limits file"`. Wire Christian's source Excel file into `direct_bank_limits_source` / `direct_bank_limits_override` once provided.
+3. **SSB DIR Treatment (`fund` vs `direct_deposit`):** Confirm whether `SSB DIR` on the Trading Blotter is the **State Street USD Liquidity LVNAV fund** or a **State Street Bank direct deposit account**, and set `ssb_dir_treatment` accordingly (defaults to `"fund"` with a warning).
+4. **"Investment income" Lines in Cash Flow Table:** Investment principal/trade lines (CP maturities/purchases, MMF/LVNAV subscriptions/redemptions) are excluded from the Past Week / Week Ahead operating cash flow tables. Confirm with Christian whether `"Investment income"` (interest/dividend coupon receipt) lines should remain in the cash flow table or also be excluded.
 
 ---
 
 ## Data Wiring Guide (Data Only — No Visual Edits)
 
-1. **Breakeven Analysis Engine (`app/ui_trading.py`):**
-   Replace the reference Act/360 adapter in `market_policy/calc/breakeven.py` by registering Christian's existing Breakeven Analysis engine:
-   ```python
-   from market_policy.calc.breakeven import BreakevenAdapter, register_breakeven_adapter
-   from app.ui_trading import compute_breakeven_rate  # existing Streamlit engine
-
-   class UiTradingBreakevenAdapter(BreakevenAdapter):
-       engine_name = "app.ui_trading"
-       def breakeven_rate(self, holding, scenario):
-           return compute_breakeven_rate(holding, scenario)
-
-   register_breakeven_adapter(UiTradingBreakevenAdapter())
-   ```
-2. **Market & Policy Inputs:**
-   - Daily Bloomberg WIRP export (CSV/Excel): pass path to `market_policy.build_payload.build_market_policy_payload(wirp_path=..., pm_holdings_path=...)`. Adjust column headers in `market_policy/config/wirp_columns.json` if needed.
-   - Optional CME FedWatch EOD API (~$25/mo, OAuth2): disabled by default in `market_policy/config/cme_fedwatch_config.json`. Set `enabled: true` and export `CME_FEDWATCH_CLIENT_ID` / `CME_FEDWATCH_CLIENT_SECRET` to enable.
-3. **Cash Flow Table (`cashflow_table/`):**
+1. **Snapshot Columns & Entity Prefixes:**
+   - Forecast snapshot columns use `T2_` (Onshore `4ZT2`) and `TI_` (Offshore `4ZTI`) prefixes — **never** emit `"Domestic"`; normalize all entity labels to `Combined`, `4ZT2`, `4ZTI`.
    - Primary forecast input is the saved forecast snapshot via `cashflow_table.loaders.forecast.load_forecast_snapshot()` and `cashflow_table.build_payload.build_from_files(daily_master_path=..., snapshot_path=...)`.
-   - `executive_dashboard/page_executive_dashboard.py` automatically embeds `render_cashflow_table_fragment(payload)` inline in the page markup (full width below the waterfall + limit bars row, above the exposure tabs) so scripts run cleanly and follow the host Print Ready `light` class.
-4. **Bank Exposure (`bank_exposure/`):**
-   - Build via `bank_exposure.build_payload.build_bank_exposure_payload(...)` and pass into `build_executive_payload(..., bank_exposure=be_payload)`.
-   - Full standalone view is also available via `bank_exposure.page_bank_exposure.render_bank_exposure_section(be_payload)`.
-5. **Existing Performance Files (DO NOT MODIFY):**
-   - `perf_dashboard_template.html`, `page_treasury_perf.py`, `perf_engine.py`, `DATA_CONTRACT.md`, `README.md`, and `sample_data.json` remain byte-identical to commit `8cc091e`.
+2. **PM Export Columns:**
+   - Wire Bloomberg PM Export holdings (Account/Entity, Issuer, Instrument Type, Bloomberg Industry Group, Par/Market Value, Yield, Maturity Date, Rating/Tier, MTM NAV for LVNAVs) into `bank_exposure` and `executive_dashboard` builders.
+3. **Bloomberg WIRP & Breakeven Analysis Engine (`app/ui_trading.py`):**
+   - Pass daily Bloomberg WIRP export (CSV/Excel) to `market_policy.build_payload.build_market_policy_payload(wirp_path=..., pm_holdings_path=...)` (adjust column headers in `market_policy/config/wirp_columns.json` if needed).
+   - Register Christian's existing Breakeven Analysis engine from `app/ui_trading.py` into `market_policy/calc/breakeven.py`:
+     ```python
+     from market_policy.calc.breakeven import BreakevenAdapter, register_breakeven_adapter
+     from app.ui_trading import compute_breakeven_rate  # existing Streamlit engine
+
+     class UiTradingBreakevenAdapter(BreakevenAdapter):
+         engine_name = "app.ui_trading"
+         def breakeven_rate(self, holding, scenario):
+             return compute_breakeven_rate(holding, scenario)
+
+     register_breakeven_adapter(UiTradingBreakevenAdapter())
+     ```
+   - Optional CME FedWatch EOD API (~$25/mo, OAuth2) stays disabled by default in `market_policy/config/cme_fedwatch_config.json`.
+4. **2027 $400mm Annual Income Budget:**
+   - Daily budget slice = `budget rate curve × projected average balance` (all-in: sweep, Gov MMFs, LVNAVs & CP), summing to ~$400mm annual 2027 budget; Combined = exact sum of 4ZT2 + 4ZTI.
+5. **Business-Day Noon Lock (12:05 `America/New_York`):**
+   - Config: `executive_dashboard/config/executive_config.json` → `noon_lock` (`lock_time: "12:05"`, `timezone: "America/New_York"`, `business_days: ["Mon".."Fri"]`, optional `holidays_path`).
+   - Helper: `executive_dashboard/noon_lock.py` → `run_noon_lock_refresh(payload_builder=..., snapshot_dir=...)` stamps `meta.last_updated`, `meta.today_status` (`"preliminary"` before 12:05 ET or non-business days; `"locked"` at/after 12:05 ET on business days), and `meta.lock_time`, validates via `validate_payload()`, and persists the locked daily snapshot locally.
+   - Schedule at 12:05 `America/New_York` Mon–Fri via:
+     - **Windows Task Scheduler:** Mon–Fri `12:05` running `python -m executive_dashboard.noon_lock --snapshot-dir <internal_dir>`
+     - **Cron:** `5 12 * * 1-5` (`TZ=America/New_York`)
+     - **Databricks Job:** Quartz cron `0 5 12 ? * MON-FRI` (`America/New_York`)
+6. **Existing Performance & Local Upgrades (DO NOT TOUCH):**
+   - Do **not** modify `perf_dashboard_template.html`, `page_treasury_perf.py`, `perf_engine.py`, `DATA_CONTRACT.md`, `README.md`, `sample_data.json`, the existing **Performance (Clearwater tie-out)** page, the **CP Tie-Out Bridge**, or any other local Streamlit app upgrades.
+7. **Synthetic-Only Public Repo Rule:**
+   - **NEVER** commit real Merck data, balances, account numbers, counterparties, Excel workbooks (`.xlsx`/`.xlsm`), `.env` files, or proprietary data to `cjende1/treasury-performance-dashboard`.

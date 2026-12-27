@@ -476,7 +476,7 @@
   }
   .exc-detail { font-size: 10.5px; color: var(--text-secondary); }
 
-  /* Blotter Strip */
+  /* Blotter Strip (original thin strip preserved) */
   .blotter-strip {
     background: var(--bg-surface);
     border: 1px solid var(--border-hairline);
@@ -484,7 +484,7 @@
     padding: 10px 14px;
     margin-bottom: 10px;
     display: grid;
-    grid-template-columns: auto minmax(140px, 210px) auto auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(280px, 1.4fr) minmax(0, 1fr);
     gap: 10px 18px;
     align-items: center;
     box-shadow: var(--shadow-card);
@@ -571,6 +571,12 @@
   }
   tr:last-child td { border-bottom: none; }
   th.r, td.r { text-align: right; }
+  .tfoot-row td {
+    font-weight: 700;
+    background: var(--bg-surface-2);
+    border-top: 1px solid var(--border-strong);
+    border-bottom: none;
+  }
   .flow-in { color: var(--status-ok); font-weight: 600; }
   .flow-out { color: var(--status-bad); font-weight: 600; }
 
@@ -619,6 +625,7 @@
   .chart-box { width: 100%; height: 270px; }
   .chart-box-sm { width: 100%; height: 245px; }
   .chart-box-exp { width: 100%; height: 260px; }
+  .chart-box-ind { width: 100%; height: 310px; }
 
   /* Responsive */
   @media (max-width: 1180px) {
@@ -650,6 +657,99 @@
     .market-strip, .blotter-strip { grid-template-columns: 1fr; }
     .ms-source { text-align: left; }
     .kpi-val { font-size: 18px; }
+  }
+
+  
+  /* Yield Window Toggle & Preliminary/Locked Status */
+  .kpi-label { gap: 3px 6px; flex-wrap: wrap; }
+  .mini-seg {
+    display: inline-flex;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 5px;
+    padding: 1px;
+    gap: 1px;
+  }
+  .mini-seg button {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 2px 5px;
+    border-radius: 3px;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .mini-seg button:hover { color: var(--text-primary); }
+  .mini-seg button.active {
+    background: var(--accent-cyan-dim);
+    color: var(--accent-cyan);
+  }
+  .kpi-period {
+    font-size: 10px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .prelim-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    background: var(--status-warn-dim);
+    color: var(--status-warn);
+  }
+  .status-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .lock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
+  }
+  .lock-pill.prelim { background: var(--status-warn-dim); color: var(--status-warn); }
+  .lock-pill.locked { background: var(--status-ok-dim); color: var(--status-ok); }
+  .demo-switch {
+    display: inline-flex;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 5px;
+    padding: 1px;
+  }
+  .demo-switch button {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .demo-switch button.active {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+  @media (max-width: 640px) {
+    .kpi-label { font-size: 9.5px; row-gap: 2px; }
+    .kpi-label span { white-space: nowrap; }
   }
 
   /* Print is ALWAYS light */
@@ -688,7 +788,7 @@
         <button class="nav-item active" data-section="top">Executive Dashboard</button>
         <button class="nav-item" data-section="sec-forecast">Forecast</button>
         <button class="nav-item" data-section="sec-analytics">Analytics</button>
-        <button class="nav-item" data-section="sec-exposure">Exposure + Compliance <span class="nav-pill" id="navWarnPill">1</span></button>
+        <button class="nav-item" data-section="sec-industry">Exposure + Compliance <span class="nav-pill" id="navWarnPill">1</span></button>
       </nav>
     </div>
     <div class="sidebar-foot">
@@ -709,6 +809,13 @@
           <span>·</span>
           <span id="entityLabel">Combined (Onshore 4ZT2 + Offshore 4ZTI)</span>
           <span class="tag-syn">Synthetic Data</span>
+          <span class="status-wrap">
+            <span class="lock-pill prelim" id="lockStatusPill">PRELIMINARY · intraday snapshot 10:42 ET</span>
+            <span class="demo-switch" id="lockDemoSwitch" role="group" aria-label="Preview lock state">
+              <button type="button" class="active" data-lock="preliminary">Prelim</button>
+              <button type="button" data-lock="locked">Locked</button>
+            </span>
+          </span>
         </div>
       </div>
       <div class="topbar-controls">
@@ -734,10 +841,18 @@
         <div class="kpi-val num" id="kpiTotal">$3.62B</div>
         <div class="kpi-sub" id="kpiTotalSub">4ZT2 $1.58B · 4ZTI $2.04B</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label"><span>Yield vs Benchmark</span><span id="kpiBenchTag">SOFR−5</span></div>
+      <div class="kpi-card" id="cardYield">
+        <div class="kpi-label">
+          <span>Yield vs Benchmark</span>
+          <span class="mini-seg" id="yieldWinToggle" role="group" aria-label="Yield Window">
+            <button type="button" class="active" data-win="today">Today</button>
+            <button type="button" data-win="mtd">MTD</button>
+            <button type="button" data-win="ytd">YTD</button>
+          </span>
+        </div>
         <div class="kpi-val num" id="kpiYield">4.38%</div>
-        <div class="kpi-sub"><span class="badge badge-ok" id="kpiSpread">+13 bps</span> <span id="kpiBenchVal">vs 4.25%</span></div>
+        <div class="kpi-sub"><span class="badge badge-ok" id="kpiSpread">+13 bps</span> <span id="kpiBenchVal">vs 4.25% (SOFR−5)</span></div>
+        <div class="kpi-period"><span id="kpiYieldPeriod">Today · annualized</span><span class="prelim-tag" id="yieldPrelimTag">PRELIM</span></div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label"><span>WAM / WAL</span><span>Policy ≤ 60d</span></div>
@@ -789,8 +904,8 @@
       <div class="panel">
         <div class="panel-head">
           <div>
-            <div class="panel-title">6-Month Maturity Ladder (Weekly)</div>
-            <div class="panel-sub">Tier 1 CP · Tier 2 CP · Funds &amp; Sweep — hover bars for maturity &amp; yield breakdown</div>
+            <div class="panel-title">Maturity Ladder</div>
+            <div class="panel-sub" id="ladderSub">Tier 1 CP · Tier 2 CP · Funds &amp; Sweep — W1–W8 weekly, then monthly through max maturity (17-Apr)</div>
           </div>
           <span class="badge badge-neutral num" id="ladderSummary">Next 30d: $1,840mm (50.8%)</span>
         </div>
@@ -809,26 +924,16 @@
       </div>
     </section>
 
-    <!-- Blotter Strip -->
+    <!-- Blotter Strip (thin, plan-free) -->
     <section class="blotter-strip" aria-label="Trading Blotter">
       <div class="ms-block">
         <span class="ms-kicker">Today's Blotter</span>
-        <span class="ms-val num" id="blotterCount">6 / 8 Trades Executed</span>
+        <span class="ms-val num" id="blotterCount">6 Trades Executed · 2 Pending</span>
       </div>
-      <div class="ms-block">
-        <div style="display:flex;justify-content:space-between;font-size:11px;">
-          <span class="ms-kicker">Executed vs Plan</span>
-          <span class="num" style="font-weight:600;" id="blotterPct">75%</span>
-        </div>
-        <div class="prog-track"><div class="prog-fill" id="blotterBar" style="width:75%"></div></div>
-      </div>
-      <div class="ms-block">
-        <span class="ms-kicker">Volume ($mm)</span>
-        <span class="ms-val num" id="blotterVol">$415mm / $550mm</span>
-      </div>
-      <div class="ms-block">
-        <span class="ms-kicker">Avg Rate vs Plan</span>
-        <span class="ms-val num" id="blotterRate">4.41% <span style="color:var(--status-ok);font-size:11px;">(+2 bps)</span></span>
+      <div class="ms-block" id="incomeBlock" title="All-in portfolio income (sweep, Gov MMFs, LVNAVs &amp; CP). 2027 budget $400mm spread daily as rate curve × projected avg balance.">
+        <span class="ms-kicker">Income Today vs Daily Budget <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--text-secondary);" id="incomeYieldSub">(4.38% ann.)</span> <span class="prelim-tag" id="blotterPrelimTag">PRELIM</span></span>
+        <span class="ms-val num" id="blotterIncome">$1.12mm vs $1.08mm <span style="color:var(--status-ok);font-size:11px;">(+$0.04mm, 104%)</span></span>
+        <span style="font-size:10px;color:var(--text-muted);" id="blotterIncomeNote">MTD $29.4mm vs $28.6mm (103%) · Budget: 2027 $400mm (rate curve × avg bal; incl. sweep, Gov MMFs &amp; LVNAVs)</span>
       </div>
       <div class="blotter-pills" id="blotterPills"></div>
     </section>
@@ -896,6 +1001,32 @@
               <tr><th>Date</th><th>Account</th><th>Flow Type</th><th class="r">Amount</th><th>Description</th></tr>
             </thead>
             <tbody id="tblWeekAhead"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Industry Breakdown (Bloomberg Industry Group — PM Export) -->
+    <section class="panel" id="sec-industry" style="margin-bottom:10px;">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Industry Breakdown — Bloomberg Industry Group (PM Export)</div>
+          <div class="panel-sub">Sorted by dollar exposure · Total ties 100% to portfolio · Banks ties to Direct Bank exposure</div>
+        </div>
+        <span class="badge badge-neutral num" id="indTotalBadge">Total: $3,620.0mm (100.0%)</span>
+      </div>
+      <div class="exp-grid">
+        <div>
+          <div id="chartIndustryMain" class="chart-box-ind"></div>
+          <div class="callout-note" id="indFootnote"></div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Bloomberg Industry Group</th><th class="r">Exposure ($mm)</th><th class="r">% of Portfolio</th></tr>
+            </thead>
+            <tbody id="tblIndBody"></tbody>
+            <tfoot id="tblIndFoot"></tfoot>
           </table>
         </div>
       </div>
@@ -1008,33 +1139,63 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   "use strict";
 
   const BENCHMARKS = {
-    sofr_m5:   { label: "SOFR−5",   name: "SOFR − 5 bps",            rate: 4.25 },
-    dcpf3m:    { label: "DCPF3M",   name: "Fed 90d AA Fin CP",       rate: 4.31 },
-    dtb3:      { label: "DTB3",     name: "3M T-Bill",               rate: 4.22 },
-    zti_blend: { label: "4ZTI Bld", name: "4ZTI Sleeve Blend",       rate: 4.34 }
+    sofr_m5:   { label: "SOFR−5",   name: "SOFR − 5 bps",      rates: { today: 4.25, mtd: 4.27, ytd: 4.58 } },
+    dcpf3m:    { label: "DCPF3M",   name: "Fed 90d AA Fin CP", rates: { today: 4.31, mtd: 4.33, ytd: 4.64 } },
+    dtb3:      { label: "DTB3",     name: "3M T-Bill",         rates: { today: 4.22, mtd: 4.24, ytd: 4.54 } },
+    zti_blend: { label: "4ZTI Bld", name: "4ZTI Sleeve Blend", rates: { today: 4.34, mtd: 4.36, ytd: 4.67 } }
+  };
+  const YIELD_PERIOD_LABELS = {
+    today: "Today · annualized",
+    mtd:   "MTD (Dec 1–27) · annualized",
+    ytd:   "YTD 2026 · annualized"
   };
 
-  // Synthetic dataset for Combined (ALL), Onshore 4ZT2, Offshore 4ZTI
+  // Reconciled Bloomberg Industry Group exposure (ties 100% to portfolio total and Direct Bank figure)
+  const INDUSTRY_GROUPS = [
+    { group: "Sovereign / Government",         zt2: 1120.0, zti:   0.0 },
+    { group: "LVNAV Funds Look-Through",       zt2:    0.0, zti: 940.0 },
+    { group: "Banks",                          zt2:  215.0, zti: 470.0 },
+    { group: "Diversified Financial Services", zt2:   48.0, zti: 182.0 },
+    { group: "ABCP / Asset-Backed",            zt2:   35.0, zti: 125.0 },
+    { group: "Auto Manufacturers",             zt2:   22.0, zti: 108.0 },
+    { group: "Pharmaceuticals",                zt2:   40.0, zti:  75.0 },
+    { group: "Utilities",                      zt2:   30.0, zti:  55.0 },
+    { group: "Agencies",                       zt2:   45.0, zti:  25.0 },
+    { group: "Supranational",                  zt2:   15.0, zti:  35.0 },
+    { group: "Other",                          zt2:   10.0, zti:  25.0 }
+  ];
+
+  function getIndustryRows(ent) {
+    const total = ent === "4ZT2" ? 1580.0 : ent === "4ZTI" ? 2040.0 : 3620.0;
+    const rows = INDUSTRY_GROUPS.map(g => {
+      const val = ent === "4ZT2" ? g.zt2 : ent === "4ZTI" ? g.zti : (g.zt2 + g.zti);
+      return { group: g.group, val: val, pct: (val / total) * 100 };
+    }).filter(r => r.val > 0).sort((a, b) => b.val - a.val);
+    return { rows, total };
+  }
+
   const DATA = {
     ALL: {
       label: "Combined (Onshore 4ZT2 + Offshore 4ZTI)",
       totalB: 3.62, totalMm: 3620, splitTag: "44% / 56%", totalSub: "4ZT2 $1.58B · 4ZTI $2.04B",
-      yieldPct: 4.38, wam: 38, wal: 49, wamSub: "CP WAM 54d · MMF WAM 22d",
+      yields: { today: 4.38, mtd: 4.41, ytd: 4.73 }, wam: 38, wal: 49, wamSub: "CP WAM 54d · MMF WAM 22d",
       bankMm: 1142, bankPct: 31.5, bankSub: "Direct $685mm · LVNAV $457mm",
       compBadge: { text: "1 WARN · 0 BREACH", cls: "badge-warn", sub: "2 near cap · 1 unclassified · 1 stale", pill: "1" },
       msImpact: "+25bp: −$0.96mm · +50bp: −$1.91mm",
       topRateNames: [
-        { name: "Bank A", days: 92, mv: 96, be: "4.52%" },
-        { name: "Bank C", days: 108, mv: 88, be: "4.58%" },
-        { name: "Auto Fin Co. D", days: 85, mv: 74, be: "4.49%" }
+        { name: "Bank A", days: 92, be: "4.52%" },
+        { name: "Bank C", days: 108, be: "4.58%" },
+        { name: "Auto Fin Co. D", days: 85, be: "4.49%" }
       ],
       ladderSummary: "Next 30d: $1,840mm (50.8%)",
       ladder: {
-        weeks: ["W1","W2","W3","W4","W5","W6","W7","W8","W9","W10","W11","W12","W13","W14","W15","W16","W17","W18","W19","W20","W21","W22","W23","W24","W25","W26"],
-        t1:    [210,165,140,155,130,115,105,120,95,88,92,80,75,68,62,55,48,42,38,34,30,26,22,18,15,12],
-        t2:    [18,14,12,15,10,12,8,10,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        funds: [940,180,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        avgYld:[4.29,4.33,4.36,4.38,4.40,4.41,4.42,4.43,4.44,4.45,4.46,4.47,4.48,4.49,4.50,4.50,4.51,4.51,4.52,4.52,4.53,4.53,4.54,4.54,4.55,4.55]
+        maxMaturity: "17-Apr", maxDays: 111,
+        subtitle: "Tier 1 CP · Tier 2 CP · Funds & Sweep — W1–W8 weekly, then monthly through max maturity (17-Apr)",
+        weeks: ["W1","W2","W3","W4","W5","W6","W7","W8","Mar '27","Apr '27"],
+        t1:    [245,195,170,185,160,145,135,150,645,365],
+        t2:    [18,14,12,15,10,12,8,10,6,0],
+        funds: [940,180,0,0,0,0,0,0,0,0],
+        avgYld:[4.29,4.33,4.36,4.38,4.40,4.41,4.42,4.43,4.47,4.51]
       },
       exceptions: [
         { cls: "warn", title: "Bank A — 89.2% of Tier 1 Cap", tag: "NEAR CAP", detail: "$88.0mm vs $98.6mm limit (3% cash − $10mm buffer)" },
@@ -1043,7 +1204,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         { cls: "ok",   title: "Fund Holdings As-Of Check", tag: "1 STALE", detail: "BlackRock Dec 26 · JPM Dec 26 · SSGA Dec 24 (3d lag)" }
       ],
       blotter: {
-        count: "6 / 8 Trades Executed", pct: 75, vol: "$415mm / $550mm", rate: "4.41%", diff: "+2 bps",
+        count: "6 Trades Executed · 2 Pending", incomeActual: "$1.12mm", incomeBudget: "$1.08mm", incomeVar: "+$0.04mm, 104%", incomeYld: "4.38% ann.", incomeMtd: "MTD $29.4mm vs $28.6mm (103%) · Budget: 2027 $400mm (rate curve × avg bal; incl. sweep, Gov MMFs & LVNAVs)",
         pills: ["4ZT2 Sweep +$110mm", "4ZTI Bank B 35d $95mm @ 4.44%", "4ZTI Tech Corp E 60d $80mm @ 4.46%", "2 Pending ($135mm)"]
       },
       wfDelta: "Net +$185mm",
@@ -1088,7 +1249,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
           names: ["Bank A","Bank B","Bank C","Bank D","Bank E","Bank F"],
           direct:   [88, 76, 72, 62, 54, 48],
           indirect: [52, 48, 41, 38, 33, 29],
-          note: "Unsecured bank % excludes repo, sovereigns, and supranationals. Per-bank direct CP limit slot: awaiting Excel upload. SSB Direct defaults to fund look-through (configurable).",
+          note: "Direct Bank CP/CD totals $685.0mm (tying to Banks in Industry Breakdown) plus $457.0mm indirect LVNAV bank look-through = $1,142.0mm total bank exposure. Unsecured bank % excludes repo & supranationals. Per-bank direct limit slot: awaiting Excel upload.",
           headers: ["Bank Parent","Direct ($mm)","Indirect ($mm)","Total ($mm)","% Port","Status"],
           rows: [
             ["Bank A", "$88.0", "$52.0", "$140.0", "3.87%", "WARN (89% T1)"],
@@ -1097,20 +1258,6 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
             ["Bank D", "$62.0", "$38.0", "$100.0", "2.76%", "PASS"],
             ["Bank E", "$54.0", "$33.0", "$87.0",  "2.40%", "PASS"],
             ["Bank F", "$48.0", "$29.0", "$77.0",  "2.13%", "PASS"]
-          ]
-        },
-        industry: {
-          names: ["Banks","Gov / MMF","Fin Services","Industrial","Technology","Healthcare","Utilities"],
-          values: [1142, 1120, 425, 340, 265, 198, 130],
-          note: "Classified via Bloomberg Industry Group → Subgroup → manual overrides CSV. 1 unclassified issuer ($14.5mm) flagged in Exceptions.",
-          headers: ["Industry Group","Exposure ($mm)","% of Portfolio","Issuers"],
-          rows: [
-            ["Banks (Direct + Indirect)", "$1,142.0", "31.5%", "14"],
-            ["Gov / Treasury MMFs",       "$1,120.0", "30.9%", "4"],
-            ["Financial Services",        "$425.0",   "11.7%", "7"],
-            ["Industrial",                "$340.0",   "9.4%",  "6"],
-            ["Technology",                "$265.0",   "7.3%",  "4"],
-            ["Healthcare & Utilities",    "$328.0",   "9.1%",  "5"]
           ]
         },
         top10: {
@@ -1151,29 +1298,31 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     "4ZT2": {
       label: "Onshore 4ZT2 (Gov MMF + Sweep + Short CP)",
       totalB: 1.58, totalMm: 1580, splitTag: "Onshore", totalSub: "Gov MMFs $1.12B · Sweep $195mm · CP $265mm",
-      yieldPct: 4.30, wam: 21, wal: 29, wamSub: "Gov MMF WAM 19d · Short CP 28d",
+      yields: { today: 4.30, mtd: 4.32, ytd: 4.63 }, wam: 21, wal: 29, wamSub: "Gov MMF WAM 19d · Short CP 28d",
       bankMm: 284, bankPct: 18.0, bankSub: "Direct $215mm · Sweep $69mm",
       compBadge: { text: "PASS · 0 WARN", cls: "badge-ok", sub: "All Onshore limits within green band", pill: "0" },
       msImpact: "+25bp: −$0.23mm · +50bp: −$0.46mm",
       topRateNames: [
-        { name: "Bank B", days: 48, mv: 55, be: "4.41%" },
-        { name: "Tech Corp. E", days: 42, mv: 48, be: "4.39%" },
-        { name: "Bank D", days: 35, mv: 42, be: "4.37%" }
+        { name: "Bank B", days: 48, be: "4.41%" },
+        { name: "Tech Corp. E", days: 42, be: "4.39%" },
+        { name: "Bank D", days: 35, be: "4.37%" }
       ],
       ladderSummary: "Next 30d: $1,310mm (82.9%)",
       ladder: {
-        weeks: ["W1","W2","W3","W4","W5","W6","W7","W8","W9","W10","W11","W12","W13","W14","W15","W16","W17","W18","W19","W20","W21","W22","W23","W24","W25","W26"],
-        t1:    [85,60,45,40,25,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        t2:    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        funds: [940,180,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        avgYld:[4.26,4.29,4.31,4.33,4.35,4.36,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        maxMaturity: "12-Feb", maxDays: 47,
+        subtitle: "Tier 1 CP · Tier 2 CP · Funds & Sweep — weekly through max maturity (12-Feb)",
+        weeks: ["W1","W2","W3","W4","W5","W6","W7"],
+        t1:    [85,60,45,40,25,10,15],
+        t2:    [0,0,0,0,0,0,0],
+        funds: [940,180,0,0,0,0,0],
+        avgYld:[4.26,4.29,4.31,4.33,4.35,4.36,4.38]
       },
       exceptions: [
         { cls: "ok", title: "All Onshore 4ZT2 Limits Passing", tag: "PASS", detail: "Max single issuer at 55.8% of Tier 1 cap · Zero Tier 2 holdings" },
         { cls: "ok", title: "Gov MMF Liquidity Buffer", tag: "HEALTHY", detail: "70.9% same-day liquidity across BlackRock, Fidelity, MS & GS" }
       ],
       blotter: {
-        count: "3 / 3 Trades Executed", pct: 100, vol: "$190mm / $190mm", rate: "4.31%", diff: "+1 bp",
+        count: "3 Trades Executed", incomeActual: "$0.47mm", incomeBudget: "$0.46mm", incomeVar: "+$0.01mm, 102%", incomeYld: "4.30% ann.", incomeMtd: "MTD $12.3mm vs $12.1mm (102%) · Budget: 2027 $400mm (rate curve × avg bal; incl. sweep & Gov MMFs)",
         pills: ["4ZT2 Sweep +$110mm", "BlackRock Gov MMF +$50mm", "Bank B 28d $30mm @ 4.35%"]
       },
       wfDelta: "Net +$35mm",
@@ -1211,7 +1360,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
           names: ["Bank B","Bank D","Bank A","Bank E"],
           direct:   [55, 42, 38, 28],
           indirect: [22, 18, 16, 13],
-          note: "Onshore 4ZT2 holds predominantly US Treasury / Gov MMFs plus short-dated Tier 1 CP.",
+          note: "Onshore 4ZT2 holds $215.0mm Direct Bank CP/CD (matching Banks in Industry Breakdown) plus $69.0mm overnight bank sweep.",
           headers: ["Bank Parent","Direct ($mm)","Sweep ($mm)","Total ($mm)","% 4ZT2","Status"],
           rows: [
             ["Bank B", "$55.0", "$22.0", "$77.0", "4.87%", "PASS"],
@@ -1220,21 +1369,9 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
             ["Bank E", "$28.0", "$13.0", "$41.0", "2.59%", "PASS"]
           ]
         },
-        industry: {
-          names: ["Gov / MMF","Banks","Technology","Healthcare"],
-          values: [1120, 284, 108, 68],
-          note: "70.9% of Onshore 4ZT2 is in AAA Government Money Market Funds.",
-          headers: ["Industry Group","Exposure ($mm)","% of 4ZT2","Issuers"],
-          rows: [
-            ["Gov / Treasury MMFs", "$1,120.0", "70.9%", "4"],
-            ["Banks",               "$284.0",   "18.0%", "6"],
-            ["Technology",          "$108.0",   "6.8%",  "2"],
-            ["Healthcare",          "$68.0",    "4.3%",  "2"]
-          ]
-        },
         top10: {
-          names: ["BlackRock Gov","Fidelity Gov","MS Gov","GS Gov","Bank B","Bank D","Tech Corp E","Bank A"],
-          values: [360, 310, 245, 205, 77, 60, 48, 54],
+          names: ["BlackRock Gov","Fidelity Gov","MS Gov","GS Gov","Bank B","Bank D","Bank A","Tech Corp E"],
+          values: [360, 310, 245, 205, 77, 60, 54, 48],
           note: "Top Onshore 4ZT2 positions including Gov MMF managers and direct Tier 1 issuers.",
           headers: ["Parent / Fund","Direct ($mm)","Sweep ($mm)","Total ($mm)","% 4ZT2"],
           rows: [
@@ -1268,22 +1405,24 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     "4ZTI": {
       label: "Offshore 4ZTI (LVNAVs + 2–6M Term CP)",
       totalB: 2.04, totalMm: 2040, splitTag: "Offshore", totalSub: "LVNAVs $940mm · Term CP $1.10B",
-      yieldPct: 4.44, wam: 51, wal: 64, wamSub: "Term CP WAM 68d · LVNAV WAM 31d",
+      yields: { today: 4.44, mtd: 4.48, ytd: 4.81 }, wam: 51, wal: 64, wamSub: "Term CP WAM 68d · LVNAV WAM 31d",
       bankMm: 858, bankPct: 42.1, bankSub: "Direct $470mm · LVNAV $388mm",
       compBadge: { text: "1 WARN · 0 BREACH", cls: "badge-warn", sub: "2 near cap · 1 unclassified · SSGA lag", pill: "1" },
       msImpact: "+25bp: −$0.73mm · +50bp: −$1.45mm",
       topRateNames: [
-        { name: "Bank A", days: 92, mv: 96, be: "4.52%" },
-        { name: "Bank C", days: 108, mv: 88, be: "4.58%" },
-        { name: "Auto Fin Co. D", days: 85, mv: 74, be: "4.49%" }
+        { name: "Bank A", days: 92, be: "4.52%" },
+        { name: "Bank C", days: 108, be: "4.58%" },
+        { name: "Auto Fin Co. D", days: 85, be: "4.49%" }
       ],
       ladderSummary: "Next 30d: $530mm (26.0%)",
       ladder: {
-        weeks: ["W1","W2","W3","W4","W5","W6","W7","W8","W9","W10","W11","W12","W13","W14","W15","W16","W17","W18","W19","W20","W21","W22","W23","W24","W25","W26"],
-        t1:    [125,105,95,115,105,105,105,120,95,88,92,80,75,68,62,55,48,42,38,34,30,26,22,18,15,12],
-        t2:    [18,14,12,15,10,12,8,10,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        funds: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        avgYld:[4.35,4.38,4.40,4.41,4.42,4.43,4.44,4.45,4.46,4.46,4.47,4.48,4.49,4.50,4.50,4.51,4.51,4.52,4.52,4.53,4.53,4.54,4.54,4.55,4.55,4.56]
+        maxMaturity: "17-Apr", maxDays: 111,
+        subtitle: "Tier 1 CP · Tier 2 CP · Funds & Sweep — W1–W8 weekly, then monthly through max maturity (17-Apr)",
+        weeks: ["W1","W2","W3","W4","W5","W6","W7","W8","Mar '27","Apr '27"],
+        t1:    [160,135,125,145,135,135,120,150,645,365],
+        t2:    [18,14,12,15,10,12,8,10,6,0],
+        funds: [0,0,0,0,0,0,0,0,0,0],
+        avgYld:[4.35,4.38,4.40,4.41,4.42,4.43,4.44,4.45,4.48,4.52]
       },
       exceptions: [
         { cls: "warn", title: "Bank A — 89.2% of Tier 1 Cap", tag: "NEAR CAP", detail: "$88.0mm consolidated vs $98.6mm limit" },
@@ -1292,7 +1431,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         { cls: "ok",   title: "SSGA USD Liq LVNAV Holdings Lag", tag: "3D STALE", detail: "As of Dec 24 · BlackRock & JPM fresh (Dec 26)" }
       ],
       blotter: {
-        count: "3 / 5 Trades Executed", pct: 60, vol: "$225mm / $360mm", rate: "4.47%", diff: "+3 bps",
+        count: "3 Trades Executed · 2 Pending", incomeActual: "$0.65mm", incomeBudget: "$0.62mm", incomeVar: "+$0.03mm, 105%", incomeYld: "4.44% ann.", incomeMtd: "MTD $17.1mm vs $16.5mm (104%) · Budget: 2027 $400mm (rate curve × avg bal; incl. LVNAVs & Term CP)",
         pills: ["Bank B 35d $95mm @ 4.44%", "Tech Corp E 60d $80mm @ 4.46%", "Bank C 90d $50mm @ 4.52%", "2 Pending ($135mm)"]
       },
       wfDelta: "Net +$150mm",
@@ -1331,25 +1470,13 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
           names: ["Bank A","Bank C","Bank B","Bank D","Bank E","Bank F"],
           direct:   [50, 72, 21, 20, 26, 48],
           indirect: [52, 41, 48, 38, 33, 29],
-          note: "Offshore 4ZTI carries all 3 LVNAV look-throughs (BlackRock ICS, SSGA USD Liq, JPM USD Liq). Unsecured bank % excludes repo & supras.",
+          note: "Offshore 4ZTI holds $470.0mm Direct Bank CP/CD (matching Banks in Industry Breakdown) plus $388.0mm LVNAV look-through.",
           headers: ["Bank Parent","Direct ($mm)","Indirect ($mm)","Total ($mm)","% 4ZTI","Status"],
           rows: [
             ["Bank A", "$50.0", "$52.0", "$102.0", "5.00%", "WARN (89% T1)"],
             ["Bank C", "$72.0", "$41.0", "$113.0", "5.54%", "PASS"],
             ["Bank B", "$21.5", "$48.0", "$69.5",  "3.41%", "PASS"],
             ["Bank F", "$48.0", "$29.0", "$77.0",  "3.77%", "PASS"]
-          ]
-        },
-        industry: {
-          names: ["Banks","Fin Services","Industrial","Technology","Healthcare","Utilities"],
-          values: [858, 425, 340, 157, 130, 130],
-          note: "Offshore 4ZTI industry distribution across direct CP and LVNAV look-through.",
-          headers: ["Industry Group","Exposure ($mm)","% of 4ZTI","Issuers"],
-          rows: [
-            ["Banks (Direct + Indirect)", "$858.0", "42.1%", "14"],
-            ["Financial Services",        "$425.0", "20.8%", "7"],
-            ["Industrial",                "$340.0", "16.7%", "6"],
-            ["Technology",                "$157.0", "7.7%",  "3"]
           ]
         },
         top10: {
@@ -1385,7 +1512,6 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     }
   };
 
-  // LVNAV 30-day MTM NAV series (synthetic around 1.0000 with +-10bp band)
   const LVNAV_DATES = ["Nov 28","Dec 01","Dec 04","Dec 07","Dec 10","Dec 13","Dec 16","Dec 19","Dec 22","Dec 25","Dec 27"];
   const LVNAV_SERIES = [
     { name: "BlackRock ICS USD", data: [1.00012,1.00015,1.00018,1.00014,1.00019,1.00021,1.00024,1.00020,1.00018,1.00022,1.00021] },
@@ -1393,7 +1519,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     { name: "JPM USD Liq LVNAV",  data: [1.00005,1.00008,1.00006,1.00010,1.00012,1.00009,1.00013,1.00015,1.00011,1.00014,1.00016] }
   ];
 
-  const state = { entity: "ALL", bench: "sofr_m5", expTab: "bank", light: false };
+  const state = { entity: "ALL", bench: "sofr_m5", expTab: "bank", light: false, yieldWin: "today", lockStatus: "preliminary" };
   window.__execState = state;
 
   const charts = {};
@@ -1421,24 +1547,93 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     };
   }
 
+  function renderIndustryPanel(t) {
+    const ent = state.entity;
+    const { rows, total } = getIndustryRows(ent);
+    const bankDirect = ent === "4ZT2" ? 215.0 : ent === "4ZTI" ? 470.0 : 685.0;
+    const lvnavBank = ent === "4ZT2" ? 0.0 : ent === "4ZTI" ? 388.0 : 457.0;
+
+    document.getElementById("indTotalBadge").textContent =
+      "Total: $" + total.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "mm (100.0%)";
+    document.getElementById("indFootnote").textContent =
+      ent === "4ZT2"
+        ? "Banks ($215.0mm) ties directly to Direct Bank CP/CD in Onshore 4ZT2. Zero LVNAV holdings in 4ZT2; Sovereign / Government ($1,120.0mm) reflects AAA Gov MMFs."
+        : "Banks ($" + bankDirect.toFixed(1) + "mm) ties directly to Direct Bank CP/CD on the Bank Exposure tab. Indirect bank look-through ($" + lvnavBank.toFixed(1) + "mm) sits inside LVNAV Funds Look-Through ($940.0mm) so the portfolio total ($" + total.toLocaleString("en-US", { minimumFractionDigits: 1 }) + "mm) does not double-count.";
+
+    document.getElementById("tblIndBody").innerHTML = rows.map(r =>
+      '<tr><td style="font-weight:' + (r.group === "Banks" ? "700" : "500") + '">' + r.group +
+      (r.group === "Banks" ? ' <span class="badge badge-neutral" style="margin-left:4px;">Direct</span>' : "") + '</td>' +
+      '<td class="r num">$' + r.val.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '</td>' +
+      '<td class="r num">' + r.pct.toFixed(2) + '%</td></tr>'
+    ).join("");
+
+    document.getElementById("tblIndFoot").innerHTML =
+      '<tr class="tfoot-row"><td>Total Portfolio</td><td class="r num">$' +
+      total.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) +
+      '</td><td class="r num">100.00%</td></tr>';
+
+    const ch = getChart("chartIndustryMain");
+    ch.setOption({
+      animationDuration: 280,
+      tooltip: {
+        trigger: "axis", axisPointer: { type: "shadow" },
+        backgroundColor: t.bg, borderColor: t.grid, textStyle: { color: t.text, fontSize: 11.5 },
+        formatter: function(params) {
+          const p = params[0];
+          const pct = ((p.value / total) * 100).toFixed(2);
+          return "<strong>" + p.name + "</strong><br/>$" + p.value.toLocaleString("en-US", { minimumFractionDigits: 1 }) + "mm (" + pct + "%)";
+        }
+      },
+      grid: { left: 172, right: 24, top: 8, bottom: 22 },
+      xAxis: {
+        type: "value",
+        splitLine: { lineStyle: { color: t.grid, type: "dashed" } },
+        axisLabel: { color: t.muted, fontSize: 10, formatter: v => "$" + v }
+      },
+      yAxis: {
+        type: "category", inverse: true,
+        data: rows.map(r => r.group),
+        axisLine: { lineStyle: { color: t.grid } },
+        axisLabel: { color: t.sec, fontSize: 10.5 }
+      },
+      series: [{
+        type: "bar", barMaxWidth: 16,
+        data: rows.map(r => ({
+          value: r.val,
+          itemStyle: {
+            color: r.group === "Banks" ? t.blue : (r.group.indexOf("LVNAV") >= 0 ? t.indigo : t.cyan),
+            borderRadius: [0, 3, 3, 0]
+          }
+        }))
+      }]
+    }, true);
+  }
+
   function renderAll() {
     const d = DATA[state.entity];
     const b = BENCHMARKS[state.bench];
     const t = themeTokens();
 
-    // Header & KPIs
     document.getElementById("entityLabel").textContent = d.label;
     document.getElementById("kpiSplitTag").textContent = d.splitTag;
     document.getElementById("kpiTotal").textContent = "$" + d.totalB.toFixed(2) + "B";
     document.getElementById("kpiTotalSub").textContent = d.totalSub;
 
-    const spreadBps = Math.round((d.yieldPct - b.rate) * 100);
-    document.getElementById("kpiBenchTag").textContent = b.label;
-    document.getElementById("kpiYield").textContent = d.yieldPct.toFixed(2) + "%";
+    const yVal = d.yields[state.yieldWin];
+    const bRate = b.rates[state.yieldWin];
+    const spreadBps = Math.round((yVal - bRate) * 100);
+    document.getElementById("kpiYield").textContent = yVal.toFixed(2) + "%";
     const spEl = document.getElementById("kpiSpread");
     spEl.textContent = (spreadBps >= 0 ? "+" : "") + spreadBps + " bps";
     spEl.className = "badge " + (spreadBps >= 0 ? "badge-ok" : "badge-warn");
-    document.getElementById("kpiBenchVal").textContent = "vs " + b.rate.toFixed(2) + "%";
+    document.getElementById("kpiBenchVal").textContent = "vs " + bRate.toFixed(2) + "% (" + b.label + ")";
+    document.getElementById("kpiYieldPeriod").textContent = YIELD_PERIOD_LABELS[state.yieldWin];
+    const isPrelim = state.lockStatus === "preliminary";
+    document.getElementById("yieldPrelimTag").style.display = (isPrelim && state.yieldWin === "today") ? "inline-flex" : "none";
+    document.getElementById("blotterPrelimTag").style.display = isPrelim ? "inline-flex" : "none";
+    const lockPill = document.getElementById("lockStatusPill");
+    lockPill.textContent = isPrelim ? "PRELIMINARY · intraday snapshot 10:42 ET" : "LOCKED · noon close 12:05 ET";
+    lockPill.className = "lock-pill " + (isPrelim ? "prelim" : "locked");
 
     document.getElementById("kpiWamWal").textContent = d.wam + "d / " + d.wal + "d";
     document.getElementById("kpiWamSub").textContent = d.wamSub;
@@ -1450,17 +1645,15 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     document.getElementById("kpiCompSub").textContent = d.compBadge.sub;
     document.getElementById("navWarnPill").textContent = d.compBadge.pill;
 
-    // Market strip
     document.getElementById("msImpact").textContent = d.msImpact;
     document.getElementById("msTopNames").innerHTML = d.topRateNames.map(n =>
       '<span class="rate-chip"><strong>' + n.name + '</strong> <span class="num">' + n.days + 'd · BE ' + n.be + '</span></span>'
     ).join("");
 
-    // Ladder
     document.getElementById("ladderSummary").textContent = d.ladderSummary;
+    document.getElementById("ladderSub").textContent = d.ladder.subtitle;
     renderLadder(d, t);
 
-    // Exceptions
     document.getElementById("excBadge").textContent = d.exceptions.length + " Items";
     document.getElementById("excList").innerHTML = d.exceptions.map(e =>
       '<div class="exc-item ' + e.cls + '">' +
@@ -1469,19 +1662,15 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       '</div>'
     ).join("");
 
-    // Blotter
     document.getElementById("blotterCount").textContent = d.blotter.count;
-    document.getElementById("blotterPct").textContent = d.blotter.pct + "%";
-    document.getElementById("blotterBar").style.width = d.blotter.pct + "%";
-    document.getElementById("blotterVol").textContent = d.blotter.vol;
-    document.getElementById("blotterRate").innerHTML = d.blotter.rate + ' <span style="color:var(--status-ok);font-size:11px;">(' + d.blotter.diff + ')</span>';
+    document.getElementById("incomeYieldSub").textContent = "(" + d.blotter.incomeYld + ")";
+    document.getElementById("blotterIncome").innerHTML = d.blotter.incomeActual + " vs " + d.blotter.incomeBudget + ' <span style="color:var(--status-ok);font-size:11px;">(' + d.blotter.incomeVar + ')</span>';
+    document.getElementById("blotterIncomeNote").textContent = d.blotter.incomeMtd;
     document.getElementById("blotterPills").innerHTML = d.blotter.pills.map(p => '<span class="b-pill num">' + p + '</span>').join("");
 
-    // Waterfall
     document.getElementById("wfDelta").textContent = d.wfDelta;
     renderWaterfall(d, t);
 
-    // Limits
     document.getElementById("capFormula").textContent = "T1 Cap: $" + d.t1CapMm.toFixed(1) + "mm";
     document.getElementById("limitList").innerHTML = d.limits.map(l => {
       const pct = (l.exp / l.cap) * 100;
@@ -1496,7 +1685,6 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       '</div>';
     }).join("");
 
-    // Cash Flow Tables
     document.getElementById("pwNet").textContent = d.pwNet;
     document.getElementById("tblPastWeek").innerHTML = d.pastWeek.map(r =>
       '<tr><td class="num">' + r.date + '</td><td class="num">' + r.acct + '</td>' +
@@ -1513,10 +1701,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       '<td>' + r.desc + '</td></tr>'
     ).join("");
 
-    // Exposure Tab
+    renderIndustryPanel(t);
     renderExposure(d, t);
-
-    // LVNAV & Rate Sensitivity
     renderLvnav(t);
     document.getElementById("rateSensTag").textContent = d.rateSensTag;
     renderRateSens(d, t);
@@ -1527,11 +1713,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     ch.setOption({
       animationDuration: 300,
       tooltip: {
-        trigger: "axis",
-        axisPointer: { type: "shadow" },
-        backgroundColor: t.bg,
-        borderColor: t.grid,
-        textStyle: { color: t.text, fontSize: 11.5 },
+        trigger: "axis", axisPointer: { type: "shadow" },
+        backgroundColor: t.bg, borderColor: t.grid, textStyle: { color: t.text, fontSize: 11.5 },
         formatter: function(params) {
           const idx = params[0].dataIndex;
           const total = d.ladder.t1[idx] + d.ladder.t2[idx] + d.ladder.funds[idx];
@@ -1546,18 +1729,10 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       },
       legend: { top: 0, right: 0, textStyle: { color: t.sec, fontSize: 11 }, itemWidth: 10, itemHeight: 10 },
       grid: { left: 46, right: 12, top: 30, bottom: 26 },
-      xAxis: {
-        type: "category", data: d.ladder.weeks,
-        axisLine: { lineStyle: { color: t.grid } },
-        axisLabel: { color: t.muted, fontSize: 10, interval: 1 }
-      },
-      yAxis: {
-        type: "value", name: "$mm", nameTextStyle: { color: t.muted, fontSize: 10 },
-        splitLine: { lineStyle: { color: t.grid, type: "dashed" } },
-        axisLabel: { color: t.muted, fontSize: 10 }
-      },
+      xAxis: { type: "category", data: d.ladder.weeks, axisLine: { lineStyle: { color: t.grid } }, axisLabel: { color: t.muted, fontSize: 10, interval: 0 } },
+      yAxis: { type: "value", name: "$mm", nameTextStyle: { color: t.muted, fontSize: 10 }, splitLine: { lineStyle: { color: t.grid, type: "dashed" } }, axisLabel: { color: t.muted, fontSize: 10 } },
       series: [
-        { name: "Tier 1 CP", type: "bar", stack: "s", data: d.ladder.t1, itemStyle: { color: t.blue, borderRadius: [0,0,0,0] } },
+        { name: "Tier 1 CP", type: "bar", stack: "s", data: d.ladder.t1, itemStyle: { color: t.blue } },
         { name: "Tier 2 CP", type: "bar", stack: "s", data: d.ladder.t2, itemStyle: { color: t.warn } },
         { name: "Funds & Sweep", type: "bar", stack: "s", data: d.ladder.funds, itemStyle: { color: t.indigo, borderRadius: [3,3,0,0] } }
       ]
@@ -1598,16 +1773,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         }
       },
       grid: { left: 52, right: 12, top: 22, bottom: 38 },
-      xAxis: {
-        type: "category", data: items.map(i => i.name),
-        axisLine: { lineStyle: { color: t.grid } },
-        axisLabel: { color: t.sec, fontSize: 10, interval: 0 }
-      },
-      yAxis: {
-        type: "value", min: Math.max(0, minY),
-        splitLine: { lineStyle: { color: t.grid, type: "dashed" } },
-        axisLabel: { color: t.muted, fontSize: 10, formatter: v => "$" + v }
-      },
+      xAxis: { type: "category", data: items.map(i => i.name), axisLine: { lineStyle: { color: t.grid } }, axisLabel: { color: t.sec, fontSize: 10, interval: 0 } },
+      yAxis: { type: "value", min: Math.max(0, minY), splitLine: { lineStyle: { color: t.grid, type: "dashed" } }, axisLabel: { color: t.muted, fontSize: 10, formatter: v => "$" + v } },
       series: [
         { type: "bar", stack: "wf", silent: true, itemStyle: { color: "transparent" }, data: base },
         {
@@ -1627,11 +1794,22 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
   function renderExposure(d, t) {
     const tab = state.expTab;
-    const ex = d.exposure[tab];
+    let ex = d.exposure[tab];
+    if (tab === "industry") {
+      const ind = getIndustryRows(state.entity);
+      ex = {
+        names: ind.rows.map(r => r.group),
+        values: ind.rows.map(r => r.val),
+        note: document.getElementById("indFootnote").textContent,
+        headers: ["Bloomberg Industry Group", "Exposure ($mm)", "% Port"],
+        rows: ind.rows.map(r => [r.group, "$" + r.val.toLocaleString("en-US", { minimumFractionDigits: 1 }), r.pct.toFixed(2) + "%"])
+          .concat([["Total Portfolio", "$" + ind.total.toLocaleString("en-US", { minimumFractionDigits: 1 }), "100.00%"]])
+      };
+    }
     const ch = getChart("chartExposure");
 
     document.getElementById("expNote").textContent = ex.note;
-    document.getElementById("expThead").innerHTML = "<tr>" + ex.headers.map((h, i) => '<th class="' + (i > 0 && i < ex.headers.length - 1 ? "r" : "") + '">' + h + '</th>').join("") + "</tr>";
+    document.getElementById("expThead").innerHTML = "<tr>" + ex.headers.map((h, i) => '<th class="' + (i > 0 && i < ex.headers.length - 1 ? "r" : (i === ex.headers.length - 1 && tab === "industry" ? "r" : "")) + '">' + h + '</th>').join("") + "</tr>";
     document.getElementById("expTbody").innerHTML = ex.rows.map(r =>
       "<tr>" + r.map((c, i) => {
         const isNum = i > 0 && (c.startsWith("$") || c.endsWith("%") || /^\d+$/.test(c));
@@ -1674,7 +1852,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       ch.setOption({
         animationDuration: 280,
         tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, backgroundColor: t.bg, borderColor: t.grid, textStyle: { color: t.text, fontSize: 11.5 } },
-        grid: { left: 88, right: 20, top: 12, bottom: 24 },
+        grid: { left: tab === "industry" ? 168 : 88, right: 20, top: 12, bottom: 24 },
         xAxis: { type: "value", splitLine: { lineStyle: { color: t.grid, type: "dashed" } }, axisLabel: { color: t.muted, fontSize: 10, formatter: v => "$" + v } },
         yAxis: { type: "category", inverse: true, data: ex.names, axisLine: { lineStyle: { color: t.grid } }, axisLabel: { color: t.sec, fontSize: 10.5 } },
         series: [{ type: "bar", barMaxWidth: 16, data: ex.values, itemStyle: { color: t.cyan, borderRadius: [0,3,3,0] } }]
@@ -1733,12 +1911,29 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     }, true);
   }
 
-  // Event Listeners
   document.querySelectorAll("#entityToggle .seg-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#entityToggle .seg-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       state.entity = btn.getAttribute("data-entity");
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll("#yieldWinToggle button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#yieldWinToggle button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.yieldWin = btn.getAttribute("data-win");
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll("#lockDemoSwitch button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#lockDemoSwitch button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.lockStatus = btn.getAttribute("data-lock");
       renderAll();
     });
   });

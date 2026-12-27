@@ -156,6 +156,9 @@ def build_executive_payload(
     entity_labels: Optional[Dict[str, str]] = None,
     default_benchmark: str = "SOFR−5bps",
     direct_bank_limits_override: Optional[Dict[str, Any]] = None,
+    last_updated: Optional[str] = None,
+    today_status: Optional[str] = None,
+    lock_time: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Assemble an executive_dashboard/v1 payload from modular Treasury inputs."""
     labels = dict(DEFAULT_ENTITY_LABELS)
@@ -264,9 +267,10 @@ def build_executive_payload(
             "kpis": kpis,
             "exceptions": exceptions,
             "maturity_ladder": raw.get("maturity_ladder") or {"buckets": [], "total_maturing_7d_usd": 0.0, "total_maturing_30d_usd": 0.0},
-            "blotter": raw.get("blotter") or {"as_of": as_of, "executed_count": 0, "planned_count": 0, "executed_usd": 0.0, "planned_usd": 0.0, "trades": []},
+            "blotter": raw.get("blotter") or {"as_of": as_of, "executed_count": 0, "pending_count": 0, "executed_usd": 0.0, "income_today_vs_budget": None, "trades": []},
             "waterfall": raw.get("waterfall") or {"unit": "USD millions", "opening_cash": 0.0, "inflows": 0.0, "outflows": 0.0, "projected_ending_cash": 0.0, "flow_keys": [], "flows": []},
             "limit_utilization": limit_util,
+            "industry_breakdown": raw.get("industry_breakdown"),
             "lvnav_stability": lvnav_rows,
             "rate_sensitivity_100bp": rs100,
         }
@@ -277,6 +281,9 @@ def build_executive_payload(
             "title": "Merck Treasury — Executive Dashboard",
             "subtitle": "Daily Liquidity · Yield vs Benchmark · Maturity Ladder · Compliance · Market & Policy",
             "as_of": as_of,
+            **({"last_updated": last_updated} if last_updated is not None else {}),
+            **({"today_status": today_status} if today_status is not None else {}),
+            **({"lock_time": lock_time} if lock_time is not None else {}),
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "synthetic": bool(synthetic),
             "entity_labels": labels,
@@ -312,6 +319,34 @@ def validate_payload(data: Dict[str, Any]) -> List[str]:
                 problems.append(f"'meta.{req}' is missing")
         if "domestic" in json.dumps(meta).lower():
             problems.append("'meta' must not contain 'Domestic'; use 'Onshore' / '4ZT2'")
+        if "last_updated" in meta and meta["last_updated"] is not None:
+            lu = meta["last_updated"]
+            if not isinstance(lu, str):
+                problems.append("'meta.last_updated' must be an ISO-8601 string with timezone")
+            else:
+                try:
+                    parsed_lu = datetime.fromisoformat(lu.replace("Z", "+00:00"))
+                    if parsed_lu.tzinfo is None:
+                        problems.append("'meta.last_updated' must include a timezone offset")
+                except ValueError:
+                    problems.append(f"'meta.last_updated' is not a valid ISO-8601 timestamp: {lu!r}")
+        if "today_status" in meta and meta["today_status"] is not None:
+            if meta["today_status"] not in ("preliminary", "locked"):
+                problems.append(f"'meta.today_status' must be 'preliminary' or 'locked' (got {meta['today_status']!r})")
+        if "lock_time" in meta and meta["lock_time"] is not None:
+            lt = str(meta["lock_time"]).strip()
+            parts = lt.split(":")
+            valid_lt = (
+                len(parts) == 2
+                and len(parts[0]) == 2
+                and len(parts[1]) == 2
+                and parts[0].isdigit()
+                and parts[1].isdigit()
+                and 0 <= int(parts[0]) <= 23
+                and 0 <= int(parts[1]) <= 59
+            )
+            if not valid_lt:
+                problems.append(f"'meta.lock_time' must be 'HH:MM' 24-hour format (got {lt!r})")
 
     cr = data.get("compliance_rules")
     if not isinstance(cr, dict):
@@ -355,6 +390,46 @@ def validate_payload(data: Dict[str, Any]) -> List[str]:
                 problems.append(
                     f"'scopes.{s}.waterfall' identity failed: opening({op}) + flows({net_flows:.2f}) != ending({end})"
                 )
+
+        blotter = sc.get("blotter") or {}
+        for deprecated_key in ("planned_count", "planned_usd"):
+            if deprecated_key in blotter:
+                problems.append(
+                    f"'scopes.{s}.blotter.{deprecated_key}' is deprecated and must be removed (no daily trade plan)"
+                )
+        inc = blotter.get("income_today_vs_budget")
+        if inc is not None:
+            if not isinstance(inc, dict):
+                problems.append(f"'scopes.{s}.blotter.income_today_vs_budget' must be an object")
+            else:
+                for rk in ("actual_usd", "budget_usd", "annual_budget_usd"):
+                    if rk not in inc:
+                        problems.append(f"'scopes.{s}.blotter.income_today_vs_budget.{rk}' is missing")
+
+        yw = kpis.get("yield_windows")
+        if yw is not None:
+            if not isinstance(yw, dict):
+                problems.append(f"'scopes.{s}.kpis.yield_windows' must be an object")
+            else:
+                for wk in ("today", "mtd", "ytd"):
+                    if wk not in yw:
+                        problems.append(f"'scopes.{s}.kpis.yield_windows.{wk}' is missing")
+
+        ml = sc.get("maturity_ladder") or {}
+        if "bucketing_mode" in ml and ml["bucketing_mode"] not in ("weekly", "weekly_then_monthly"):
+            problems.append(f"'scopes.{s}.maturity_ladder.bucketing_mode' must be 'weekly' or 'weekly_then_monthly'")
+
+        ib = sc.get("industry_breakdown")
+        if ib is not None:
+            if not isinstance(ib, dict) or not isinstance(ib.get("rows"), list):
+                problems.append(f"'scopes.{s}.industry_breakdown' must be an object with 'rows' list")
+            else:
+                tot_ind = sum(float(r.get("exposure_usd", 0.0)) for r in ib["rows"])
+                port_tot = float(kpis.get("total_portfolio_usd", 0.0))
+                if port_tot > 0 and abs(tot_ind - port_tot) > max(1.0, port_tot * 0.001):
+                    problems.append(
+                        f"'scopes.{s}.industry_breakdown' sum ({tot_ind:.2f}) does not tie to total_portfolio_usd ({port_tot:.2f})"
+                    )
 
     return problems
 

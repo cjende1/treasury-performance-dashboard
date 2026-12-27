@@ -29,5 +29,18 @@
     "ssb_dir_treatment_note": "Default 'fund' with warning; confirm if SSB DIR is State Street LVNAV or direct deposit."
   },
   "nav_drift_flag_bps": 10,
-  "near_cap_threshold_pct": 80
+  "near_cap_threshold_pct": 80,
+  "noon_lock": {
+    "lock_time": "12:05",
+    "timezone": "America/New_York",
+    "business_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "holidays_path": null,
+    "snapshot_dir": "snapshots"
+  }
 }

@@ -128,7 +128,7 @@ def build_default_sample() -> Dict[str, Any]:
         {"time": "08:42 ET", "account": "4ZTI", "side": "BUY", "issuer": "Synthetic Pacific Banking Corp", "tenor_days": 90, "amount_usd": 50_000_000.0, "rate_pct": 4.54, "status": "EXECUTED"},
         {"time": "09:15 ET", "account": "4ZTI", "side": "BUY", "issuer": "Synthetic Northstar Financial", "tenor_days": 97, "amount_usd": 45_000_000.0, "rate_pct": 4.58, "status": "EXECUTED"},
         {"time": "10:05 ET", "account": "4ZT2", "side": "REDEEM", "issuer": "Synthetic Govt MMF Alpha", "tenor_days": 1, "amount_usd": -60_000_000.0, "rate_pct": 4.34, "status": "EXECUTED"},
-        {"time": "11:30 ET", "account": "4ZTI", "side": "BUY", "issuer": "Synthetic Meridian Capital", "tenor_days": 77, "amount_usd": 35_000_000.0, "rate_pct": 4.51, "status": "PLANNED"},
+        {"time": "11:30 ET", "account": "4ZTI", "side": "BUY", "issuer": "Synthetic Meridian Capital", "tenor_days": 77, "amount_usd": 35_000_000.0, "rate_pct": 4.51, "status": "PENDING"},
     ]
 
     wf_onshore = _make_waterfall(1720.0, [
@@ -160,11 +160,45 @@ def build_default_sample() -> Dict[str, Any]:
         {"fund_name": "JPM USD Liquidity LVNAV", "account": "4ZTI", "balance_usd": 690_000_000.0, "mtm_nav": 0.9989, "wam_days": 35, "wal_days": 51},
     ]
 
+    def _make_industry_breakdown(port_usd: float, weights: list) -> Dict[str, Any]:
+        rows = []
+        allocated = 0.0
+        for idx, (grp, w) in enumerate(weights):
+            exp = round(port_usd - allocated, 2) if idx == len(weights) - 1 else round(port_usd * w, 2)
+            allocated += exp
+            rows.append({"group": grp, "exposure_usd": exp, "pct_of_portfolio": round((exp / port_usd) * 100.0, 2)})
+        rows.sort(key=lambda r: r["exposure_usd"], reverse=True)
+        return {
+            "rows": rows,
+            "total_usd": round(sum(r["exposure_usd"] for r in rows), 2),
+            "direct_bank_tie_note": "Banks ties directly to Direct Bank CP/CD on the Bank Exposure tab; LVNAV bank look-through is inside LVNAV Funds Look-Through so portfolio total does not double-count.",
+        }
+
+    ladder_onshore["max_maturity_date"] = "2027-02-12"
+    ladder_onshore["max_maturity_days"] = 47
+    ladder_onshore["bucketing_mode"] = "weekly"
+    ladder_onshore["subtitle"] = "Tier 1 CP · Tier 2 CP · Funds & Sweep — weekly through max maturity (2027-02-12)"
+
+    ladder_offshore["max_maturity_date"] = "2027-04-17"
+    ladder_offshore["max_maturity_days"] = 111
+    ladder_offshore["bucketing_mode"] = "weekly_then_monthly"
+    ladder_offshore["subtitle"] = "Tier 1 CP · Tier 2 CP · Funds & Sweep — W1–W8 weekly, then monthly through max maturity (2027-04-17)"
+
+    ladder_combined["max_maturity_date"] = "2027-04-17"
+    ladder_combined["max_maturity_days"] = 111
+    ladder_combined["bucketing_mode"] = "weekly_then_monthly"
+    ladder_combined["subtitle"] = "Tier 1 CP · Tier 2 CP · Funds & Sweep — W1–W8 weekly, then monthly through max maturity (2027-04-17)"
+
     scopes_input = {
         "combined": {
             "kpis": {
                 "total_portfolio_usd": 4_203_920_000.0,
                 "book_yield_pct": 4.43,
+                "yield_windows": {
+                    "today": {"yield_pct": 4.43, "period_label": "Today · annualized", "preliminary_applicable": True},
+                    "mtd": {"yield_pct": 4.46, "period_label": "MTD (Dec 1–18) · annualized", "preliminary_applicable": False},
+                    "ytd": {"yield_pct": 4.78, "period_label": "YTD 2026 · annualized", "preliminary_applicable": False},
+                },
                 "benchmarks": _make_benchmarks(4.43),
                 "wam_days": 39.2,
                 "wal_days": 52.6,
@@ -173,18 +207,42 @@ def build_default_sample() -> Dict[str, Any]:
             "blotter": {
                 "as_of": "2026-12-18",
                 "executed_count": 3,
-                "planned_count": 4,
+                "pending_count": 1,
                 "executed_usd": 155_000_000.0,
-                "planned_usd": 190_000_000.0,
+                "income_today_vs_budget": {
+                    "actual_usd": 1_120_000.0,
+                    "budget_usd": 1_080_000.0,
+                    "variance_usd": 40_000.0,
+                    "pct_of_budget": 103.7,
+                    "annualized_yield_pct": 4.43,
+                    "mtd_actual_usd": 29_400_000.0,
+                    "mtd_budget_usd": 28_600_000.0,
+                    "mtd_pct_of_budget": 102.8,
+                    "annual_budget_usd": 400_000_000.0,
+                    "budget_basis": "rate_curve_x_projected_avg_balance",
+                    "coverage": "all_in_sweep_gov_mmf_lvnav_cp",
+                },
                 "trades": blotter_trades,
             },
             "waterfall": wf_combined,
+            "industry_breakdown": _make_industry_breakdown(4_203_920_000.0, [
+                ("Sovereign / Government", 0.3094), ("LVNAV Funds Look-Through", 0.2597),
+                ("Banks", 0.1892), ("Diversified Financial Services", 0.0635),
+                ("ABCP / Asset-Backed", 0.0442), ("Auto Manufacturers", 0.0359),
+                ("Pharmaceuticals", 0.0318), ("Utilities", 0.0235),
+                ("Agencies", 0.0193), ("Supranational", 0.0138), ("Other", 0.0097),
+            ]),
             "lvnav_stability": lvnav_rows,
         },
         "onshore": {
             "kpis": {
                 "total_portfolio_usd": 1_795_000_000.0,
                 "book_yield_pct": 4.36,
+                "yield_windows": {
+                    "today": {"yield_pct": 4.36, "period_label": "Today · annualized", "preliminary_applicable": True},
+                    "mtd": {"yield_pct": 4.38, "period_label": "MTD (Dec 1–18) · annualized", "preliminary_applicable": False},
+                    "ytd": {"yield_pct": 4.68, "period_label": "YTD 2026 · annualized", "preliminary_applicable": False},
+                },
                 "benchmarks": _make_benchmarks(4.36),
                 "wam_days": 28.4,
                 "wal_days": 36.0,
@@ -193,18 +251,42 @@ def build_default_sample() -> Dict[str, Any]:
             "blotter": {
                 "as_of": "2026-12-18",
                 "executed_count": 1,
-                "planned_count": 1,
+                "pending_count": 0,
                 "executed_usd": 60_000_000.0,
-                "planned_usd": 60_000_000.0,
+                "income_today_vs_budget": {
+                    "actual_usd": 470_000.0,
+                    "budget_usd": 460_000.0,
+                    "variance_usd": 10_000.0,
+                    "pct_of_budget": 102.2,
+                    "annualized_yield_pct": 4.36,
+                    "mtd_actual_usd": 12_300_000.0,
+                    "mtd_budget_usd": 12_100_000.0,
+                    "mtd_pct_of_budget": 101.7,
+                    "annual_budget_usd": 400_000_000.0,
+                    "budget_basis": "rate_curve_x_projected_avg_balance",
+                    "coverage": "all_in_sweep_gov_mmf_lvnav_cp",
+                },
                 "trades": [t for t in blotter_trades if t["account"] == "4ZT2"],
             },
             "waterfall": wf_onshore,
+            "industry_breakdown": _make_industry_breakdown(1_795_000_000.0, [
+                ("Sovereign / Government", 0.7089), ("Banks", 0.1361),
+                ("Diversified Financial Services", 0.0304), ("Agencies", 0.0285),
+                ("Pharmaceuticals", 0.0253), ("ABCP / Asset-Backed", 0.0222),
+                ("Utilities", 0.0190), ("Auto Manufacturers", 0.0139),
+                ("Supranational", 0.0095), ("Other", 0.0062),
+            ]),
             "lvnav_stability": [],
         },
         "offshore": {
             "kpis": {
                 "total_portfolio_usd": 2_408_920_000.0,
                 "book_yield_pct": 4.48,
+                "yield_windows": {
+                    "today": {"yield_pct": 4.48, "period_label": "Today · annualized", "preliminary_applicable": True},
+                    "mtd": {"yield_pct": 4.52, "period_label": "MTD (Dec 1–18) · annualized", "preliminary_applicable": False},
+                    "ytd": {"yield_pct": 4.86, "period_label": "YTD 2026 · annualized", "preliminary_applicable": False},
+                },
                 "benchmarks": _make_benchmarks(4.48),
                 "wam_days": 47.3,
                 "wal_days": 65.0,
@@ -213,12 +295,31 @@ def build_default_sample() -> Dict[str, Any]:
             "blotter": {
                 "as_of": "2026-12-18",
                 "executed_count": 2,
-                "planned_count": 3,
+                "pending_count": 1,
                 "executed_usd": 95_000_000.0,
-                "planned_usd": 130_000_000.0,
+                "income_today_vs_budget": {
+                    "actual_usd": 650_000.0,
+                    "budget_usd": 620_000.0,
+                    "variance_usd": 30_000.0,
+                    "pct_of_budget": 104.8,
+                    "annualized_yield_pct": 4.48,
+                    "mtd_actual_usd": 17_100_000.0,
+                    "mtd_budget_usd": 16_500_000.0,
+                    "mtd_pct_of_budget": 103.6,
+                    "annual_budget_usd": 400_000_000.0,
+                    "budget_basis": "rate_curve_x_projected_avg_balance",
+                    "coverage": "all_in_sweep_gov_mmf_lvnav_cp",
+                },
                 "trades": [t for t in blotter_trades if t["account"] == "4ZTI"],
             },
             "waterfall": wf_offshore,
+            "industry_breakdown": _make_industry_breakdown(2_408_920_000.0, [
+                ("LVNAV Funds Look-Through", 0.4608), ("Banks", 0.2304),
+                ("Diversified Financial Services", 0.0892), ("ABCP / Asset-Backed", 0.0613),
+                ("Auto Manufacturers", 0.0529), ("Pharmaceuticals", 0.0368),
+                ("Utilities", 0.0270), ("Supranational", 0.0172),
+                ("Agencies", 0.0122), ("Other", 0.0122),
+            ]),
             "lvnav_stability": lvnav_rows,
         },
     }
@@ -231,6 +332,9 @@ def build_default_sample() -> Dict[str, Any]:
         bank_exposure=bank_payload,
         cashflow_table=cf_payload,
         synthetic=True,
+        last_updated="2026-12-18T10:42:00-05:00",
+        today_status="preliminary",
+        lock_time="12:05",
     )
     errs = validate_payload(payload)
     if errs:

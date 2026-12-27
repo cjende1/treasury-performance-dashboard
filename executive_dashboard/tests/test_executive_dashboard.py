@@ -74,3 +74,23 @@ class TestExecutiveDashboard(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestApprovedContractAdditions(unittest.TestCase):
+    def test_deprecated_blotter_plan_fields_rejected(self):
+        data = json.loads(SAMPLE_PATH.read_text(encoding="utf-8"))
+        assert "planned_count" not in data["scopes"]["combined"]["blotter"]
+        assert "planned_usd" not in data["scopes"]["combined"]["blotter"]
+        assert "income_today_vs_budget" in data["scopes"]["combined"]["blotter"]
+        assert "yield_windows" in data["scopes"]["combined"]["kpis"]
+        assert "industry_breakdown" in data["scopes"]["combined"]
+        assert data["scopes"]["combined"]["maturity_ladder"]["bucketing_mode"] == "weekly_then_monthly"
+        assert data["scopes"]["onshore"]["maturity_ladder"]["bucketing_mode"] == "weekly"
+
+        bad = json.loads(SAMPLE_PATH.read_text(encoding="utf-8"))
+        bad["scopes"]["combined"]["blotter"]["planned_count"] = 5
+        bad["scopes"]["combined"]["blotter"]["planned_usd"] = 100_000_000.0
+        errs = validate_payload(bad)
+        assert any("planned_count" in e for e in errs)
+        assert any("planned_usd" in e for e in errs)
+
