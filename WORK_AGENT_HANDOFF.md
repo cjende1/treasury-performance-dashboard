@@ -103,3 +103,27 @@ Do NOT block delivery on these items — keep current defaults and flag them in 
    - Do **not** modify `perf_dashboard_template.html`, `page_treasury_perf.py`, `perf_engine.py`, `DATA_CONTRACT.md`, `README.md`, `sample_data.json`, the existing **Performance (Clearwater tie-out)** page, the **CP Tie-Out Bridge**, or any other local Streamlit app upgrades.
 7. **Synthetic-Only Public Repo Rule:**
    - **NEVER** commit real Merck data, balances, account numbers, counterparties, Excel workbooks (`.xlsx`/`.xlsm`), `.env` files, or proprietary data to `cjende1/treasury-performance-dashboard`.
+
+## Input File Locations (OneDrive for Business, read-only) — added Dec 27, 2026
+
+Christian's live operational files are on OneDrive for Business. The paths below are config defaults in `executive_dashboard/config/executive_config.json` → `input_paths` (override `onedrive_root`, or pass `root=` / folder overrides to the resolver). Resolved by `common/input_paths.py`.
+
+**OneDrive root:** `OneDrive - Merck Sharp & Dohme LLC` (Explorer shows *OneDrive > Christian - Merck Sharp & Dohme LLC*). On disk usually `%USERPROFILE%\OneDrive - Merck Sharp & Dohme LLC\...`. **Resolve the real root on your machine; do not hardcode a user profile.** Resolution order: explicit override → `input_paths.onedrive_root` → `%OneDriveCommercial%` / `%OneDrive%` (if the folder name matches) → `%USERPROFILE%\OneDrive - Merck Sharp & Dohme LLC` (or `~/...`).
+
+**Live folder:** `<OneDrive root>\Documents - GCM\Daily Trading\01 - Operational Files\`
+- **Daily Master:** `Daily_Master 2026.xlsm`; year-roll pattern `Daily_Master YYYY.xlsm` (latest year, or a requested year). **Exclude** copies with anything after the year, e.g. `Daily_Master 2026 - Forecast as of 12-4.xlsm`.
+- **Current-month Trading Blotter:** `Trading Blotter (12.2026 December).xlsm`; pattern `Trading Blotter (MM.YYYY <Month>).xlsm`. Pick the latest MM.YYYY in the live folder.
+- **Ignore:** `2026 and 2027 Offshore Activity.xlsx`, `New TSAPI_2026.xlsm`, `GCM IC Loans as of 9_15_26.xlsx`, and all subfolders except as noted.
+- **Breakeven:** subfolder `Breakeven Trade Analysis\`. The repo's Breakeven adapter (`market_policy/calc/breakeven.py`) takes no file path — it calls Christian's engine from `app/ui_trading.py` — so this folder is recorded only as the likely location of Breakeven files, **for Christian to confirm**.
+
+**Archive of past monthly blotters:** `<OneDrive root>\Documents - GCM\Daily Trading\01 - Operational Files\adhoc\Monthly Trading Blotters\`
+- Names vary: `Trading Blotter (02.2026 February) v1.xlsm`, `Trading Blotter (02.2025 Feb).xlsm`, `Trading Blotter (05.2025 May) MMF Calcs.xlsm`, `(03.2025 Mar)`, `(04.2025 Apr)`, `(01.2025 Jan)`. Only the `(MM.YYYY` part is parsed. Coverage runs from 01.2025 to 12.2026; a Dec 2026 copy is also in the archive.
+- **Rule:** the live folder always wins for the current month; the archive is used only for prior months (history, MTD/YTD).
+- Several archive files for one month (e.g. a `v1` and the base file): prefer the base name `Trading Blotter (MM.YYYY Month).xlsm`, then the latest modified time, and log a warning.
+
+**Read-only handling:** treat every file as read-only and never write to them. Open with openpyxl `read_only=True, data_only=True`, or copy to a temp file first (`common.input_paths.open_readonly()` copies to a temporary folder and deletes the copy afterwards) because OneDrive / Excel may have them open or locked. Skip `~$` lock files. Never commit any `.xlsx` / `.xlsm`.
+
+**Bank Allocation (per-bank limits):** `<OneDrive root>\Documents - GCM\Month End\Cash and CP Forecast\Cash_Forecast_Manager\inputs\Bank Allocation for dashboard\`, latest `Bank Allocation for Dashboard - *.xlsx` (see open item #2 above). Also recorded in `input_paths.bank_allocation_folder`.
+
+**Resolver API (`common/input_paths.py`):** `resolve_onedrive_root()`, `find_daily_master()`, `find_current_blotter()`, `list_archive_blotters()`, `blotter_for_month(month)`, `resolve_all()`, `open_readonly(path)`.
+**Wiring:** `cashflow_table.build_payload.build_from_files(..., resolve_daily_master=True, onedrive_root=...)` locates the live Daily Master when no `daily_master_path` is given; `bank_exposure.build_bank_exposure_payload(..., daily_master="auto")` does the same for the Tier 1 cap. The Daily Master readers (`cashflow_table/loaders/daily_master.py`, `bank_exposure/calc/compliance.py`) read through a temporary copy. Calculation logic is unchanged; explicit paths still work as before. No payload contract change.

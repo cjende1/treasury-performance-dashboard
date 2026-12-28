@@ -106,6 +106,11 @@ def build_bank_exposure_payload(
                             fund_map=fmap, classifier=clf, cp_amount_unit=cp_amount_unit,
                             pm_cp_position_unit=pm_cp_position_unit, ssb_dir_treatment=ssb_dir_treatment)
 
+    if isinstance(daily_master, str) and daily_master.strip().lower() == "auto":
+        # Locate the live 'Daily_Master YYYY.xlsm' via common/input_paths.py (config: input_paths).
+        from common.input_paths import find_daily_master
+        daily_master = find_daily_master()["path"]
+
     bank = compute_bank_exposure(prep, lt, fmap)
     warnings: List[Dict[str, str]] = []
     # SSB DIR confirmed by Christian (Dec 27, 2026) as the State Street USD Liquidity LVNAV Fund:

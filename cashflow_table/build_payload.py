@@ -254,6 +254,9 @@ def build_from_files(
     snapshot_config_path: Optional[Any] = None,
     current_version_name: Optional[str] = None,
     entity_labels: Optional[Dict[str, str]] = None,
+    resolve_daily_master: bool = False,
+    input_paths_config: Optional[Any] = None,
+    onedrive_root: Optional[Any] = None,
 ) -> Dict[str, Any]:
     """Build the payload.
 
@@ -287,9 +290,18 @@ def build_from_files(
 
     mapping = load_mapping(mapping_path)
     dm_recs, dm_meta = (None, {})
+    resolved_warnings: List[str] = []
+    if daily_master_path is None and resolve_daily_master:
+        # Locate the live 'Daily_Master YYYY.xlsm' via common/input_paths.py (config: input_paths).
+        from common.input_paths import find_daily_master, load_input_paths_config
+        found = find_daily_master(load_input_paths_config(input_paths_config), root=onedrive_root)
+        daily_master_path = found["path"]
+        resolved_warnings = list(found["warnings"])
     if daily_master_path:
         dm_recs, dm_meta = load_daily_master(daily_master_path, mapping)
         dm_meta = dict(dm_meta, source_name="Daily Master")
+        if resolved_warnings:
+            dm_meta["warnings"] = list(dm_meta.get("warnings", [])) + resolved_warnings
     fc_payload = json.loads(Path(forecast_path).read_text(encoding="utf-8")) if forecast_path else None
     fc_recs, fc_meta = load_forecast_daily_flows(
         fc_payload, daily_snapshot_path, (mapping.get("long", {}) or {}).get("unique_id_entity_prefixes"))

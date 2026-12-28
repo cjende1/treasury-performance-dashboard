@@ -53,12 +53,14 @@ def _read_grid(path: Path, sheet: Optional[str]) -> List[List[Any]]:
             import openpyxl  # optional dependency, app side only
         except ImportError as exc:  # pragma: no cover
             raise ImportError("Reading the Daily Master workbook needs openpyxl on the app side") from exc
-        wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
-        try:
-            ws = wb[sheet] if sheet and sheet in wb.sheetnames else wb[wb.sheetnames[0]]
-            return [list(r) for r in ws.iter_rows(values_only=True)]
-        finally:
-            wb.close()
+        from common.input_paths import open_readonly  # read-only temp copy (OneDrive/Excel locks)
+        with open_readonly(path) as readable:
+            wb = openpyxl.load_workbook(readable, read_only=True, data_only=True)
+            try:
+                ws = wb[sheet] if sheet and sheet in wb.sheetnames else wb[wb.sheetnames[0]]
+                return [list(r) for r in ws.iter_rows(values_only=True)]
+            finally:
+                wb.close()
     raise ValueError(f"Unsupported Daily Master file type: {suffix}")
 
 

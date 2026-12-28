@@ -42,6 +42,14 @@ def load_daily_master_caps(path: Any) -> Dict[dt.date, float]:
     Returns {date: cap_usd}. Mirrors cp_maturity_ladder load_daily_master_caps."""
     import openpyxl
     caps: Dict[dt.date, float] = {}
+    from common.input_paths import open_readonly  # read-only temp copy (OneDrive/Excel locks)
+    with open_readonly(path) as readable:
+        caps = _read_daily_master_caps(readable, openpyxl)
+    return caps
+
+
+def _read_daily_master_caps(path: Any, openpyxl: Any) -> Dict[dt.date, float]:
+    caps: Dict[dt.date, float] = {}
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
     try:
         ws = wb["Main"] if "Main" in wb.sheetnames else wb.worksheets[0]

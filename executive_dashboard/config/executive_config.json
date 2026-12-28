@@ -42,5 +42,24 @@
     ],
     "holidays_path": null,
     "snapshot_dir": "snapshots"
+  },
+  "input_paths": {
+    "_comment": "Locations of Christian's live operational files on OneDrive for Business. Paths are relative to the OneDrive root, which is resolved at runtime (override onedrive_root, else %OneDriveCommercial%/%OneDrive% if it matches onedrive_folder_name, else %USERPROFILE%/<onedrive_folder_name>). Never hardcode a user profile. All files are read-only inputs and must never be committed.",
+    "onedrive_root": null,
+    "onedrive_folder_name": "OneDrive - Merck Sharp & Dohme LLC",
+    "live_folder": "Documents - GCM/Daily Trading/01 - Operational Files",
+    "archive_folder": "Documents - GCM/Daily Trading/01 - Operational Files/adhoc/Monthly Trading Blotters",
+    "daily_master_regex": "^Daily_Master (\\d{4})\\.xlsm$",
+    "blotter_regex": "^Trading Blotter \\((\\d{2})\\.(\\d{4})(?: [^)]*)?\\).*\\.xlsm$",
+    "blotter_base_regex": "^Trading Blotter \\((\\d{2})\\.(\\d{4})(?: [^)]*)?\\)\\.xlsm$",
+    "breakeven_folder": "Documents - GCM/Daily Trading/01 - Operational Files/Breakeven Trade Analysis",
+    "bank_allocation_folder": "Documents - GCM/Month End/Cash and CP Forecast/Cash_Forecast_Manager/inputs/Bank Allocation for dashboard",
+    "bank_allocation_glob": "Bank Allocation for Dashboard - *.xlsx",
+    "ignore_files": [
+      "2026 and 2027 Offshore Activity.xlsx",
+      "New TSAPI_2026.xlsm",
+      "GCM IC Loans as of 9_15_26.xlsx"
+    ],
+    "copy_to_temp_before_read": true
   }
 }
