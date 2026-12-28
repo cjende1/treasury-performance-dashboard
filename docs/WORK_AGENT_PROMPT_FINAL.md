@@ -82,10 +82,18 @@ Every single item below was reviewed and approved by Christian and must appear i
 - **NEVER** commit real Merck data, balances, account numbers, counterparties, Excel files (`.xlsx`/`.xlsm`), `.env` files, or proprietary workbooks to `cjende1/treasury-performance-dashboard` or any public repository. All real data stays strictly inside the local Merck environment.
 
 ### 8. Open Items (Non-Blocking — Keep Defaults & Flag in Report)
-Items #1 and #3 were RESOLVED by Christian on Dec 27, 2026; items #2 and #4 remain open.
+Items #1, #2 and #3 were RESOLVED by Christian on Dec 27, 2026; item #4 remains open. New open question: confirm `bank_limit_basis`.
 Do not block integration on these four items; keep current defaults and list their status in your final report:
 1. **RESOLVED (Dec 27, 2026) — Tier 2 portfolio cap = `5%`** of total portfolio (confirmed by Christian). Tier 2 per-issuer `$25mm` and 3-month max maturity unchanged; Tier 1 remains `3% of Daily Master total cash − $10mm buffer`.
-2. **Per-bank direct CP limits file:** currently empty slot (`"Waiting for direct bank limits file"`) — wire once Christian supplies the Excel file.
+2. **RESOLVED (Dec 27, 2026) — Per-bank limits come from the "Bank Exposure Allocation" workbook.**
+   - Path (relative to OneDrive): `Documents - GCM/Month End/Cash and CP Forecast/Cash_Forecast_Manager/inputs/Bank Allocation for dashboard/`
+   - Use the latest file matching `Bank Allocation for Dashboard - *.xlsx` (the month in the name rolls over), or an explicit path if given. Set `direct_bank_limits_folder` (folder) or `direct_bank_limits_source` (explicit file) in `bank_exposure/config/limits.json` to the LOCAL path.
+   - Layout: sheet `Bank Allocations`; A3 `As of`, B3 = as-of date/month; C5 = units label (`$Millions`); header row 6: A `Country`, B `Bloomberg Bank Name`, C `Total`, D `Comments`; data from row 7 until the first fully blank row. Limits are in $ millions.
+   - Reader: `bank_exposure/adapters/bank_limits_excel.py` (openpyxl, read-only, `data_only=True`); layout is configurable under `direct_bank_limits` in `limits.json`. `direct_bank_limits_override` still works.
+   - **The workbook stays local on OneDrive. NEVER commit it, copy it into the repo, or push it to GitHub** (`.xlsx`/`.xlsm` are git-ignored). Do not paste its limit values into code, docs, or reports that leave the Merck environment.
+   - **As-of check:** surface B3 in the payload/footnote and check it against the month in the filename (the Dec 2026 file showed `December 2024` in B3). Report `as_of_mismatch` and the warning in your report.
+   - A limit of 0 is a hard limit (any exposure = BREACH); carry the Comments text through.
+   - **NEW OPEN QUESTION — `bank_limit_basis`:** default `"direct"` (CDs + time deposits + bank CP held directly) vs `"direct_plus_lookthrough"`. Keep `"direct"` and ask Christian to confirm.
 3. **RESOLVED (Dec 27, 2026) — `SSB DIR` = State Street USD Liquidity LVNAV Fund (IE00BBT33N09)** (confirmed by Christian). `ssb_dir_treatment = "fund"`; ambiguity warning removed. State Street look-through uses the fund monthly report sector weights provided Dec 27, 2026 (unsecured bank 62.36%).
 4. **`"Investment income"` lines in cash flow table:** investment principal/trade rows are excluded; confirm with Christian whether interest/dividend `"Investment income"` rows stay in the cash flow table.
 

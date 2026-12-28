@@ -156,6 +156,26 @@ def _derive_exceptions(
     return exceptions
 
 
+def _bank_limit_exceptions(scope_key: str, bank_exposure: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Per-bank allocation exceptions (breach, >= warn utilization, 'No allocation on file', as-of mismatch)."""
+    if not isinstance(bank_exposure, dict):
+        return []
+    out: List[Dict[str, Any]] = []
+    for e in (bank_exposure.get("compliance") or {}).get("bank_limit_exceptions") or []:
+        if e.get("scope") != scope_key:
+            continue
+        accts = e.get("accounts") or []
+        labels = sorted({normalize_entity(a)["account"] for a in accts}) if accts else []
+        out.append({
+            "severity": e.get("severity", "WARN"),
+            "category": e.get("category", "bank_limit"),
+            "title": e.get("title", ""),
+            "detail": e.get("detail", ""),
+            "account": "/".join(labels) if labels else "ALL",
+        })
+    return out
+
+
 def build_executive_payload(
     *,
     as_of: str,
@@ -182,10 +202,18 @@ def build_executive_payload(
     tier1_pct = float(ccfg.get("tier1_daily_master_pct", 0.03))
     tier1_buffer = float(ccfg.get("tier1_buffer_usd", 10_000_000.0))
     tier1_cap = compute_tier1_cap(daily_master_total_cash_usd, tier1_pct, tier1_buffer)
-    direct_limits = direct_bank_limits_override or {
-        "status": "awaiting_source",
-        "message": "Waiting for direct bank limits file",
-    }
+    bank_limits_summary = None
+    if isinstance(bank_exposure, dict):
+        bank_limits_summary = (bank_exposure.get("compliance") or {}).get("direct_bank_limits")
+    if direct_bank_limits_override:
+        direct_limits = direct_bank_limits_override
+    elif isinstance(bank_limits_summary, dict) and bank_limits_summary.get("status") == "loaded":
+        direct_limits = dict(bank_limits_summary)
+    else:
+        direct_limits = {
+            "status": "awaiting_source",
+            "message": "Waiting for direct bank limits file",
+        }
 
     compliance_rules = {
         "daily_master_total_cash_usd": round(float(daily_master_total_cash_usd), 2),
@@ -235,6 +263,9 @@ def build_executive_payload(
         exceptions = raw.get("exceptions")
         if exceptions is None:
             exceptions = _derive_exceptions(scope_key, as_of, bank_exposure, limit_util)
+            exceptions = exceptions + _bank_limit_exceptions(scope_key, bank_exposure)
+            sev_rank = {"BREACH": 0, "WARN": 1, "INFO": 2}
+            exceptions.sort(key=lambda e: sev_rank.get(e["severity"], 9))
 
         if any(e["severity"] == "BREACH" for e in exceptions) or any(r["status"] == "BREACH" for r in limit_util):
             comp_badge = "BREACH"

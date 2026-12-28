@@ -1,0 +1,12 @@
+{
+  "_comment": "Alias map for matching the 'Bloomberg Bank Name' in the Bank Allocation workbook to the exposure parent (PM export FullPCname / Issuer rolled up to parent). Matching first tries a normalized exact match (uppercase, punctuation removed, '&' -> 'AND', whitespace collapsed); if that fails, both names are mapped through this table to a canonical name and compared. Keys and values are names only - this file contains NO limits. Add rows locally as needed.",
+  "aliases": {
+    "AUST AND NZ BANKING GROUP": "AUSTRALIA AND NEW ZEALAND BANKING GROUP",
+    "AUSTRALIA & NEW ZEALAND BANKING GROUP": "AUSTRALIA AND NEW ZEALAND BANKING GROUP",
+    "COMMONWEALTH BANK OF AUSTRAL": "COMMONWEALTH BANK OF AUSTRALIA",
+    "SKANDINAVISKA ENSKILDA BAN-A": "SKANDINAVISKA ENSKILDA BANKEN AB",
+    "SKANDINAVISKA ENSKILDA BANKEN": "SKANDINAVISKA ENSKILDA BANKEN AB",
+    "CAN IMPERIAL BK OF COMMERCE": "CANADIAN IMPERIAL BANK OF COMMERCE",
+    "SYN BK E": "SYNTHETIC BANK E"
+  }
+}

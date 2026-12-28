@@ -1,7 +1,7 @@
 {
   "_comment_open_items": [
     "RESOLVED (Dec 27, 2026): tier2_portfolio_cap_pct = 5.0%. Christian confirmed the Tier 2 portfolio cap is 5%.",
-    "OPEN ITEM 2 (non-blocking): direct_bank_limits_source is empty ('waiting on file'). Point this to Christian's per-bank direct CP limits Excel file when provided.",
+    "RESOLVED (Dec 27, 2026): per-bank limits come from Christian's 'Bank Allocation for Dashboard - <Mon YYYY>.xlsx' workbook (sheet 'Bank Allocations'), read locally by bank_exposure/adapters/bank_limits_excel.py via bank_exposure/config/limits.json (direct_bank_limits_source / direct_bank_limits_folder). The workbook stays on OneDrive and is never committed. OPEN: confirm bank_limit_basis ('direct' default vs 'direct_plus_lookthrough').",
     "RESOLVED (Dec 27, 2026): SSB DIR on the offshore 4ZTI blotter is the State Street USD Liquidity LVNAV Fund (IE00BBT33N09); ssb_dir_treatment = 'fund' (confirmed)."
   ],
   "entity_labels": {

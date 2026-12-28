@@ -149,7 +149,7 @@ Applied to **direct holdings only**, rolled up to parent (`FullPCname`). LVNAV l
 | Tier 2 CP (A-2/P-2) per issuer | `tier2.issuer_cap_usd = 25,000,000` | active |
 | Tier 2 max maturity | `tier2.max_maturity_months = 3` (`max_days_remaining = 92`): flags days remaining > 92 or tenor from last trade to maturity > 92 | active |
 | Tier 2 combined | `tier2.combined_cap_pct = 0.05` of total portfolio | active, confirmed by Christian Dec 27, 2026 (`combined_cap_placeholder: false`, no PLACEHOLDER tag) |
-| Direct bank CP limits per bank | `direct_bank_limits_source = null` | pending — UI shows "Waiting for direct bank limits file from Christian" in place of the per-bank checks; no bank-specific limits are hardcoded |
+| Per-bank Bank Exposure Allocation limits | `direct_bank_limits_source` / `direct_bank_limits_folder` (null in repo) + `direct_bank_limits` layout block | resolved Dec 27, 2026 — read locally from Christian's workbook (never committed); basis `direct` pending confirmation; see section below |
 
 Status: `BREACH` if exposure > limit; `WARN` if utilization ≥ `warn_utilization` (0.90); else `PASS`.
 The caps are firm-wide (total portfolio), so parent exposure is the combined onshore + offshore amount.
@@ -163,3 +163,25 @@ Tier 1, and at least A-2/P-2; Below Tier 2 = A-3/P-3; otherwise Unrated / incomp
 python -m bank_exposure.make_sample
 streamlit run bank_exposure/page_bank_exposure.py
 ```
+
+## Per-Bank 'Bank Exposure Allocation' Limits (open item #2 RESOLVED, Dec 27, 2026)
+
+Christian confirmed the per-bank limits come from his Excel workbook on his work computer (OneDrive). **The workbook stays local and must NEVER be committed** (`.xlsx` / `.xlsm` are git-ignored).
+
+- **Location (relative to OneDrive):** `Documents - GCM/Month End/Cash and CP Forecast/Cash_Forecast_Manager/inputs/Bank Allocation for dashboard/`
+- **File:** latest `Bank Allocation for Dashboard - <Mon YYYY>.xlsx` (the month rolls over). The reader picks the file with the newest month/year in its name (then newest modification time); an explicit path overrides the folder.
+- **Layout (defaults, all configurable in `bank_exposure/config/limits.json` → `direct_bank_limits`):** sheet `Bank Allocations`; A1 title, A2 `Bank Exposure Allocation`; A3 `As of`, **B3 = as-of date/month**; **C5 = units label** (`$Millions`); header row 6: A `Country`, B `Bloomberg Bank Name`, C `Total`, D `Comments`; data from row 7 until the first fully blank row.
+- **As-of check:** B3 is surfaced in `compliance.direct_bank_limits.as_of` and in the footnote. If the B3 month differs from the month in the filename (the Dec 2026 file showed `December 2024` in B3), `as_of_mismatch = true`, a warning is added, and an exceptions entry `Bank allocation 'As of' differs from filename month` is raised.
+- **Reader:** `bank_exposure/adapters/bank_limits_excel.py` (openpyxl, `read_only=True`, `data_only=True`). Configure `direct_bank_limits_source` (explicit file) or `direct_bank_limits_folder` (local folder) in `limits.json`. `direct_bank_limits_override` on `build_executive_payload()` still works.
+- **Name matching:** normalized exact match (uppercase, punctuation removed, `&` → `AND`) between `Bloomberg Bank Name` and the exposure parent (PM export `FullPCname` / Issuer rolled up to parent), then the alias map `bank_exposure/config/bank_limit_aliases.json` (names only, no limits).
+- **Zero limits:** a limit of 0 is a hard limit — any exposure to that bank is a BREACH; the row's comment (e.g. `Allocation reduced to 0`) is carried into the payload.
+- **Basis — OPEN QUESTION for Christian:** `bank_limit_basis` = `"direct"` (default: CDs + time deposits + bank CP held directly) or `"direct_plus_lookthrough"` (adds BlackRock line-level LVNAV look-through; State Street / JPM publish sector data only, so their look-through cannot be allocated to banks). Default `"direct"` **needs Christian's confirmation**.
+- **Thresholds:** `direct_bank_limits.warn_utilization` 0.90, `breach_utilization` 1.00.
+
+### Payload fields (additive, optional)
+- `bank_exposure.compliance.direct_bank_limits` (summary): `status` (`loaded` | `awaiting_source` | `source_missing` | `unreadable`), `message`, `source_file`, `sheet_name`, `as_of`, `as_of_month`, `filename_month`, `as_of_mismatch`, `units_label`, `unit`, `basis`, `basis_label`, `basis_status`, `warn_utilization`, `breach_utilization`, `row_count`, `warnings[]`, `footnote`.
+- `bank_exposure.compliance.scopes[scope].direct_bank_limits[]`: `name`, `amount` (exposure on the chosen basis, firm-wide), `direct`, `lookthrough`, `limit`, `headroom`, `utilization` (ratio; null when limit is 0), `utilization_pct`, `status` (`PASS` | `WARN` | `BREACH` | `NO_ALLOCATION` | `PENDING` when no file), `comment`, `country`, `limit_bank_name`, `match_method` (`normalized_exact` | `alias`), `zero_limit`, `note`, `accounts`, `basis`.
+- `bank_exposure.compliance.scopes[scope].bank_limit_rows_without_exposure[]`: limit rows with no current exposure (information only).
+- `bank_exposure.compliance.bank_limit_exceptions[]`: `scope`, `severity`, `category` (`bank_limit_breach` | `bank_limit_near` | `no_allocation` | `bank_limits_as_of_mismatch`), `title`, `detail`, `bank`, `accounts`. The executive builder appends the entries for each scope to `scopes[scope].exceptions`.
+- `executive_dashboard.compliance_rules.direct_bank_limits`: the summary above when the bank payload has a loaded file (unless `direct_bank_limits_override` is passed).
+- Bank exposure per bank is firm-wide (combined), as for the Tier 1 / Tier 2 issuer checks; a scope view lists the banks held in that account.

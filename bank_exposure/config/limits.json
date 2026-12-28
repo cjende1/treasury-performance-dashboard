@@ -19,6 +19,34 @@
   },
   "warn_utilization": 0.9,
   "direct_bank_limits_source": null,
-  "direct_bank_limits_note": "Direct bank CP limits per bank: pending. Set direct_bank_limits_source to the path of the Excel file Christian will provide (issuer -> limit). Keep that file out of git.",
-  "direct_bank_limits_waiting_message": "Waiting for direct bank limits file from Christian"
+  "direct_bank_limits_note": "Per-bank 'Bank Exposure Allocation' limits. Christian's workbook stays local on OneDrive and must never be committed. Set direct_bank_limits_source to an explicit workbook path, or direct_bank_limits_folder to the local folder; the latest file matching direct_bank_limits.file_glob is then used. Keep the real file out of git.",
+  "direct_bank_limits_waiting_message": "Waiting for direct bank limits file from Christian",
+  "direct_bank_limits_folder": null,
+  "direct_bank_limits": {
+    "folder": null,
+    "folder_relative_to_onedrive": "Documents - GCM/Month End/Cash and CP Forecast/Cash_Forecast_Manager/inputs/Bank Allocation for dashboard",
+    "file_glob": "Bank Allocation for Dashboard - *.xlsx",
+    "sheet_name": "Bank Allocations",
+    "header_row": 6,
+    "data_start_row": 7,
+    "columns": {
+      "country": "A",
+      "bloomberg_bank_name": "B",
+      "limit": "C",
+      "comments": "D"
+    },
+    "as_of_cell": "B3",
+    "units_cell": "C5",
+    "default_unit": "millions",
+    "alias_map_path": "bank_exposure/config/bank_limit_aliases.json",
+    "bank_limit_basis": "direct",
+    "bank_limit_basis_options": [
+      "direct",
+      "direct_plus_lookthrough"
+    ],
+    "bank_limit_basis_status": "DEFAULT 'direct' - needs Christian's confirmation whether the allocation caps direct exposure only or direct + LVNAV look-through.",
+    "warn_utilization": 0.9,
+    "breach_utilization": 1.0,
+    "zero_limit_rule": "A limit of 0 is a hard limit: any exposure to that bank is a BREACH."
+  }
 }

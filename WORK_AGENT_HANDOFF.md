@@ -57,12 +57,12 @@ Get-FileHash perf_dashboard_template.html, `
 
 ---
 
-## OPEN ITEMS FOR THE WORK AGENT (Non-Blocking) — #1 and #3 RESOLVED Dec 27, 2026; #2 and #4 still open
+## OPEN ITEMS FOR THE WORK AGENT (Non-Blocking) — #1, #2 and #3 RESOLVED Dec 27, 2026; #4 still open; NEW: confirm bank_limit_basis
 
 Do NOT block delivery on these items — keep current defaults and flag them in your handoff report for Christian:
 
 1. **RESOLVED (Dec 27, 2026) — Tier 2 Portfolio Cap = 5%:** Christian confirmed the Tier 2 combined portfolio cap is **5%** of total portfolio. Configured as `tier2_portfolio_cap_pct = 5.0` in `executive_dashboard/config/executive_config.json` and `tier2_combined_cap_pct = 0.05` in `bank_exposure/config/limits.json`; placeholder labels removed. Tier 2 per-issuer $25M and 3-month max maturity unchanged. Tier 1 stays 3% of Daily Master total cash − $10mm buffer.
-2. **Per-Bank Direct CP Limits File:** Currently an empty slot displaying `"Waiting for direct bank limits file"`. Wire Christian's source Excel file into `direct_bank_limits_source` / `direct_bank_limits_override` once provided.
+2. **RESOLVED (Dec 27, 2026) — Per-Bank Limits = Bank Exposure Allocation workbook.** Read it locally from OneDrive: `Documents - GCM/Month End/Cash and CP Forecast/Cash_Forecast_Manager/inputs/Bank Allocation for dashboard/`, latest file matching `Bank Allocation for Dashboard - *.xlsx` (explicit path override allowed). Set `direct_bank_limits_folder` (or `direct_bank_limits_source`) in `bank_exposure/config/limits.json` to the LOCAL path. Sheet `Bank Allocations`; B3 = as-of; C5 = units (`$Millions`); header row 6 (A Country, B Bloomberg Bank Name, C Total, D Comments); data from row 7 to the first blank row. **The workbook stays on OneDrive and must NEVER be committed or copied to GitHub.** Check the B3 `As of` value against the filename month and report any mismatch (`as_of_mismatch`). **NEW OPEN QUESTION:** confirm `bank_limit_basis` — `"direct"` (default) or `"direct_plus_lookthrough"`.
 3. **RESOLVED (Dec 27, 2026) — SSB DIR = State Street USD Liquidity LVNAV Fund (IE00BBT33N09):** Christian confirmed `SSB DIR` on the offshore 4ZTI Trading Blotter is the State Street USD Liquidity LVNAV Fund. `ssb_dir_treatment = "fund"`; the ambiguity warning has been removed. The State Street look-through now uses the fund's monthly report sector weights (provided Dec 27, 2026): unsecured bank 62.36%.
 4. **"Investment income" Lines in Cash Flow Table:** Investment principal/trade lines (CP maturities/purchases, MMF/LVNAV subscriptions/redemptions) are excluded from the Past Week / Week Ahead operating cash flow tables. Confirm with Christian whether `"Investment income"` (interest/dividend coupon receipt) lines should remain in the cash flow table or also be excluded.
 

@@ -22,12 +22,21 @@ def read_csv(name):
         return list(csv.DictReader(fh))
 
 
+def sample_limits():
+    """limits.json with the SYNTHETIC Bank Allocation sample (CSV, same grid layout as the workbook)."""
+    import json
+    cfg = json.loads((HERE / "config" / "limits.json").read_text(encoding="utf-8"))
+    cfg["direct_bank_limits_source"] = str(INPUTS / "bank_allocation_synthetic.csv")
+    return cfg
+
+
 def build_sample():
     return build_bank_exposure_payload(
         portfolio_manager=read_csv("portfolio_manager_synthetic.csv"),
         fund_balances=read_csv("blotter_fund_balances_synthetic.csv"),
         as_of="2026-12-18",
         synthetic=True,
+        limits=sample_limits(),
     )
 
 

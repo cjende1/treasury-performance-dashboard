@@ -150,6 +150,7 @@ def build_bank_exposure_payload(
         "concentration": compute_concentration(prep, lt),
         "ratings": compute_ratings(prep),
         "compliance": compute_compliance(prep, load_limits(limits), as_of=as_of, daily_master=daily_master,
+                                         lookthrough=lt,
                                          portfolio_totals=portfolio_totals),
         "funds": funds_meta,
         "ssb_dir": {"treatment": prep["ssb_dir_treatment"], "present": bool(ssb_rows),
@@ -226,7 +227,7 @@ def validate_payload(data: Dict[str, Any]) -> List[str]:
     if not isinstance(c, dict) or not isinstance(c.get("scopes"), dict):
         p.append("'compliance.scopes' must be an object")
     else:
-        ok = {"PASS", "WARN", "BREACH", "PENDING", "N/A"}
+        ok = {"PASS", "WARN", "BREACH", "PENDING", "N/A", "NO_ALLOCATION"}
         for sc in SCOPES:
             s = c["scopes"].get(sc)
             if not isinstance(s, dict):

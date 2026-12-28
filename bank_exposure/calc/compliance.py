@@ -22,6 +22,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from ..ingest.common import clean_str, parse_date_any, to_float
 from .common import SCOPES, in_scope
+from .bank_limits import evaluate_bank_limits
 from .concentration import parent_key
 from .ratings import derive_tier, norm_moodys, norm_sp
 
@@ -148,7 +149,8 @@ def _days_between(a: Optional[str], b: Optional[str]) -> Optional[int]:
 
 
 def compute_compliance(prep: Dict[str, Any], limits: Dict[str, Any], as_of: Optional[str] = None,
-                       daily_master: Any = None, portfolio_totals: Optional[Dict[str, float]] = None) -> Dict[str, Any]:
+                       daily_master: Any = None, portfolio_totals: Optional[Dict[str, float]] = None,
+                       lookthrough: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     t1 = limits.get("tier1", {})
     t2 = limits.get("tier2", {})
     warn = float(limits.get("warn_utilization", 0.90))
@@ -159,9 +161,8 @@ def compute_compliance(prep: Dict[str, Any], limits: Dict[str, Any], as_of: Opti
     if daily_master:
         dm_cap, dm_date = daily_master_cap_for(daily_master, as_of, t1.get("daily_master_cap_unit", "millions"))
 
-    bank_limits = load_direct_bank_limits(limits.get("direct_bank_limits_source"),
-                                          limits.get("direct_bank_limits_waiting_message") or WAITING_MESSAGE)
-    bank_limit_by_key = {parent_key(k): v for k, v in bank_limits["limits"].items()}
+    bank_eval = evaluate_bank_limits(prep, lookthrough or {}, limits)
+    bank_limits = bank_eval["summary"]
 
     out: Dict[str, Any] = {
         "basis": "Direct holdings only, rolled up to parent (FullPCname). LVNAV look-through is not tested.",
@@ -173,7 +174,8 @@ def compute_compliance(prep: Dict[str, Any], limits: Dict[str, Any], as_of: Opti
             "tier2_combined_cap_pct": float(t2.get("combined_cap_pct", 0.05)),
             "warn_utilization": warn,
         },
-        "direct_bank_limits": {k: bank_limits[k] for k in ("status", "message")},
+        "direct_bank_limits": bank_limits,
+        "bank_limit_exceptions": bank_eval["exceptions"],
         "scopes": {},
     }
     # The daily caps are firm-wide: based on the TOTAL portfolio (Daily Master Agg_Total Portfolio),
@@ -233,18 +235,13 @@ def compute_compliance(prep: Dict[str, Any], limits: Dict[str, Any], as_of: Opti
                 lim = float(t2.get("issuer_cap_usd", 25_000_000))
                 st, head, util = _status(e["amount"], lim, warn)
                 tier2_rows.append(dict(base, limit=lim, headroom=round(head, 2), utilization=round(util, 4), status=st))
-            if "bank" in e["classification"]:
-                lim = bank_limit_by_key.get(k)
-                if lim is None:
-                    bank_rows.append(dict(base, limit=None, headroom=None, utilization=None, status="PENDING"))
-                else:
-                    st, head, util = _status(e["amount"], lim, warn)
-                    bank_rows.append(dict(base, limit=lim, headroom=round(head, 2), utilization=round(util, 4), status=st))
+        bank_rows = bank_eval["scopes"][scope]["rows"]
+        unused_rows = bank_eval["scopes"][scope]["unused_limit_rows"]
 
         tier2_total = sum(r["mv"] for r in cp if derive_tier(norm_moodys(r.get("moodys")), norm_sp(r.get("sp"))) == "Tier 2")
         comb_limit = float(t2.get("combined_cap_pct", 0.05)) * total
         st, head, util = _status(tier2_total, comb_limit, warn)
-        order = {"BREACH": 0, "WARN": 1, "PASS": 2, "PENDING": 3, "N/A": 4}
+        order = {"BREACH": 0, "WARN": 1, "NO_ALLOCATION": 2, "PASS": 3, "PENDING": 4, "N/A": 5}
         srt = lambda rows: sorted(rows, key=lambda x: (order.get(x["status"], 9), -x["amount"]))
         out["scopes"][scope] = {
             "portfolio_total": round(total, 2),
@@ -262,6 +259,7 @@ def compute_compliance(prep: Dict[str, Any], limits: Dict[str, Any], as_of: Opti
                 "note": t2.get("combined_cap_note", ""),
                 "placeholder_label": "PLACEHOLDER" if t2.get("combined_cap_placeholder", False) else None,
             },
-            "direct_bank_limits": srt(bank_rows),
+            "direct_bank_limits": bank_rows,
+            "bank_limit_rows_without_exposure": unused_rows,
         }
     return out

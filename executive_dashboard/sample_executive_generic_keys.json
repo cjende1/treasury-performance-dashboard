@@ -7,7 +7,7 @@
     "last_updated": "2026-12-18T10:42:00-05:00",
     "today_status": "preliminary",
     "lock_time": "12:05",
-    "generated_at": "2026-12-28T01:15:08+00:00",
+    "generated_at": "2026-12-28T01:27:51+00:00",
     "synthetic": true,
     "entity_labels": {
       "combined": "All Books",
@@ -44,8 +44,24 @@
     "tier2_portfolio_cap_pct": 5.0,
     "tier2_portfolio_cap_status": "CONFIRMED by Christian Dec 27, 2026: 5% of total portfolio",
     "direct_bank_limits": {
-      "status": "awaiting_source",
-      "message": "Waiting for direct bank limits file"
+      "status": "loaded",
+      "message": "Direct bank limits loaded (5 banks) from bank_allocation_synthetic.csv",
+      "source_file": "bank_allocation_synthetic.csv",
+      "sheet_name": null,
+      "as_of": "December 2024",
+      "as_of_month": "2024-12",
+      "filename_month": null,
+      "as_of_mismatch": false,
+      "units_label": "$Millions",
+      "unit": "millions",
+      "basis": "direct",
+      "basis_label": "Direct unsecured bank exposure (CDs, time deposits, bank CP held directly)",
+      "basis_status": "DEFAULT 'direct' - needs Christian's confirmation whether the allocation caps direct exposure only or direct + LVNAV look-through.",
+      "warn_utilization": 0.9,
+      "breach_utilization": 1.0,
+      "row_count": 5,
+      "warnings": [],
+      "footnote": "Bank Exposure Allocation limits: bank_allocation_synthetic.csv - as of December 2024 - basis: direct"
     }
   },
   "scopes": {
@@ -93,7 +109,7 @@
         "bank_exposure_usd": 2429479600.0,
         "bank_exposure_pct": 57.7908,
         "compliance_status": "BREACH",
-        "exception_count": 3
+        "exception_count": 6
       },
       "exceptions": [
         {
@@ -102,6 +118,20 @@
           "title": "Limit breach: Synthetic Consumer",
           "detail": "Tier 2 utilization 119.2% (29.8M vs 25.0M cap)",
           "account": "4ZT2"
+        },
+        {
+          "severity": "BREACH",
+          "category": "bank_limit_breach",
+          "title": "Bank allocation breach: Synthetic Bank C",
+          "detail": "Exposure 89.8M vs allocation 80.0M (112.2%)",
+          "account": "4ZTI"
+        },
+        {
+          "severity": "BREACH",
+          "category": "bank_limit_breach",
+          "title": "Bank allocation breach: Synthetic Bank D",
+          "detail": "Exposure 69.6M vs allocation 0.0M (limit 0: any exposure is a breach) - Allocation reduced to 0",
+          "account": "4ZTI"
         },
         {
           "severity": "WARN",
@@ -116,6 +146,13 @@
           "title": "Unclassified issuer: syn unknown",
           "detail": "USD 14.9M requires Industry/Override mapping.",
           "account": "4ZT2"
+        },
+        {
+          "severity": "WARN",
+          "category": "no_allocation",
+          "title": "No allocation on file: Synthetic Bank E",
+          "detail": "Bank exposure 49.6M has no row in the Bank Exposure Allocation file.",
+          "account": "4ZTI"
         }
       ],
       "maturity_ladder": {
@@ -1014,15 +1051,36 @@
         "wal_days": 65.0,
         "bank_exposure_usd": 2324949600.0,
         "bank_exposure_pct": 60.144,
-        "compliance_status": "WARN",
-        "exception_count": 1
+        "compliance_status": "BREACH",
+        "exception_count": 4
       },
       "exceptions": [
+        {
+          "severity": "BREACH",
+          "category": "bank_limit_breach",
+          "title": "Bank allocation breach: Synthetic Bank C",
+          "detail": "Exposure 89.8M vs allocation 80.0M (112.2%)",
+          "account": "4ZTI"
+        },
+        {
+          "severity": "BREACH",
+          "category": "bank_limit_breach",
+          "title": "Bank allocation breach: Synthetic Bank D",
+          "detail": "Exposure 69.6M vs allocation 0.0M (limit 0: any exposure is a breach) - Allocation reduced to 0",
+          "account": "4ZTI"
+        },
         {
           "severity": "WARN",
           "category": "near_cap",
           "title": "Within 20% of cap: Synthetic Diversified Finance",
           "detail": "Tier 2 utilization 92.4% (23.1M / 25.0M)",
+          "account": "4ZTI"
+        },
+        {
+          "severity": "WARN",
+          "category": "no_allocation",
+          "title": "No allocation on file: Synthetic Bank E",
+          "detail": "Bank exposure 49.6M has no row in the Bank Exposure Allocation file.",
           "account": "4ZTI"
         }
       ],
@@ -1438,7 +1496,7 @@
     "meta": {
       "title": "Market & Policy \u2014 Fed Rate Path & Portfolio Rate Sensitivity",
       "as_of": "2026-12-18",
-      "generated_at": "2026-12-28T01:15:08+00:00",
+      "generated_at": "2026-12-28T01:27:51+00:00",
       "source": "bloomberg_wirp",
       "synthetic": true,
       "entity_labels": {
@@ -3327,7 +3385,7 @@
       "title": "Bank & Counterparty Exposure",
       "subtitle": "Direct CP bank exposure + LVNAV look-through \u00b7 Industry \u00b7 Concentration \u00b7 Ratings",
       "as_of": "2026-12-18",
-      "generated_at": "2026-12-27T20:15:08-05:00",
+      "generated_at": "2026-12-27T20:27:51-05:00",
       "synthetic": true,
       "direct_source": "portfolio_manager",
       "entity_labels": {
@@ -5790,9 +5848,93 @@
         "warn_utilization": 0.9
       },
       "direct_bank_limits": {
-        "status": "awaiting_source",
-        "message": "Waiting for direct bank limits file from Christian"
+        "status": "loaded",
+        "message": "Direct bank limits loaded (5 banks) from bank_allocation_synthetic.csv",
+        "source_file": "bank_allocation_synthetic.csv",
+        "sheet_name": null,
+        "as_of": "December 2024",
+        "as_of_month": "2024-12",
+        "filename_month": null,
+        "as_of_mismatch": false,
+        "units_label": "$Millions",
+        "unit": "millions",
+        "basis": "direct",
+        "basis_label": "Direct unsecured bank exposure (CDs, time deposits, bank CP held directly)",
+        "basis_status": "DEFAULT 'direct' - needs Christian's confirmation whether the allocation caps direct exposure only or direct + LVNAV look-through.",
+        "warn_utilization": 0.9,
+        "breach_utilization": 1.0,
+        "row_count": 5,
+        "warnings": [],
+        "footnote": "Bank Exposure Allocation limits: bank_allocation_synthetic.csv - as of December 2024 - basis: direct"
       },
+      "bank_limit_exceptions": [
+        {
+          "scope": "combined",
+          "severity": "BREACH",
+          "category": "bank_limit_breach",
+          "title": "Bank allocation breach: Synthetic Bank C",
+          "detail": "Exposure 89.8M vs allocation 80.0M (112.2%)",
+          "bank": "Synthetic Bank C",
+          "accounts": [
+            "offshore"
+          ]
+        },
+        {
+          "scope": "combined",
+          "severity": "BREACH",
+          "category": "bank_limit_breach",
+          "title": "Bank allocation breach: Synthetic Bank D",
+          "detail": "Exposure 69.6M vs allocation 0.0M (limit 0: any exposure is a breach) - Allocation reduced to 0",
+          "bank": "Synthetic Bank D",
+          "accounts": [
+            "offshore"
+          ]
+        },
+        {
+          "scope": "combined",
+          "severity": "WARN",
+          "category": "no_allocation",
+          "title": "No allocation on file: Synthetic Bank E",
+          "detail": "Bank exposure 49.6M has no row in the Bank Exposure Allocation file.",
+          "bank": "Synthetic Bank E",
+          "accounts": [
+            "offshore"
+          ]
+        },
+        {
+          "scope": "offshore",
+          "severity": "BREACH",
+          "category": "bank_limit_breach",
+          "title": "Bank allocation breach: Synthetic Bank C",
+          "detail": "Exposure 89.8M vs allocation 80.0M (112.2%)",
+          "bank": "Synthetic Bank C",
+          "accounts": [
+            "offshore"
+          ]
+        },
+        {
+          "scope": "offshore",
+          "severity": "BREACH",
+          "category": "bank_limit_breach",
+          "title": "Bank allocation breach: Synthetic Bank D",
+          "detail": "Exposure 69.6M vs allocation 0.0M (limit 0: any exposure is a breach) - Allocation reduced to 0",
+          "bank": "Synthetic Bank D",
+          "accounts": [
+            "offshore"
+          ]
+        },
+        {
+          "scope": "offshore",
+          "severity": "WARN",
+          "category": "no_allocation",
+          "title": "No allocation on file: Synthetic Bank E",
+          "detail": "Bank exposure 49.6M has no row in the Bank Exposure Allocation file.",
+          "bank": "Synthetic Bank E",
+          "accounts": [
+            "offshore"
+          ]
+        }
+      ],
       "scopes": {
         "combined": {
           "portfolio_total": 4203920000.0,
@@ -5953,62 +6095,110 @@
             {
               "name": "Synthetic Bank C",
               "amount": 89760000.0,
-              "tier": "Tier 1",
+              "direct": 89760000.0,
+              "lookthrough": 0.0,
               "accounts": [
                 "offshore"
               ],
-              "limit": null,
-              "headroom": null,
-              "utilization": null,
-              "status": "PENDING"
+              "basis": "direct",
+              "limit": 80000000.0,
+              "headroom": -9760000.0,
+              "utilization": 1.122,
+              "utilization_pct": 112.2,
+              "status": "BREACH",
+              "comment": null,
+              "country": "GB",
+              "limit_bank_name": "SYNTHETIC BANK C",
+              "match_method": "normalized_exact",
+              "zero_limit": false
             },
             {
               "name": "Synthetic Bank D",
               "amount": 69610000.0,
-              "tier": "Tier 1",
+              "direct": 69610000.0,
+              "lookthrough": 0.0,
               "accounts": [
                 "offshore"
               ],
-              "limit": null,
-              "headroom": null,
+              "basis": "direct",
+              "limit": 0.0,
+              "headroom": -69610000.0,
               "utilization": null,
-              "status": "PENDING"
-            },
-            {
-              "name": "Synthetic Bank A",
-              "amount": 59810000.0,
-              "tier": "Tier 1",
-              "accounts": [
-                "onshore"
-              ],
-              "limit": null,
-              "headroom": null,
-              "utilization": null,
-              "status": "PENDING"
+              "utilization_pct": null,
+              "status": "BREACH",
+              "comment": "Allocation reduced to 0",
+              "country": "CA",
+              "limit_bank_name": "SYNTHETIC BANK D",
+              "match_method": "normalized_exact",
+              "zero_limit": true
             },
             {
               "name": "Synthetic Bank E",
               "amount": 49620000.0,
-              "tier": "Tier 1",
+              "direct": 49620000.0,
+              "lookthrough": 0.0,
               "accounts": [
                 "offshore"
               ],
+              "basis": "direct",
               "limit": null,
               "headroom": null,
               "utilization": null,
-              "status": "PENDING"
+              "utilization_pct": null,
+              "status": "NO_ALLOCATION",
+              "note": "No allocation on file",
+              "comment": null,
+              "limit_bank_name": null,
+              "match_method": null
+            },
+            {
+              "name": "Synthetic Bank A",
+              "amount": 59810000.0,
+              "direct": 59810000.0,
+              "lookthrough": 0.0,
+              "accounts": [
+                "onshore"
+              ],
+              "basis": "direct",
+              "limit": 150000000.0,
+              "headroom": 90190000.0,
+              "utilization": 0.3987,
+              "utilization_pct": 39.87,
+              "status": "PASS",
+              "comment": null,
+              "country": "US",
+              "limit_bank_name": "SYNTHETIC BANK A",
+              "match_method": "normalized_exact",
+              "zero_limit": false
             },
             {
               "name": "Synthetic Bank B",
               "amount": 44720000.0,
-              "tier": "Tier 1",
+              "direct": 44720000.0,
+              "lookthrough": 0.0,
               "accounts": [
                 "onshore"
               ],
-              "limit": null,
-              "headroom": null,
-              "utilization": null,
-              "status": "PENDING"
+              "basis": "direct",
+              "limit": 70000000.0,
+              "headroom": 25280000.0,
+              "utilization": 0.6389,
+              "utilization_pct": 63.89,
+              "status": "PASS",
+              "comment": null,
+              "country": "US",
+              "limit_bank_name": "SYNTHETIC BANK B",
+              "match_method": "normalized_exact",
+              "zero_limit": false
+            }
+          ],
+          "bank_limit_rows_without_exposure": [
+            {
+              "bloomberg_bank_name": "SYNTHETIC BANK Z",
+              "country": "JP",
+              "limit": 90000000.0,
+              "comment": null,
+              "info": "Limit row with no current exposure"
             }
           ]
         },
@@ -6099,26 +6289,51 @@
             {
               "name": "Synthetic Bank A",
               "amount": 59810000.0,
-              "tier": "Tier 1",
+              "direct": 59810000.0,
+              "lookthrough": 0.0,
               "accounts": [
                 "onshore"
               ],
-              "limit": null,
-              "headroom": null,
-              "utilization": null,
-              "status": "PENDING"
+              "basis": "direct",
+              "limit": 150000000.0,
+              "headroom": 90190000.0,
+              "utilization": 0.3987,
+              "utilization_pct": 39.87,
+              "status": "PASS",
+              "comment": null,
+              "country": "US",
+              "limit_bank_name": "SYNTHETIC BANK A",
+              "match_method": "normalized_exact",
+              "zero_limit": false
             },
             {
               "name": "Synthetic Bank B",
               "amount": 44720000.0,
-              "tier": "Tier 1",
+              "direct": 44720000.0,
+              "lookthrough": 0.0,
               "accounts": [
                 "onshore"
               ],
-              "limit": null,
-              "headroom": null,
-              "utilization": null,
-              "status": "PENDING"
+              "basis": "direct",
+              "limit": 70000000.0,
+              "headroom": 25280000.0,
+              "utilization": 0.6389,
+              "utilization_pct": 63.89,
+              "status": "PASS",
+              "comment": null,
+              "country": "US",
+              "limit_bank_name": "SYNTHETIC BANK B",
+              "match_method": "normalized_exact",
+              "zero_limit": false
+            }
+          ],
+          "bank_limit_rows_without_exposure": [
+            {
+              "bloomberg_bank_name": "SYNTHETIC BANK Z",
+              "country": "JP",
+              "limit": 90000000.0,
+              "comment": null,
+              "info": "Limit row with no current exposure"
             }
           ]
         },
@@ -6233,38 +6448,70 @@
             {
               "name": "Synthetic Bank C",
               "amount": 89760000.0,
-              "tier": "Tier 1",
+              "direct": 89760000.0,
+              "lookthrough": 0.0,
               "accounts": [
                 "offshore"
               ],
-              "limit": null,
-              "headroom": null,
-              "utilization": null,
-              "status": "PENDING"
+              "basis": "direct",
+              "limit": 80000000.0,
+              "headroom": -9760000.0,
+              "utilization": 1.122,
+              "utilization_pct": 112.2,
+              "status": "BREACH",
+              "comment": null,
+              "country": "GB",
+              "limit_bank_name": "SYNTHETIC BANK C",
+              "match_method": "normalized_exact",
+              "zero_limit": false
             },
             {
               "name": "Synthetic Bank D",
               "amount": 69610000.0,
-              "tier": "Tier 1",
+              "direct": 69610000.0,
+              "lookthrough": 0.0,
               "accounts": [
                 "offshore"
               ],
-              "limit": null,
-              "headroom": null,
+              "basis": "direct",
+              "limit": 0.0,
+              "headroom": -69610000.0,
               "utilization": null,
-              "status": "PENDING"
+              "utilization_pct": null,
+              "status": "BREACH",
+              "comment": "Allocation reduced to 0",
+              "country": "CA",
+              "limit_bank_name": "SYNTHETIC BANK D",
+              "match_method": "normalized_exact",
+              "zero_limit": true
             },
             {
               "name": "Synthetic Bank E",
               "amount": 49620000.0,
-              "tier": "Tier 1",
+              "direct": 49620000.0,
+              "lookthrough": 0.0,
               "accounts": [
                 "offshore"
               ],
+              "basis": "direct",
               "limit": null,
               "headroom": null,
               "utilization": null,
-              "status": "PENDING"
+              "utilization_pct": null,
+              "status": "NO_ALLOCATION",
+              "note": "No allocation on file",
+              "comment": null,
+              "limit_bank_name": null,
+              "match_method": null
+            }
+          ],
+          "bank_limit_rows_without_exposure": [
+            {
+              "bloomberg_bank_name": "SYNTHETIC BANK Z",
+              "country": "JP",
+              "limit": 90000000.0,
+              "comment": null,
+              "info": "Limit row with no current exposure"
             }
           ]
         }
