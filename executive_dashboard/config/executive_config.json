@@ -61,5 +61,14 @@
       "GCM IC Loans as of 9_15_26.xlsx"
     ],
     "copy_to_temp_before_read": true
+  },
+  "blotter_sync": {
+    "_comment": "Sidebar button 'Copy latest blotter to archive'. Copies the newest live 'Trading Blotter (*.xlsm' (by modified time, not tied to the current month; Daily_Master* and '~$' lock files excluded) from input_paths.live_folder into input_paths.archive_folder under the same name. An existing archive file is backed up to <archive>/<backup_subdir>/<name>.<timestamp>.xlsm before it is overwritten. Rendered only in the Streamlit sidebar.",
+    "enabled": true,
+    "source_glob": "Trading Blotter (*.xlsm",
+    "backup_subdir": "_backup",
+    "backup_timestamp_format": "%Y%m%dT%H%M%S",
+    "require_overwrite_confirmation": true,
+    "button_label": "Copy latest blotter to archive"
   }
 }

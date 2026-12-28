@@ -127,3 +127,30 @@ Christian's live operational files are on OneDrive for Business. The paths below
 
 **Resolver API (`common/input_paths.py`):** `resolve_onedrive_root()`, `find_daily_master()`, `find_current_blotter()`, `list_archive_blotters()`, `blotter_for_month(month)`, `resolve_all()`, `open_readonly(path)`.
 **Wiring:** `cashflow_table.build_payload.build_from_files(..., resolve_daily_master=True, onedrive_root=...)` locates the live Daily Master when no `daily_master_path` is given; `bank_exposure.build_bank_exposure_payload(..., daily_master="auto")` does the same for the Tier 1 cap. The Daily Master readers (`cashflow_table/loaders/daily_master.py`, `bank_exposure/calc/compliance.py`) read through a temporary copy. Calculation logic is unchanged; explicit paths still work as before. No payload contract change.
+
+## Sidebar: Copy latest blotter — added Dec 27, 2026
+
+Christian wants a Streamlit **sidebar** button that copies the latest live trading blotter into the archive folder so the Python engine reads fresh data.
+
+**Placement (strict):** the button goes in the **Streamlit sidebar only**, rendered with `st.sidebar`. Do **not** put it on the locked landing page, and make **no edits** to any approved HTML template or mockup (the six SHA-256 values stay unchanged). It is a Streamlit widget outside the templates.
+
+**Files**
+- `common/blotter_sync.py` → `sync_latest_blotter(config=None, dry_run=False, *, confirm_overwrite=False, onedrive_root=None, source_folder=None, dest_folder=None) -> dict` (pure logic, no Streamlit import).
+- `executive_dashboard/sidebar_blotter_sync.py` → `render_blotter_sync_button(config=None, onedrive_root=None)` (thin Streamlit component).
+- `executive_dashboard/config/executive_config.json` → `blotter_sync`: `enabled` (true), `source_glob` (`Trading Blotter (*.xlsm`), `backup_subdir` (`_backup`), `backup_timestamp_format`, `require_overwrite_confirmation` (true), `button_label`. Folders come from the `input_paths` block.
+
+**Behaviour**
+- Source folder: the live folder `...\Documents - GCM\Daily Trading\01 - Operational Files\`, resolved with the `common/input_paths.py` OneDrive root logic.
+- Picks the newest file **by modified time** among names matching `Trading Blotter (*.xlsm` only. `Daily_Master*` and every other file are excluded (the Daily Master can carry the same timestamp as the blotter). Not tied to the current month. `~$` lock files are skipped.
+- Destination: `...\01 - Operational Files\adhoc\Monthly Trading Blotters\`, same filename. If that file exists, it is backed up first to `...\Monthly Trading Blotters\_backup\<name>.<timestamp>.xlsm`, then overwritten. With `require_overwrite_confirmation` true (default), the first click stops with `needs_confirmation` and the sidebar asks for a checkbox plus **Confirm overwrite** (or Cancel).
+- The write is atomic: `shutil.copy2` to a temp name in the destination folder, then `os.replace`. The source is never modified. If the source cannot be read (locked by Excel / OneDrive), it is copied to a temp folder first and that copy is used; if that fails too, the sidebar shows a clear error.
+- The sidebar then shows the source file and its modified time, the destination, and whether an existing file was overwritten (plus the backup path). After a successful copy it calls `st.cache_data.clear()` and `st.rerun()` so the payload rebuilds; the result is kept in `st.session_state` so the confirmation stays visible after the rerun. Every copy is logged (logger `common.blotter_sync`).
+- The resolver rule is unchanged: the live folder still wins for the current month; the archive is used for prior months.
+
+**How to wire it** (in the Streamlit app, not in any template):
+```python
+from executive_dashboard.sidebar_blotter_sync import render_blotter_sync_button
+
+render_blotter_sync_button()          # renders inside st.sidebar; call it from the app's sidebar code
+```
+Pass `onedrive_root=...` if the OneDrive root on the machine needs an explicit override. Preview safely with `sync_latest_blotter(dry_run=True)`, which writes nothing. No payload contract change.
