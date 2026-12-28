@@ -1,7 +1,6 @@
 {
   "_comment": "Maps blotter / Portfolio Manager money-market fund labels to look-through fund ids. Matching is case-insensitive and ignores spaces, dots and dashes. Labels may carry an account prefix (e.g. '4ZTI SSB DIR', '4ZT1 BR'); the prefix is stripped before matching. Edit locally; keep real account data out of git.",
   "ssb_dir_treatment": "fund",
-  "ssb_dir_warning": "AMBIGUITY: the blotter line 'SSB DIR' (SSB Direct) may be a State Street Bank direct deposit / sweep rather than the State Street USD Liquidity LVNAV Fund. It is currently treated as the LVNAV fund (look-through). If it is a direct deposit, set ssb_dir_treatment to \"bank_deposit\": the whole balance then becomes 100% direct unsecured exposure to State Street Bank.",
   "ssb_dir_labels": [
     "SSB DIR",
     "SSB DIRECT",
@@ -44,5 +43,6 @@
     "MORGAN STANLEY",
     "GOLDMAN SACHS",
     "GS"
-  ]
+  ],
+  "ssb_dir_confirmed": "Confirmed by Christian on Dec 27, 2026: the offshore 4ZTI blotter line 'SSB DIR' is the State Street USD Liquidity LVNAV Fund (IE00BBT33N09) and is looked through as a fund. 'bank_deposit' (alias 'direct_deposit') is kept in code only as an override."
 }

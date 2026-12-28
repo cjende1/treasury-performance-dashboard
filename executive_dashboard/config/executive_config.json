@@ -1,8 +1,8 @@
 {
   "_comment_open_items": [
-    "OPEN ITEM 1 (non-blocking): tier2_portfolio_cap_pct is a 3.0% PLACEHOLDER. Christian's Dec 22 notes stated 5.0%; verify with Christian and update this value.",
+    "RESOLVED (Dec 27, 2026): tier2_portfolio_cap_pct = 5.0%. Christian confirmed the Tier 2 portfolio cap is 5%.",
     "OPEN ITEM 2 (non-blocking): direct_bank_limits_source is empty ('waiting on file'). Point this to Christian's per-bank direct CP limits Excel file when provided.",
-    "OPEN ITEM 3 (non-blocking): Confirm whether SSB DIR on the blotter is the State Street USD Liquidity LVNAV fund or a State Street Bank direct deposit account, and set ssb_dir_treatment accordingly ('fund' | 'direct_deposit')."
+    "RESOLVED (Dec 27, 2026): SSB DIR on the offshore 4ZTI blotter is the State Street USD Liquidity LVNAV Fund (IE00BBT33N09); ssb_dir_treatment = 'fund' (confirmed)."
   ],
   "entity_labels": {
     "combined": "Combined",
@@ -21,12 +21,12 @@
     "tier1_buffer_usd": 10000000,
     "tier2_per_issuer_usd": 25000000,
     "tier2_max_maturity_months": 3,
-    "tier2_portfolio_cap_pct": 3,
-    "tier2_portfolio_cap_status": "PLACEHOLDER — Dec 22 notes said 5%; verify and update",
+    "tier2_portfolio_cap_pct": 5.0,
+    "tier2_portfolio_cap_status": "CONFIRMED by Christian Dec 27, 2026: 5% of total portfolio",
     "direct_bank_limits_source": null,
     "direct_bank_limits_message": "Waiting for direct bank limits file",
     "ssb_dir_treatment": "fund",
-    "ssb_dir_treatment_note": "Default 'fund' with warning; confirm if SSB DIR is State Street LVNAV or direct deposit."
+    "ssb_dir_treatment_note": "Confirmed by Christian Dec 27, 2026: SSB DIR is the State Street USD Liquidity LVNAV Fund (IE00BBT33N09), treated as a fund (look-through). 'direct_deposit' remains available in code only as an override."
   },
   "nav_drift_flag_bps": 10,
   "near_cap_threshold_pct": 80,

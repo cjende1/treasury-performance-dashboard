@@ -54,7 +54,7 @@ Every single item below was reviewed and approved by Christian and must appear i
    - Compact Past Week & Week Ahead operating cash flow tables with **investment principal/trade rows excluded** (CP maturities/purchases, MMF/LVNAV subscriptions/redemptions) and explanatory footnotes.
 8. **Industry Breakdown Panel (Immediately Above the 4 Exposure Tabs) + 4 Exposure Tabs:**
    - Dedicated **Industry Breakdown — Bloomberg Industry Group (PM Export)** card directly above the 4 exposure tabs: horizontal ECharts bar chart + `$` and `%` table sorted descending, totaling `100.00%`, with `Banks` direct exposure tying to the Bank Exposure tab and LVNAV bank look-through footnoted inside `LVNAV Funds Look-Through`.
-   - Four Exposure tabs below it: `Bank`, `Industry` (synced with the breakdown above), `Top 10 Counterparties`, and `Ratings` (showing the Tier 2 3% placeholder note).
+   - Four Exposure tabs below it: `Bank`, `Industry` (synced with the breakdown above), `Top 10 Counterparties`, and `Ratings` (Tier 2 combined portfolio cap 5%, confirmed Dec 27, 2026).
 9. **LVNAV NAV Stability + ±100bp Rate Sensitivity:**
    - **LVNAV MTM NAV Stability** panel showing each offshore LVNAV fund against the ±10bp collar (`0.9990–1.0010`, flagging ≥10bp drift).
    - **±100bp Rate Sensitivity** panel breaking down CP opportunity cost, LVNAV NAV drift, and Onshore Govt MMF impact.
@@ -82,10 +82,11 @@ Every single item below was reviewed and approved by Christian and must appear i
 - **NEVER** commit real Merck data, balances, account numbers, counterparties, Excel files (`.xlsx`/`.xlsm`), `.env` files, or proprietary workbooks to `cjende1/treasury-performance-dashboard` or any public repository. All real data stays strictly inside the local Merck environment.
 
 ### 8. Open Items (Non-Blocking — Keep Defaults & Flag in Report)
+Items #1 and #3 were RESOLVED by Christian on Dec 27, 2026; items #2 and #4 remain open.
 Do not block integration on these four items; keep current defaults and list their status in your final report:
-1. **Tier 2 portfolio cap:** currently `3%` PLACEHOLDER vs `5%` in Dec 22 notes — confirm final cap with Christian.
+1. **RESOLVED (Dec 27, 2026) — Tier 2 portfolio cap = `5%`** of total portfolio (confirmed by Christian). Tier 2 per-issuer `$25mm` and 3-month max maturity unchanged; Tier 1 remains `3% of Daily Master total cash − $10mm buffer`.
 2. **Per-bank direct CP limits file:** currently empty slot (`"Waiting for direct bank limits file"`) — wire once Christian supplies the Excel file.
-3. **`SSB DIR` classification:** currently defaults to `"fund"` (LVNAV) with warning — confirm `fund` vs `direct_deposit` with Christian.
+3. **RESOLVED (Dec 27, 2026) — `SSB DIR` = State Street USD Liquidity LVNAV Fund (IE00BBT33N09)** (confirmed by Christian). `ssb_dir_treatment = "fund"`; ambiguity warning removed. State Street look-through uses the fund monthly report sector weights provided Dec 27, 2026 (unsecured bank 62.36%).
 4. **`"Investment income"` lines in cash flow table:** investment principal/trade rows are excluded; confirm with Christian whether interest/dividend `"Investment income"` rows stay in the cash flow table.
 
 ### 9. Required Report-Back Format (Build Brief Section 10 Delivery Checklist)

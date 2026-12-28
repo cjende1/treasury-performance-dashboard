@@ -108,14 +108,9 @@ def build_bank_exposure_payload(
 
     bank = compute_bank_exposure(prep, lt, fmap)
     warnings: List[Dict[str, str]] = []
+    # SSB DIR confirmed by Christian (Dec 27, 2026) as the State Street USD Liquidity LVNAV Fund:
+    # no ambiguity warning is emitted. The treatment is still reported in payload["ssb_dir"].
     ssb_rows = [f for f in prep["funds"] if f.get("is_ssb_dir")]
-    if ssb_rows:
-        warnings.append({
-            "level": "warning" if prep["ssb_dir_treatment"] == "fund" else "info",
-            "code": "ssb_dir_ambiguity",
-            "text": (fmap.get("ssb_dir_warning") or "SSB DIR may be a State Street Bank direct deposit.")
-            + f" Current treatment: {prep['ssb_dir_treatment']}.",
-        })
     for fid, f in lt.get("funds", {}).items():
         if f.get("stale") or f.get("unsecured_bank_pct") is None:
             warnings.append({"level": "warning", "code": "stale_lookthrough",

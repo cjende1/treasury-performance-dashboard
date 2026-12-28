@@ -42,9 +42,9 @@ class TestExecutiveDashboard(unittest.TestCase):
         self.assertEqual(validate_payload(data), [])
         self.assertNotIn("domestic", json.dumps(data["meta"]).lower())
         cr = data["compliance_rules"]
-        self.assertEqual(cr["tier2_portfolio_cap_pct"], 3.0)
-        self.assertEqual(cr["tier2_portfolio_cap_label"], "PLACEHOLDER")
-        self.assertIn("5%", cr["tier2_portfolio_cap_note"])
+        self.assertEqual(cr["tier2_portfolio_cap_pct"], 5.0)
+        self.assertNotIn("tier2_portfolio_cap_label", cr)
+        self.assertIn("5%", cr["tier2_portfolio_cap_status"])
         self.assertEqual(cr["direct_bank_limits"]["status"], "awaiting_source")
 
     def test_lvnav_10bp_flag(self):

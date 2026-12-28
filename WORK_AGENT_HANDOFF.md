@@ -57,13 +57,13 @@ Get-FileHash perf_dashboard_template.html, `
 
 ---
 
-## OPEN ITEMS FOR THE WORK AGENT (Non-Blocking)
+## OPEN ITEMS FOR THE WORK AGENT (Non-Blocking) — #1 and #3 RESOLVED Dec 27, 2026; #2 and #4 still open
 
 Do NOT block delivery on these items — keep current defaults and flag them in your handoff report for Christian:
 
-1. **Tier 2 Portfolio Cap (3% vs 5%):** Currently configured as a **3% PLACEHOLDER** in `executive_dashboard/config/executive_config.json` (`tier2_portfolio_cap_pct`) and `bank_exposure/config/limits.json` (`tier2_combined_cap_pct`). Christian's Dec 22 notes stated **5%**. Confirm final cap with Christian.
+1. **RESOLVED (Dec 27, 2026) — Tier 2 Portfolio Cap = 5%:** Christian confirmed the Tier 2 combined portfolio cap is **5%** of total portfolio. Configured as `tier2_portfolio_cap_pct = 5.0` in `executive_dashboard/config/executive_config.json` and `tier2_combined_cap_pct = 0.05` in `bank_exposure/config/limits.json`; placeholder labels removed. Tier 2 per-issuer $25M and 3-month max maturity unchanged. Tier 1 stays 3% of Daily Master total cash − $10mm buffer.
 2. **Per-Bank Direct CP Limits File:** Currently an empty slot displaying `"Waiting for direct bank limits file"`. Wire Christian's source Excel file into `direct_bank_limits_source` / `direct_bank_limits_override` once provided.
-3. **SSB DIR Treatment (`fund` vs `direct_deposit`):** Confirm whether `SSB DIR` on the Trading Blotter is the **State Street USD Liquidity LVNAV fund** or a **State Street Bank direct deposit account**, and set `ssb_dir_treatment` accordingly (defaults to `"fund"` with a warning).
+3. **RESOLVED (Dec 27, 2026) — SSB DIR = State Street USD Liquidity LVNAV Fund (IE00BBT33N09):** Christian confirmed `SSB DIR` on the offshore 4ZTI Trading Blotter is the State Street USD Liquidity LVNAV Fund. `ssb_dir_treatment = "fund"`; the ambiguity warning has been removed. The State Street look-through now uses the fund's monthly report sector weights (provided Dec 27, 2026): unsecured bank 62.36%.
 4. **"Investment income" Lines in Cash Flow Table:** Investment principal/trade lines (CP maturities/purchases, MMF/LVNAV subscriptions/redemptions) are excluded from the Past Week / Week Ahead operating cash flow tables. Confirm with Christian whether `"Investment income"` (interest/dividend coupon receipt) lines should remain in the cash flow table or also be excluded.
 
 ---

@@ -69,8 +69,8 @@ FUNDS = {
 }
 
 SSB_DIR_NOTE = (
-    "AMBIGUITY: the blotter line 'SSB DIR' (SSB Direct) may be a State Street Bank direct deposit "
-    "rather than the State Street USD Liquidity LVNAV Fund. See fund_map.json -> ssb_dir_treatment."
+    "SSB DIR (offshore 4ZTI blotter line) is the State Street USD Liquidity LVNAV Fund (IE00BBT33N09), "
+    "confirmed by Christian on Dec 27, 2026; looked through as a fund."
 )
 
 
@@ -127,6 +127,16 @@ def run_sector(fund_id: str, prev, offline: bool, assumptions, manual) -> Dict[s
     rec = _base_record(fund_id)
     errors: List[str] = []
     parser = ssga.parse_sector_page if fund_id == "state_street_usd_lvnav" else jpm.parse_sector_page
+    m = manual.get(fund_id) or {}
+    if m.get("use_manual_input") and m.get("sectors"):
+        # Preferred manual source (e.g. sector weights transcribed from the fund's monthly report).
+        rec.update(estimate_from_sectors(fund_id, m["sectors"], assumptions))
+        rec.update({"holdings_as_of": m.get("holdings_as_of"), "status": "ok", "stale": False,
+                    "fetch_source": "manual_input:sector_manual_input.json", "fetched_at": now_iso()})
+        for k in ("source", "net_assets", "wam_days", "wal_days"):
+            if k in m:
+                rec["report_" + k if k == "source" else k] = m[k]
+        return rec
     url = FUNDS[fund_id]["source_url"]
     keys = ["state", "ssga"] if fund_id == "state_street_usd_lvnav" else ["jpm"]
     attempts: List[Tuple[str, Optional[Path]]] = []

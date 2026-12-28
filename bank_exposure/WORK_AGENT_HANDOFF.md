@@ -33,6 +33,6 @@ cjende1/treasury-performance-dashboard to our local Streamlit app.
    on the Performance Analytics page.
 7. Keep real data out of git: real balances, blotters, PM exports, Daily Master, the real
    cp_issuer_map and any .xlsx/.xlsm must stay local (do not commit or push them).
-8. Confirm with me before changing bank_exposure/fund_map.json -> ssb_dir_treatment
-   ("fund" vs "bank_deposit" for the SSB DIR line).
+8. SSB DIR is confirmed (Dec 27, 2026) as the State Street USD Liquidity LVNAV Fund
+   (IE00BBT33N09): keep bank_exposure/fund_map.json -> ssb_dir_treatment = "fund".
 ```

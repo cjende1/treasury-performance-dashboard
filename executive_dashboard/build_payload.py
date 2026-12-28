@@ -33,6 +33,18 @@ NAV_DRIFT_FLAG_BPS = 10.0
 NEAR_CAP_THRESHOLD = 0.80  # Amber within 20% of cap
 STALE_FUND_DAYS = 45
 
+EXEC_CONFIG_PATH = HERE / "config" / "executive_config.json"
+
+
+def load_executive_compliance_config(path: Optional[Any] = None) -> Dict[str, Any]:
+    """Compliance settings from executive_dashboard/config/executive_config.json (missing file -> {})."""
+    p = Path(path) if path else EXEC_CONFIG_PATH
+    try:
+        return dict(json.loads(p.read_text(encoding="utf-8")).get("compliance") or {})
+    except Exception:
+        return {}
+
+
 DEFAULT_ENTITY_LABELS = {
     "combined": "Combined",
     "onshore": "Onshore (4ZT2)",
@@ -159,13 +171,17 @@ def build_executive_payload(
     last_updated: Optional[str] = None,
     today_status: Optional[str] = None,
     lock_time: Optional[str] = None,
+    compliance_config: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Assemble an executive_dashboard/v1 payload from modular Treasury inputs."""
     labels = dict(DEFAULT_ENTITY_LABELS)
     if entity_labels:
         labels.update(entity_labels)
 
-    tier1_cap = compute_tier1_cap(daily_master_total_cash_usd)
+    ccfg = compliance_config if compliance_config is not None else load_executive_compliance_config()
+    tier1_pct = float(ccfg.get("tier1_daily_master_pct", 0.03))
+    tier1_buffer = float(ccfg.get("tier1_buffer_usd", 10_000_000.0))
+    tier1_cap = compute_tier1_cap(daily_master_total_cash_usd, tier1_pct, tier1_buffer)
     direct_limits = direct_bank_limits_override or {
         "status": "awaiting_source",
         "message": "Waiting for direct bank limits file",
@@ -174,16 +190,14 @@ def build_executive_payload(
     compliance_rules = {
         "daily_master_total_cash_usd": round(float(daily_master_total_cash_usd), 2),
         "tier1_formula": "3% of Daily Master total cash minus $10M buffer",
-        "tier1_pct": 0.03,
-        "tier1_buffer_usd": 10_000_000.0,
+        "tier1_pct": tier1_pct,
+        "tier1_buffer_usd": tier1_buffer,
         "tier1_cap_usd": tier1_cap,
-        "tier2_per_issuer_usd": 25_000_000.0,
-        "tier2_max_maturity_months": 3,
-        "tier2_portfolio_cap_pct": 3.0,
-        "tier2_portfolio_cap_label": "PLACEHOLDER",
-        "tier2_portfolio_cap_note": (
-            "3% portfolio cap is a PLACEHOLDER — Dec 22 notes stated 5%. "
-            "Confirm final Tier 2 combined cap with Christian."
+        "tier2_per_issuer_usd": float(ccfg.get("tier2_per_issuer_usd", 25_000_000.0)),
+        "tier2_max_maturity_months": int(ccfg.get("tier2_max_maturity_months", 3)),
+        "tier2_portfolio_cap_pct": float(ccfg.get("tier2_portfolio_cap_pct", 5.0)),
+        "tier2_portfolio_cap_status": ccfg.get(
+            "tier2_portfolio_cap_status", "CONFIRMED by Christian Dec 27, 2026: 5% of total portfolio"
         ),
         "direct_bank_limits": direct_limits,
     }

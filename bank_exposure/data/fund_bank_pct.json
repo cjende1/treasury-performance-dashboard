@@ -5,7 +5,7 @@
     "Public fund data only. Percentages are % of each fund's holdings (BlackRock: amortized cost).",
     "unsecured_bank_pct excludes repo; bank_repo_pct is reported separately.",
     "sector_estimate funds use editable bank-share assumptions (sector_assumptions.json).",
-    "AMBIGUITY: the blotter line 'SSB DIR' (SSB Direct) may be a State Street Bank direct deposit rather than the State Street USD Liquidity LVNAV Fund. See fund_map.json -> ssb_dir_treatment."
+    "SSB DIR (offshore 4ZTI blotter line) is the State Street USD Liquidity LVNAV Fund (IE00BBT33N09), confirmed by Christian on Dec 27, 2026; looked through as a fund."
   ],
   "funds": {
     "blackrock_ics_usd": {
@@ -1461,15 +1461,15 @@
       "isin": "IE00BBT33N09",
       "method": "sector_estimate",
       "source_url": "https://www.ssga.com/fi/en_gb/institutional/cash/state-street-usd-liquidity-lvnav-fund-premier-shares-ie00bbt33n09",
-      "unsecured_bank_pct": 65.0935,
-      "bank_repo_pct": 8.5391,
-      "abcp_pct": 13.1687,
-      "non_bank_pct": 13.1987,
+      "unsecured_bank_pct": 62.36,
+      "bank_repo_pct": 7.4,
+      "abcp_pct": 13.94,
+      "non_bank_pct": 16.3,
       "breakdown_pct": {
-        "bank_cd_td": 43.5356,
-        "bank_share_of_cp_assumed": 21.5578,
-        "bank_repo": 8.5391,
-        "abcp_incl_collateralised": 13.1687
+        "bank_cd_td": 37.72,
+        "bank_share_of_cp_assumed": 24.64,
+        "bank_repo": 7.4,
+        "abcp_incl_collateralised": 13.94
       },
       "assumptions_used": {
         "bank_share_of_cp": 0.75,
@@ -1478,34 +1478,37 @@
         "bank_share_of_corporate_and_bank_notes": 0.5
       },
       "sectors_pct": {
-        "Commercial Paper": 26.66,
-        "Certificates of Deposit": 23.34,
-        "Time Deposits": 20.2,
-        "Asset Backed Commercial Paper": 8.68,
-        "Repurchase Agreement": 8.54,
-        "Collateralised Commercial Paper": 4.49,
-        "Corporate and Bank Notes": 3.13,
-        "Government Agency": 2.33,
-        "Cash": 1.24,
-        "Government Guaranteed": 0.78,
-        "Government Commercial Paper": 0.62
+        "Commercial Paper": 30.5,
+        "Time Deposits": 19.42,
+        "Certificates of Deposit": 18.3,
+        "Asset Backed Commercial Paper": 9.88,
+        "Repurchase Agreement": 7.4,
+        "Collateralised Commercial Paper": 4.06,
+        "Corporate and Bank Notes": 3.53,
+        "Cash": 2.84,
+        "Government Agency": 2.47,
+        "Government Bill": 1.6
       },
-      "sector_total_pct": 100.01,
+      "sector_total_pct": 100.0,
       "industry_pct": {
-        "Banks": 73.6326,
-        "Diversified Financials": 8.2292,
-        "Asset-Backed CP": 13.1687,
-        "Sovereign / Agency / Supranational": 3.7296,
-        "Cash / Other": 1.2399
+        "Banks": 69.76,
+        "Diversified Financials": 9.39,
+        "Asset-Backed CP": 13.94,
+        "Sovereign / Agency / Supranational": 4.07,
+        "Cash / Other": 2.84
       },
       "top_issuers": [],
       "issuer_weights": [],
       "bank_issuer_weights": [],
-      "holdings_as_of": "2026-11-30",
+      "holdings_as_of": "latest monthly report (provided Dec 27, 2026)",
       "status": "ok",
       "stale": false,
-      "fetch_source": "live",
-      "fetched_at": "2026-12-27T14:34:11-05:00"
+      "fetch_source": "manual_input:sector_manual_input.json",
+      "fetched_at": "2026-12-27T20:15:04-05:00",
+      "report_source": "State Street USD Liquidity LVNAV Fund monthly report (sector weights provided by Christian on Dec 27, 2026; report month not shown)",
+      "net_assets": 26259144984,
+      "wam_days": 45.22,
+      "wal_days": 75.89
     },
     "jpm_usd_lvnav": {
       "fund_id": "jpm_usd_lvnav",

@@ -61,6 +61,8 @@ def prepare_holdings(
                  for f in pm_funds]
 
     treatment = (ssb_dir_treatment or fund_map.get("ssb_dir_treatment") or "fund").strip().lower()
+    if treatment == "direct_deposit":  # alias used in executive_config.json
+        treatment = "bank_deposit"
     if treatment not in ("fund", "bank_deposit"):
         treatment = "fund"
     for f in funds:

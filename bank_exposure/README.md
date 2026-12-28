@@ -92,10 +92,21 @@ in a browser and drop it into `bank_exposure/data/inbox/` (BlackRock CSV with `b
 name, saved State Street page with `ssga`/`state` in the name, saved JPM page with `jpm` in the
 name), then run the job (it prefers inbox files).
 
-**SSB DIR ambiguity:** the blotter line `SSB DIR` may be a State Street Bank direct deposit rather
-than the State Street LVNAV fund. `fund_map.json` → `ssb_dir_treatment`: `"fund"` (default, with a
-prominent warning on the dashboard) or `"bank_deposit"` (100% direct unsecured exposure to State
-Street Bank).
+**SSB DIR (confirmed Dec 27, 2026):** Christian confirmed that the offshore 4ZTI blotter line `SSB DIR`
+is the State Street USD Liquidity LVNAV Fund (IE00BBT33N09). `fund_map.json` → `ssb_dir_treatment`:
+`"fund"` (confirmed default; looked through as a fund; no ambiguity warning is emitted).
+`"bank_deposit"` (alias `"direct_deposit"`; 100% direct unsecured exposure to State Street Bank) is
+kept in code only as an override.
+
+**State Street sector weights (monthly report provided Dec 27, 2026):** `sector_manual_input.json` →
+`state_street_usd_lvnav` holds the sector weights from the fund's monthly report (net assets
+26,259,144,984; WAM 45.22 days; WAL 75.89 days) with `"use_manual_input": true`, so the look-through
+job uses these weights instead of fetching the fund page. `holdings_as_of` is the label
+`"latest monthly report (provided Dec 27, 2026)"` (the report month was not shown) and flows into the
+as-of footnote unchanged. Unsecured bank % = Time Deposits + Certificates of Deposit
++ 75% × Commercial Paper + 50% × Corporate and Bank Notes (bank-share assumptions in
+`sector_assumptions.json`); repo is reported separately; ABCP, collateralised CP, agency/government
+and cash are excluded.
 
 ## Daily dashboard
 
@@ -137,7 +148,7 @@ Applied to **direct holdings only**, rolled up to parent (`FullPCname`). LVNAV l
 | Tier 1 CP (A-1/P-1) daily per-issuer cap | `tier1.issuer_cap_pct = 0.03` × total portfolio − `tier1.buffer_usd = 10,000,000` (buffer included). If a Daily Master workbook is passed, its Row 3 `Issuer Cap ($10mm Buffer)` is used (same approach as the CP maturity ladder engine). | active |
 | Tier 2 CP (A-2/P-2) per issuer | `tier2.issuer_cap_usd = 25,000,000` | active |
 | Tier 2 max maturity | `tier2.max_maturity_months = 3` (`max_days_remaining = 92`): flags days remaining > 92 or tenor from last trade to maturity > 92 | active |
-| Tier 2 combined | `tier2.combined_cap_pct = 0.03` of total portfolio | active, `placeholder: true` — "Placeholder: pending Christian's confirmation. The Dec 22 notes said 5%."; shown with a PLACEHOLDER tag |
+| Tier 2 combined | `tier2.combined_cap_pct = 0.05` of total portfolio | active, confirmed by Christian Dec 27, 2026 (`combined_cap_placeholder: false`, no PLACEHOLDER tag) |
 | Direct bank CP limits per bank | `direct_bank_limits_source = null` | pending — UI shows "Waiting for direct bank limits file from Christian" in place of the per-bank checks; no bank-specific limits are hardcoded |
 
 Status: `BREACH` if exposure > limit; `WARN` if utilization ≥ `warn_utilization` (0.90); else `PASS`.

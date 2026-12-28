@@ -6,7 +6,7 @@ Rules (config/limits.json):
   Row 3 'Issuer Cap ($10mm Buffer)' (same approach as cp_maturity_ladder/ladder_engine.py
   load_daily_master_caps), carried forward from the latest date on or before as_of.
 * Tier 2 CP (A-2/P-2): max $25M per issuer; max maturity 3 months (~92 days); combined Tier 2
-  max = tier2 combined_cap_pct of total portfolio (placeholder pending confirmation).
+  max = tier2 combined_cap_pct of total portfolio (5%, confirmed by Christian Dec 27, 2026).
 * Direct bank CP limits per bank: loaded from direct_bank_limits_source if provided; otherwise
   reported as awaiting the source file.
 
@@ -170,7 +170,7 @@ def compute_compliance(prep: Dict[str, Any], limits: Dict[str, Any], as_of: Opti
             "tier2_issuer_cap_usd": float(t2.get("issuer_cap_usd", 25_000_000)),
             "tier2_max_maturity_months": t2.get("max_maturity_months", 3),
             "tier2_max_days_remaining": t2.get("max_days_remaining", 92),
-            "tier2_combined_cap_pct": float(t2.get("combined_cap_pct", 0.03)),
+            "tier2_combined_cap_pct": float(t2.get("combined_cap_pct", 0.05)),
             "warn_utilization": warn,
         },
         "direct_bank_limits": {k: bank_limits[k] for k in ("status", "message")},
@@ -242,7 +242,7 @@ def compute_compliance(prep: Dict[str, Any], limits: Dict[str, Any], as_of: Opti
                     bank_rows.append(dict(base, limit=lim, headroom=round(head, 2), utilization=round(util, 4), status=st))
 
         tier2_total = sum(r["mv"] for r in cp if derive_tier(norm_moodys(r.get("moodys")), norm_sp(r.get("sp"))) == "Tier 2")
-        comb_limit = float(t2.get("combined_cap_pct", 0.03)) * total
+        comb_limit = float(t2.get("combined_cap_pct", 0.05)) * total
         st, head, util = _status(tier2_total, comb_limit, warn)
         order = {"BREACH": 0, "WARN": 1, "PASS": 2, "PENDING": 3, "N/A": 4}
         srt = lambda rows: sorted(rows, key=lambda x: (order.get(x["status"], 9), -x["amount"]))
@@ -256,11 +256,11 @@ def compute_compliance(prep: Dict[str, Any], limits: Dict[str, Any], as_of: Opti
             "tier2_maturity_flags": maturity_flags,
             "tier2_combined": {
                 "amount": round(tier2_total, 2), "pct_of_portfolio": round(100 * tier2_total / total, 4) if total else None,
-                "limit_pct": round(100 * float(t2.get("combined_cap_pct", 0.03)), 4), "limit": round(comb_limit, 2),
+                "limit_pct": round(100 * float(t2.get("combined_cap_pct", 0.05)), 4), "limit": round(comb_limit, 2),
                 "headroom": round(head, 2), "utilization": round(util, 4) if util is not None else None, "status": st,
-                "placeholder": bool(t2.get("combined_cap_placeholder", True)),
+                "placeholder": bool(t2.get("combined_cap_placeholder", False)),
                 "note": t2.get("combined_cap_note", ""),
-                "placeholder_label": "PLACEHOLDER" if t2.get("combined_cap_placeholder", True) else None,
+                "placeholder_label": "PLACEHOLDER" if t2.get("combined_cap_placeholder", False) else None,
             },
             "direct_bank_limits": srt(bank_rows),
         }
