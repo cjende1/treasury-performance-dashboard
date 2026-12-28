@@ -23,6 +23,7 @@ from typing import Any, Dict, List, Optional
 HERE = Path(__file__).resolve().parent
 SAMPLE_PATH = HERE / "sample_executive_dashboard.json"
 GENERIC_SAMPLE_PATH = HERE / "sample_executive_generic_keys.json"
+AWAITING_SOURCE_SAMPLE_PATH = HERE / "sample_executive_dashboard_awaiting_source.json"
 TEMPLATE_PATH = HERE / "executive_dashboard_template.html"
 DATA_PLACEHOLDER = "/*__EXEC_DASHBOARD_JSON__*/null"
 CASHFLOW_FRAGMENT_PLACEHOLDER = "<!--__CASHFLOW_TABLE_FRAGMENT__-->"
@@ -303,9 +304,9 @@ def build_executive_payload(
                 rs100["lvnav_nav_impact_100bp_usd"] = lv_imp_100
                 rs100["mmf_impact_100bp_usd"] = mmf_imp_100
                 rs100["by_bucket"] = [
-                    {"label": "Commercial Paper (Opp. Cost)", "impact_100bp_usd": cp_imp_100},
-                    {"label": "Offshore LVNAVs (NAV Drift)", "impact_100bp_usd": lv_imp_100},
-                    {"label": "Onshore Govt MMFs", "impact_100bp_usd": mmf_imp_100},
+                    {"label": "Commercial Paper (Opp. Cost)", "impact_100bp_usd": cp_imp_100, "impact_minus_100bp_usd": round(-cp_imp_100, 2)},
+                    {"label": "Offshore LVNAVs (NAV Drift)", "impact_100bp_usd": lv_imp_100, "impact_minus_100bp_usd": round(-lv_imp_100, 2)},
+                    {"label": "Onshore Govt MMFs", "impact_100bp_usd": mmf_imp_100, "impact_minus_100bp_usd": round(-mmf_imp_100, 2)},
                 ]
 
         scopes[scope_key] = {
@@ -411,6 +412,27 @@ def validate_payload(data: Dict[str, Any]) -> List[str]:
         problems.append("missing 'scopes' object")
         return problems
 
+    def _is_num(v: Any) -> bool:
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+    def _is_num_or_none(v: Any) -> bool:
+        return v is None or _is_num(v)
+
+    def _check_bench_map(bmap: Any, prefix: str) -> None:
+        if not isinstance(bmap, dict):
+            problems.append(f"'{prefix}' must be an object")
+            return
+        for bname, bobj in bmap.items():
+            if not isinstance(bobj, dict):
+                problems.append(f"'{prefix}.{bname}' must be an object")
+                continue
+            if not _is_num_or_none(bobj.get("rate_pct")):
+                problems.append(f"'{prefix}.{bname}.rate_pct' must be a number or null")
+            if not _is_num_or_none(bobj.get("spread_bps")):
+                problems.append(f"'{prefix}.{bname}.spread_bps' must be a number or null")
+            if "status" in bobj and bobj["status"] is not None and not isinstance(bobj["status"], str):
+                problems.append(f"'{prefix}.{bname}.status' must be a string or null")
+
     for s in ("combined", "onshore", "offshore"):
         sc = scopes.get(s)
         if not isinstance(sc, dict):
@@ -420,12 +442,37 @@ def validate_payload(data: Dict[str, Any]) -> List[str]:
         for k in ("total_portfolio_usd", "book_yield_pct", "benchmarks", "wam_days", "wal_days", "compliance_status"):
             if k not in kpis:
                 problems.append(f"'scopes.{s}.kpis.{k}' is missing")
+        if "wal_days" in kpis and not _is_num_or_none(kpis.get("wal_days")):
+            problems.append(f"'scopes.{s}.kpis.wal_days' must be a number or null")
         bm = kpis.get("benchmarks") or {}
+        _check_bench_map(bm, f"scopes.{s}.kpis.benchmarks")
         for bname in BENCHMARK_CHOICES:
             if bname not in bm:
                 problems.append(f"'scopes.{s}.kpis.benchmarks.{bname}' is missing")
 
+        # Optional P3: kpis.composition
+        comp = kpis.get("composition")
+        if comp is not None:
+            if not isinstance(comp, list):
+                problems.append(f"'scopes.{s}.kpis.composition' must be a list")
+            else:
+                for idx, item in enumerate(comp):
+                    if not isinstance(item, dict) or not isinstance(item.get("label"), str) or not _is_num(item.get("usd")):
+                        problems.append(f"'scopes.{s}.kpis.composition[{idx}]' must have string 'label' and numeric 'usd'")
+
+        # Optional P5: kpis.wam_breakdown
+        wb = kpis.get("wam_breakdown")
+        if wb is not None:
+            if not isinstance(wb, list):
+                problems.append(f"'scopes.{s}.kpis.wam_breakdown' must be a list")
+            else:
+                for idx, item in enumerate(wb):
+                    if not isinstance(item, dict) or not isinstance(item.get("label"), str) or not _is_num_or_none(item.get("wam_days")):
+                        problems.append(f"'scopes.{s}.kpis.wam_breakdown[{idx}]' must have string 'label' and numeric/null 'wam_days'")
+
         wf = sc.get("waterfall") or {}
+        if "horizon_label" in wf and wf["horizon_label"] is not None and not isinstance(wf["horizon_label"], str):
+            problems.append(f"'scopes.{s}.waterfall.horizon_label' must be a string or null")
         flows = wf.get("flows") or []
         if flows:
             op = float(wf.get("opening_cash", 0.0))
@@ -450,6 +497,9 @@ def validate_payload(data: Dict[str, Any]) -> List[str]:
                 for rk in ("actual_usd", "budget_usd", "annual_budget_usd"):
                     if rk not in inc:
                         problems.append(f"'scopes.{s}.blotter.income_today_vs_budget.{rk}' is missing")
+                for nk in ("actual_usd", "budget_usd", "annual_budget_usd", "variance_usd", "pct_of_budget"):
+                    if nk in inc and not _is_num_or_none(inc.get(nk)):
+                        problems.append(f"'scopes.{s}.blotter.income_today_vs_budget.{nk}' must be a number or null")
 
         yw = kpis.get("yield_windows")
         if yw is not None:
@@ -459,10 +509,34 @@ def validate_payload(data: Dict[str, Any]) -> List[str]:
                 for wk in ("today", "mtd", "ytd"):
                     if wk not in yw:
                         problems.append(f"'scopes.{s}.kpis.yield_windows.{wk}' is missing")
+                    elif isinstance(yw[wk], dict) and yw[wk].get("benchmarks") is not None:
+                        _check_bench_map(yw[wk]["benchmarks"], f"scopes.{s}.kpis.yield_windows.{wk}.benchmarks")
 
         ml = sc.get("maturity_ladder") or {}
         if "bucketing_mode" in ml and ml["bucketing_mode"] not in ("weekly", "weekly_then_monthly"):
             problems.append(f"'scopes.{s}.maturity_ladder.bucketing_mode' must be 'weekly' or 'weekly_then_monthly'")
+        for bidx, bkt in enumerate(ml.get("buckets") or []):
+            if isinstance(bkt, dict):
+                for ok in ("tier1_cp_usd", "tier2_cp_usd", "avg_yield_pct"):
+                    if ok in bkt and not _is_num_or_none(bkt.get(ok)):
+                        problems.append(f"'scopes.{s}.maturity_ladder.buckets[{bidx}].{ok}' must be a number or null")
+
+        # Optional P18: lvnav_stability[].history
+        for lidx, lv in enumerate(sc.get("lvnav_stability") or []):
+            if isinstance(lv, dict) and lv.get("history") is not None:
+                if not isinstance(lv["history"], list):
+                    problems.append(f"'scopes.{s}.lvnav_stability[{lidx}].history' must be a list")
+                else:
+                    for hidx, pt in enumerate(lv["history"]):
+                        if not isinstance(pt, dict) or not isinstance(pt.get("date"), str) or not _is_num(pt.get("mtm_nav")):
+                            problems.append(f"'scopes.{s}.lvnav_stability[{lidx}].history[{hidx}]' must have string 'date' and numeric 'mtm_nav'")
+
+        # Optional P19: rate_sensitivity_100bp.by_bucket[].impact_minus_100bp_usd
+        rs = sc.get("rate_sensitivity_100bp") or {}
+        for ridx, rbk in enumerate(rs.get("by_bucket") or []):
+            if isinstance(rbk, dict) and "impact_minus_100bp_usd" in rbk:
+                if not _is_num_or_none(rbk.get("impact_minus_100bp_usd")):
+                    problems.append(f"'scopes.{s}.rate_sensitivity_100bp.by_bucket[{ridx}].impact_minus_100bp_usd' must be a number or null")
 
         ib = sc.get("industry_breakdown")
         if ib is not None:
@@ -475,6 +549,20 @@ def validate_payload(data: Dict[str, Any]) -> List[str]:
                     problems.append(
                         f"'scopes.{s}.industry_breakdown' sum ({tot_ind:.2f}) does not tie to total_portfolio_usd ({port_tot:.2f})"
                     )
+
+    # Optional P17: bank_exposure.funds[].holdings_as_of_date (YYYY-MM-DD)
+    be = data.get("bank_exposure")
+    if isinstance(be, dict) and isinstance(be.get("funds"), list):
+        for fidx, fund in enumerate(be["funds"]):
+            if isinstance(fund, dict) and "holdings_as_of_date" in fund and fund["holdings_as_of_date"] is not None:
+                hdate = fund["holdings_as_of_date"]
+                if not isinstance(hdate, str):
+                    problems.append(f"'bank_exposure.funds[{fidx}].holdings_as_of_date' must be a YYYY-MM-DD string or null")
+                else:
+                    try:
+                        date.fromisoformat(hdate)
+                    except ValueError:
+                        problems.append(f"'bank_exposure.funds[{fidx}].holdings_as_of_date' is not a valid YYYY-MM-DD date: {hdate!r}")
 
     return problems
 

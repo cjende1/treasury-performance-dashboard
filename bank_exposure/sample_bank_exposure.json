@@ -4,7 +4,7 @@
     "title": "Bank & Counterparty Exposure",
     "subtitle": "Direct CP bank exposure + LVNAV look-through · Industry · Concentration · Ratings",
     "as_of": "2026-12-18",
-    "generated_at": "2026-12-27T20:27:51-05:00",
+    "generated_at": "2026-12-28T12:51:56-05:00",
     "synthetic": true,
     "direct_source": "portfolio_manager",
     "entity_labels": {
@@ -1309,8 +1309,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 71.17
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 77.3
           },
           {
             "name": "Synthetic Bank D",
@@ -1323,8 +1323,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 55.19
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 59.95
           },
           {
             "name": "Synthetic Industrials",
@@ -1338,8 +1338,8 @@
               "offshore",
               "onshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 51.29
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 55.71
           },
           {
             "name": "Synthetic Bank A",
@@ -1352,8 +1352,8 @@
             "accounts": [
               "onshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 47.42
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 51.51
           },
           {
             "name": "Synthetic Auto Finance",
@@ -1366,8 +1366,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 43.48
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 47.22
           },
           {
             "name": "Synthetic Bank E",
@@ -1380,8 +1380,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 39.34
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 42.73
           },
           {
             "name": "Synthetic Sovereign",
@@ -1394,8 +1394,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 35.59
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 38.66
           },
           {
             "name": "Synthetic Bank B",
@@ -1408,8 +1408,8 @@
             "accounts": [
               "onshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 35.46
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 38.51
           },
           {
             "name": "Synthetic Development Bank",
@@ -1422,8 +1422,8 @@
             "accounts": [
               "onshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 27.68
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 30.06
           },
           {
             "name": "Synthetic Consumer",
@@ -1440,7 +1440,7 @@
             "cap_used_pct": 119.24
           }
         ],
-        "tier1_cap_usd": 126117600.0
+        "tier1_cap_usd": 116117600.0
       },
       "onshore": {
         "portfolio_total": 338280000.0,
@@ -1456,8 +1456,8 @@
             "accounts": [
               "onshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 589.35
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 51.51
           },
           {
             "name": "Synthetic Bank B",
@@ -1470,8 +1470,8 @@
             "accounts": [
               "onshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 440.66
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 38.51
           },
           {
             "name": "Synthetic Industrials",
@@ -1484,8 +1484,8 @@
             "accounts": [
               "onshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 392.77
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 34.33
           },
           {
             "name": "Synthetic Development Bank",
@@ -1498,8 +1498,8 @@
             "accounts": [
               "onshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 344.0
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 30.06
           },
           {
             "name": "Synthetic Consumer",
@@ -1530,7 +1530,7 @@
             "cap_used_pct": null
           }
         ],
-        "tier1_cap_usd": 10148400.0
+        "tier1_cap_usd": 116117600.0
       },
       "offshore": {
         "portfolio_total": 3865640000.0,
@@ -1546,8 +1546,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 77.4
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 77.3
           },
           {
             "name": "Synthetic Bank D",
@@ -1560,8 +1560,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 60.02
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 59.95
           },
           {
             "name": "Synthetic Auto Finance",
@@ -1574,8 +1574,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 47.28
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 47.22
           },
           {
             "name": "Synthetic Bank E",
@@ -1588,8 +1588,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 42.79
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 42.73
           },
           {
             "name": "Synthetic Sovereign",
@@ -1602,8 +1602,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 38.71
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 38.66
           },
           {
             "name": "Synthetic Industrials",
@@ -1616,8 +1616,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 21.41
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 21.38
           },
           {
             "name": "Synthetic Diversified Finance",
@@ -1634,7 +1634,7 @@
             "cap_used_pct": 92.4
           }
         ],
-        "tier1_cap_usd": 115969200.0
+        "tier1_cap_usd": 116117600.0
       }
     },
     "lookthrough": {
@@ -1664,8 +1664,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 71.17
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 77.3
           },
           {
             "name": "ROYAL BANK OF CANADA",
@@ -1690,8 +1690,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 55.19
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 59.95
           },
           {
             "name": "Synthetic Industrials",
@@ -1705,8 +1705,8 @@
               "offshore",
               "onshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 51.29
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 55.71
           },
           {
             "name": "Synthetic Bank A",
@@ -1719,8 +1719,8 @@
             "accounts": [
               "onshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 47.42
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 51.51
           },
           {
             "name": "BANK OF MONTREAL",
@@ -1745,8 +1745,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 43.48
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 47.22
           },
           {
             "name": "CREDIT AGRICOLE",
@@ -1771,11 +1771,11 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 39.34
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 42.73
           }
         ],
-        "tier1_cap_usd": 126117600.0,
+        "tier1_cap_usd": 116117600.0,
         "fund_lines": [
           {
             "name": "Sweep",
@@ -1865,8 +1865,8 @@
             "accounts": [
               "onshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 589.35
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 51.51
           },
           {
             "name": "Synthetic Bank B",
@@ -1879,8 +1879,8 @@
             "accounts": [
               "onshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 440.66
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 38.51
           },
           {
             "name": "Synthetic Industrials",
@@ -1893,8 +1893,8 @@
             "accounts": [
               "onshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 392.77
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 34.33
           },
           {
             "name": "Synthetic Development Bank",
@@ -1907,8 +1907,8 @@
             "accounts": [
               "onshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 344.0
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 30.06
           },
           {
             "name": "Synthetic Consumer",
@@ -1939,7 +1939,7 @@
             "cap_used_pct": null
           }
         ],
-        "tier1_cap_usd": 10148400.0,
+        "tier1_cap_usd": 116117600.0,
         "fund_lines": [
           {
             "name": "Sweep",
@@ -2009,8 +2009,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 77.4
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 77.3
           },
           {
             "name": "ROYAL BANK OF CANADA",
@@ -2035,8 +2035,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 60.02
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 59.95
           },
           {
             "name": "BANK OF MONTREAL",
@@ -2061,8 +2061,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 47.28
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 47.22
           },
           {
             "name": "CREDIT AGRICOLE",
@@ -2087,8 +2087,8 @@
             "accounts": [
               "offshore"
             ],
-            "cap_reference": "3% of portfolio",
-            "cap_used_pct": 42.79
+            "cap_reference": "3% of total cash - $10M buffer",
+            "cap_used_pct": 42.73
           },
           {
             "name": "NETHERLANDS (KINGDOM OF)",
@@ -2115,7 +2115,7 @@
             "cap_used_pct": null
           }
         ],
-        "tier1_cap_usd": 115969200.0,
+        "tier1_cap_usd": 116117600.0,
         "fund_lines": [
           {
             "name": "Sweep",
@@ -2154,6 +2154,7 @@
     },
     "caps": {
       "tier1_issuer_cap_pct": 3.0,
+      "tier1_buffer_usd": 10000000.0,
       "tier2_issuer_cap_usd": 25000000.0,
       "note": "Reference lines only - informational, not a compliance check."
     }

@@ -3,7 +3,7 @@
   "meta": {
     "title": "Market & Policy \u2014 Fed Rate Path & Portfolio Rate Sensitivity",
     "as_of": "2026-12-18",
-    "generated_at": "2026-12-27T20:49:32+00:00",
+    "generated_at": "2026-12-28T17:53:58+00:00",
     "source": "bloomberg_wirp",
     "synthetic": true,
     "entity_labels": {
@@ -96,14 +96,14 @@
   },
   "scopes": {
     "combined": {
-      "portfolio_mv_usd": 4602000000.0,
+      "portfolio_mv_usd": 4203920000.0,
       "weighted_wam_days": 38.2,
       "holding_count": 14,
       "impacts": {
-        "-25bp": 1221159.74,
-        "+25bp": -1221159.74,
-        "+50bp": -2442319.46,
-        "+100bp": -4884638.89
+        "-25bp": 1116070.84,
+        "+25bp": -1116070.84,
+        "+50bp": -2232141.68,
+        "+100bp": -4464283.35
       },
       "top3_sensitive": [
         {
@@ -192,45 +192,20 @@
             "4ZTI"
           ],
           "holding_count": 1,
-          "mv_usd": 880000000.0,
+          "mv_usd": 740000000.0,
           "weighted_days": 41.0,
           "weighted_yield_pct": 4.42,
           "impacts": {
-            "-25bp": 250555.56,
-            "+25bp": -250555.56,
-            "+50bp": -501111.11,
-            "+100bp": -1002222.22
+            "-25bp": 210694.44,
+            "+25bp": -210694.44,
+            "+50bp": -421388.89,
+            "+100bp": -842777.78
           },
-          "impact_25bp": -250555.56,
-          "impact_50bp": -501111.11,
-          "impact_100bp": -1002222.22,
+          "impact_25bp": -210694.44,
+          "impact_50bp": -421388.89,
+          "impact_100bp": -842777.78,
           "breakeven_overnight_pct": 4.42,
           "cushion_25bp_bps": 9.0,
-          "is_cp": false
-        },
-        {
-          "parent": "State Street USD Liquidity",
-          "instrument_types": [
-            "LVNAV"
-          ],
-          "accounts": [
-            "4ZTI"
-          ],
-          "holding_count": 1,
-          "mv_usd": 760000000.0,
-          "weighted_days": 38.0,
-          "weighted_yield_pct": 4.4,
-          "impacts": {
-            "-25bp": 200555.56,
-            "+25bp": -200555.56,
-            "+50bp": -401111.11,
-            "+100bp": -802222.22
-          },
-          "impact_25bp": -200555.56,
-          "impact_50bp": -401111.11,
-          "impact_100bp": -802222.22,
-          "breakeven_overnight_pct": 4.4,
-          "cushion_25bp_bps": 7.0,
           "is_cp": false
         },
         {
@@ -259,6 +234,31 @@
           "is_cp": false
         },
         {
+          "parent": "State Street USD Liquidity",
+          "instrument_types": [
+            "LVNAV"
+          ],
+          "accounts": [
+            "4ZTI"
+          ],
+          "holding_count": 1,
+          "mv_usd": 640000000.0,
+          "weighted_days": 38.0,
+          "weighted_yield_pct": 4.4,
+          "impacts": {
+            "-25bp": 168888.89,
+            "+25bp": -168888.89,
+            "+50bp": -337777.78,
+            "+100bp": -675555.56
+          },
+          "impact_25bp": -168888.89,
+          "impact_50bp": -337777.78,
+          "impact_100bp": -675555.56,
+          "breakeven_overnight_pct": 4.4,
+          "cushion_25bp_bps": 7.0,
+          "is_cp": false
+        },
+        {
           "parent": "JPM USD Liquidity",
           "instrument_types": [
             "LVNAV"
@@ -267,18 +267,18 @@
             "4ZTI"
           ],
           "holding_count": 1,
-          "mv_usd": 690000000.0,
+          "mv_usd": 551920000.0,
           "weighted_days": 35.0,
           "weighted_yield_pct": 4.39,
           "impacts": {
-            "-25bp": 167708.33,
-            "+25bp": -167708.33,
-            "+50bp": -335416.67,
-            "+100bp": -670833.33
+            "-25bp": 134147.22,
+            "+25bp": -134147.22,
+            "+50bp": -268294.44,
+            "+100bp": -536588.89
           },
-          "impact_25bp": -167708.33,
-          "impact_50bp": -335416.67,
-          "impact_100bp": -670833.33,
+          "impact_25bp": -134147.22,
+          "impact_50bp": -268294.44,
+          "impact_100bp": -536588.89,
           "breakeven_overnight_pct": 4.39,
           "cushion_25bp_bps": 6.0,
           "is_cp": false
@@ -517,44 +517,20 @@
           "account": "4ZTI",
           "instrument_type": "LVNAV",
           "days_to_maturity": 41.0,
-          "mv_usd": 880000000.0,
+          "mv_usd": 740000000.0,
           "ask_yield_pct": 4.42,
           "impacts": {
-            "-25bp": 250555.56,
-            "+25bp": -250555.56,
-            "+50bp": -501111.11,
-            "+100bp": -1002222.22
+            "-25bp": 210694.44,
+            "+25bp": -210694.44,
+            "+50bp": -421388.89,
+            "+100bp": -842777.78
           },
-          "impact_25bp": -250555.56,
-          "impact_50bp": -501111.11,
-          "impact_100bp": -1002222.22,
+          "impact_25bp": -210694.44,
+          "impact_50bp": -421388.89,
+          "impact_100bp": -842777.78,
           "breakeven_overnight_pct": 4.42,
           "cushion_25bp_bps": 9.0,
           "cushion_50bp_bps": 9.0,
-          "breakeven_engine": "reference_adapter",
-          "is_opportunity_cost": false
-        },
-        {
-          "name": "State Street USD Liquidity LVNAV",
-          "parent": "State Street USD Liquidity",
-          "scope": "offshore",
-          "account": "4ZTI",
-          "instrument_type": "LVNAV",
-          "days_to_maturity": 38.0,
-          "mv_usd": 760000000.0,
-          "ask_yield_pct": 4.4,
-          "impacts": {
-            "-25bp": 200555.56,
-            "+25bp": -200555.56,
-            "+50bp": -401111.11,
-            "+100bp": -802222.22
-          },
-          "impact_25bp": -200555.56,
-          "impact_50bp": -401111.11,
-          "impact_100bp": -802222.22,
-          "breakeven_overnight_pct": 4.4,
-          "cushion_25bp_bps": 7.0,
-          "cushion_50bp_bps": 7.0,
           "breakeven_engine": "reference_adapter",
           "is_opportunity_cost": false
         },
@@ -583,23 +559,47 @@
           "is_opportunity_cost": false
         },
         {
+          "name": "State Street USD Liquidity LVNAV",
+          "parent": "State Street USD Liquidity",
+          "scope": "offshore",
+          "account": "4ZTI",
+          "instrument_type": "LVNAV",
+          "days_to_maturity": 38.0,
+          "mv_usd": 640000000.0,
+          "ask_yield_pct": 4.4,
+          "impacts": {
+            "-25bp": 168888.89,
+            "+25bp": -168888.89,
+            "+50bp": -337777.78,
+            "+100bp": -675555.56
+          },
+          "impact_25bp": -168888.89,
+          "impact_50bp": -337777.78,
+          "impact_100bp": -675555.56,
+          "breakeven_overnight_pct": 4.4,
+          "cushion_25bp_bps": 7.0,
+          "cushion_50bp_bps": 7.0,
+          "breakeven_engine": "reference_adapter",
+          "is_opportunity_cost": false
+        },
+        {
           "name": "JPM USD Liquidity LVNAV",
           "parent": "JPM USD Liquidity",
           "scope": "offshore",
           "account": "4ZTI",
           "instrument_type": "LVNAV",
           "days_to_maturity": 35.0,
-          "mv_usd": 690000000.0,
+          "mv_usd": 551920000.0,
           "ask_yield_pct": 4.39,
           "impacts": {
-            "-25bp": 167708.33,
-            "+25bp": -167708.33,
-            "+50bp": -335416.67,
-            "+100bp": -670833.33
+            "-25bp": 134147.22,
+            "+25bp": -134147.22,
+            "+50bp": -268294.44,
+            "+100bp": -536588.89
           },
-          "impact_25bp": -167708.33,
-          "impact_50bp": -335416.67,
-          "impact_100bp": -670833.33,
+          "impact_25bp": -134147.22,
+          "impact_50bp": -268294.44,
+          "impact_100bp": -536588.89,
           "breakeven_overnight_pct": 4.39,
           "cushion_25bp_bps": 6.0,
           "cushion_50bp_bps": 6.0,
@@ -851,38 +851,38 @@
         {
           "name": "BlackRock ICS USD Liquidity LVNAV",
           "account": "4ZTI",
-          "mv_usd": 880000000.0,
+          "mv_usd": 740000000.0,
           "wam_days": 41.0,
           "nav_drift_25bp_bps": -2.85,
           "nav_drift_50bp_bps": -5.69,
           "nav_drift_100bp_bps": -11.39,
-          "impact_25bp": -250555.56,
-          "impact_50bp": -501111.11,
-          "impact_100bp": -1002222.22
+          "impact_25bp": -210694.44,
+          "impact_50bp": -421388.89,
+          "impact_100bp": -842777.78
         },
         {
           "name": "State Street USD Liquidity LVNAV",
           "account": "4ZTI",
-          "mv_usd": 760000000.0,
+          "mv_usd": 640000000.0,
           "wam_days": 38.0,
           "nav_drift_25bp_bps": -2.64,
           "nav_drift_50bp_bps": -5.28,
           "nav_drift_100bp_bps": -10.56,
-          "impact_25bp": -200555.56,
-          "impact_50bp": -401111.11,
-          "impact_100bp": -802222.22
+          "impact_25bp": -168888.89,
+          "impact_50bp": -337777.78,
+          "impact_100bp": -675555.56
         },
         {
           "name": "JPM USD Liquidity LVNAV",
           "account": "4ZTI",
-          "mv_usd": 690000000.0,
+          "mv_usd": 551920000.0,
           "wam_days": 35.0,
           "nav_drift_25bp_bps": -2.43,
           "nav_drift_50bp_bps": -4.86,
           "nav_drift_100bp_bps": -9.72,
-          "impact_25bp": -167708.33,
-          "impact_50bp": -335416.67,
-          "impact_100bp": -670833.33
+          "impact_25bp": -134147.22,
+          "impact_50bp": -268294.44,
+          "impact_100bp": -536588.89
         }
       ]
     },
@@ -1225,14 +1225,14 @@
       "lvnav_nav_drift": []
     },
     "offshore": {
-      "portfolio_mv_usd": 2807000000.0,
-      "weighted_wam_days": 45.1,
+      "portfolio_mv_usd": 2408920000.0,
+      "weighted_wam_days": 46.3,
       "holding_count": 9,
       "impacts": {
-        "-25bp": 879506.96,
-        "+25bp": -879506.96,
-        "+50bp": -1759013.89,
-        "+100bp": -3518027.78
+        "-25bp": 774418.06,
+        "+25bp": -774418.06,
+        "+50bp": -1548836.11,
+        "+100bp": -3097672.24
       },
       "top3_sensitive": [
         {
@@ -1321,18 +1321,18 @@
             "4ZTI"
           ],
           "holding_count": 1,
-          "mv_usd": 880000000.0,
+          "mv_usd": 740000000.0,
           "weighted_days": 41.0,
           "weighted_yield_pct": 4.42,
           "impacts": {
-            "-25bp": 250555.56,
-            "+25bp": -250555.56,
-            "+50bp": -501111.11,
-            "+100bp": -1002222.22
+            "-25bp": 210694.44,
+            "+25bp": -210694.44,
+            "+50bp": -421388.89,
+            "+100bp": -842777.78
           },
-          "impact_25bp": -250555.56,
-          "impact_50bp": -501111.11,
-          "impact_100bp": -1002222.22,
+          "impact_25bp": -210694.44,
+          "impact_50bp": -421388.89,
+          "impact_100bp": -842777.78,
           "breakeven_overnight_pct": 4.42,
           "cushion_25bp_bps": 9.0,
           "is_cp": false
@@ -1346,18 +1346,18 @@
             "4ZTI"
           ],
           "holding_count": 1,
-          "mv_usd": 760000000.0,
+          "mv_usd": 640000000.0,
           "weighted_days": 38.0,
           "weighted_yield_pct": 4.4,
           "impacts": {
-            "-25bp": 200555.56,
-            "+25bp": -200555.56,
-            "+50bp": -401111.11,
-            "+100bp": -802222.22
+            "-25bp": 168888.89,
+            "+25bp": -168888.89,
+            "+50bp": -337777.78,
+            "+100bp": -675555.56
           },
-          "impact_25bp": -200555.56,
-          "impact_50bp": -401111.11,
-          "impact_100bp": -802222.22,
+          "impact_25bp": -168888.89,
+          "impact_50bp": -337777.78,
+          "impact_100bp": -675555.56,
           "breakeven_overnight_pct": 4.4,
           "cushion_25bp_bps": 7.0,
           "is_cp": false
@@ -1371,18 +1371,18 @@
             "4ZTI"
           ],
           "holding_count": 1,
-          "mv_usd": 690000000.0,
+          "mv_usd": 551920000.0,
           "weighted_days": 35.0,
           "weighted_yield_pct": 4.39,
           "impacts": {
-            "-25bp": 167708.33,
-            "+25bp": -167708.33,
-            "+50bp": -335416.67,
-            "+100bp": -670833.33
+            "-25bp": 134147.22,
+            "+25bp": -134147.22,
+            "+50bp": -268294.44,
+            "+100bp": -536588.89
           },
-          "impact_25bp": -167708.33,
-          "impact_50bp": -335416.67,
-          "impact_100bp": -670833.33,
+          "impact_25bp": -134147.22,
+          "impact_50bp": -268294.44,
+          "impact_100bp": -536588.89,
           "breakeven_overnight_pct": 4.39,
           "cushion_25bp_bps": 6.0,
           "is_cp": false
@@ -1521,17 +1521,17 @@
           "account": "4ZTI",
           "instrument_type": "LVNAV",
           "days_to_maturity": 41.0,
-          "mv_usd": 880000000.0,
+          "mv_usd": 740000000.0,
           "ask_yield_pct": 4.42,
           "impacts": {
-            "-25bp": 250555.56,
-            "+25bp": -250555.56,
-            "+50bp": -501111.11,
-            "+100bp": -1002222.22
+            "-25bp": 210694.44,
+            "+25bp": -210694.44,
+            "+50bp": -421388.89,
+            "+100bp": -842777.78
           },
-          "impact_25bp": -250555.56,
-          "impact_50bp": -501111.11,
-          "impact_100bp": -1002222.22,
+          "impact_25bp": -210694.44,
+          "impact_50bp": -421388.89,
+          "impact_100bp": -842777.78,
           "breakeven_overnight_pct": 4.42,
           "cushion_25bp_bps": 9.0,
           "cushion_50bp_bps": 9.0,
@@ -1545,17 +1545,17 @@
           "account": "4ZTI",
           "instrument_type": "LVNAV",
           "days_to_maturity": 38.0,
-          "mv_usd": 760000000.0,
+          "mv_usd": 640000000.0,
           "ask_yield_pct": 4.4,
           "impacts": {
-            "-25bp": 200555.56,
-            "+25bp": -200555.56,
-            "+50bp": -401111.11,
-            "+100bp": -802222.22
+            "-25bp": 168888.89,
+            "+25bp": -168888.89,
+            "+50bp": -337777.78,
+            "+100bp": -675555.56
           },
-          "impact_25bp": -200555.56,
-          "impact_50bp": -401111.11,
-          "impact_100bp": -802222.22,
+          "impact_25bp": -168888.89,
+          "impact_50bp": -337777.78,
+          "impact_100bp": -675555.56,
           "breakeven_overnight_pct": 4.4,
           "cushion_25bp_bps": 7.0,
           "cushion_50bp_bps": 7.0,
@@ -1569,17 +1569,17 @@
           "account": "4ZTI",
           "instrument_type": "LVNAV",
           "days_to_maturity": 35.0,
-          "mv_usd": 690000000.0,
+          "mv_usd": 551920000.0,
           "ask_yield_pct": 4.39,
           "impacts": {
-            "-25bp": 167708.33,
-            "+25bp": -167708.33,
-            "+50bp": -335416.67,
-            "+100bp": -670833.33
+            "-25bp": 134147.22,
+            "+25bp": -134147.22,
+            "+50bp": -268294.44,
+            "+100bp": -536588.89
           },
-          "impact_25bp": -167708.33,
-          "impact_50bp": -335416.67,
-          "impact_100bp": -670833.33,
+          "impact_25bp": -134147.22,
+          "impact_50bp": -268294.44,
+          "impact_100bp": -536588.89,
           "breakeven_overnight_pct": 4.39,
           "cushion_25bp_bps": 6.0,
           "cushion_50bp_bps": 6.0,
@@ -1735,38 +1735,38 @@
         {
           "name": "BlackRock ICS USD Liquidity LVNAV",
           "account": "4ZTI",
-          "mv_usd": 880000000.0,
+          "mv_usd": 740000000.0,
           "wam_days": 41.0,
           "nav_drift_25bp_bps": -2.85,
           "nav_drift_50bp_bps": -5.69,
           "nav_drift_100bp_bps": -11.39,
-          "impact_25bp": -250555.56,
-          "impact_50bp": -501111.11,
-          "impact_100bp": -1002222.22
+          "impact_25bp": -210694.44,
+          "impact_50bp": -421388.89,
+          "impact_100bp": -842777.78
         },
         {
           "name": "State Street USD Liquidity LVNAV",
           "account": "4ZTI",
-          "mv_usd": 760000000.0,
+          "mv_usd": 640000000.0,
           "wam_days": 38.0,
           "nav_drift_25bp_bps": -2.64,
           "nav_drift_50bp_bps": -5.28,
           "nav_drift_100bp_bps": -10.56,
-          "impact_25bp": -200555.56,
-          "impact_50bp": -401111.11,
-          "impact_100bp": -802222.22
+          "impact_25bp": -168888.89,
+          "impact_50bp": -337777.78,
+          "impact_100bp": -675555.56
         },
         {
           "name": "JPM USD Liquidity LVNAV",
           "account": "4ZTI",
-          "mv_usd": 690000000.0,
+          "mv_usd": 551920000.0,
           "wam_days": 35.0,
           "nav_drift_25bp_bps": -2.43,
           "nav_drift_50bp_bps": -4.86,
           "nav_drift_100bp_bps": -9.72,
-          "impact_25bp": -167708.33,
-          "impact_50bp": -335416.67,
-          "impact_100bp": -670833.33
+          "impact_25bp": -134147.22,
+          "impact_50bp": -268294.44,
+          "impact_100bp": -536588.89
         }
       ]
     }
@@ -1779,9 +1779,9 @@
       "prob_hold_pct": 71.0,
       "prob_hike_pct": 6.5,
       "implied_rate_pct": 4.28,
-      "portfolio_impact_25bp": -1221159.74,
-      "portfolio_impact_50bp": -2442319.46,
-      "portfolio_impact_100bp": -4884638.89,
+      "portfolio_impact_25bp": -1116070.84,
+      "portfolio_impact_50bp": -2232141.68,
+      "portfolio_impact_100bp": -4464283.35,
       "top3_sensitive": [
         {
           "parent": "Synthetic Pacific Banking Corp",
@@ -1853,9 +1853,9 @@
       "prob_hold_pct": 71.0,
       "prob_hike_pct": 6.5,
       "implied_rate_pct": 4.28,
-      "portfolio_impact_25bp": -879506.96,
-      "portfolio_impact_50bp": -1759013.89,
-      "portfolio_impact_100bp": -3518027.78,
+      "portfolio_impact_25bp": -774418.06,
+      "portfolio_impact_50bp": -1548836.11,
+      "portfolio_impact_100bp": -3097672.24,
       "top3_sensitive": [
         {
           "parent": "Synthetic Pacific Banking Corp",

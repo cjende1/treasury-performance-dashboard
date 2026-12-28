@@ -20,6 +20,7 @@ from .common import SCOPES, in_scope
 from .ratings import derive_tier, norm_moodys, norm_sp
 
 TIER1_ISSUER_CAP_PCT = 3.0
+TIER1_BUFFER_USD = 10_000_000.0
 TIER2_ISSUER_CAP_USD = 25_000_000.0
 TOP_N = 10
 
@@ -44,8 +45,11 @@ def compute_concentration(prep: Dict[str, Any], lookthrough: Dict[str, Any]) -> 
     funds_lt = lookthrough.get("funds", lookthrough)
     out: Dict[str, Any] = {"direct": {}, "lookthrough": {},
                            "caps": {"tier1_issuer_cap_pct": TIER1_ISSUER_CAP_PCT,
+                                    "tier1_buffer_usd": TIER1_BUFFER_USD,
                                     "tier2_issuer_cap_usd": TIER2_ISSUER_CAP_USD,
                                     "note": "Reference lines only - informational, not a compliance check."}}
+    combined_total = sum(r["mv"] for r in prep["cp"]) + sum(f["balance"] for f in prep["funds"])
+    tier1_cap_usd = round(max(0.0, combined_total * TIER1_ISSUER_CAP_PCT / 100.0 - TIER1_BUFFER_USD), 2)
     for scope in SCOPES:
         cp = [r for r in prep["cp"] if in_scope(r["account"], scope)]
         funds = [f for f in prep["funds"] if in_scope(f["account"], scope)]
@@ -92,8 +96,8 @@ def compute_concentration(prep: Dict[str, Any], lookthrough: Dict[str, Any]) -> 
                 tier = _worst_tier(e["tiers"]) if e["tiers"] else "Unknown"
                 pct = 100.0 * amt / total if total else None
                 cap_pct = None
-                if tier == "Tier 1" and pct is not None:
-                    cap_pct = round(100.0 * pct / TIER1_ISSUER_CAP_PCT, 2)
+                if tier == "Tier 1" and tier1_cap_usd > 0:
+                    cap_pct = round(100.0 * amt / tier1_cap_usd, 2)
                 elif tier == "Tier 2":
                     cap_pct = round(100.0 * amt / TIER2_ISSUER_CAP_USD, 2)
                 res.append({
@@ -103,15 +107,15 @@ def compute_concentration(prep: Dict[str, Any], lookthrough: Dict[str, Any]) -> 
                     "tier": tier, "classification": "bank" if "bank" in e["classes"] else (
                         sorted(e["classes"])[0] if e["classes"] else "lookthrough"),
                     "accounts": sorted(e["accounts"]),
-                    "cap_reference": ("3% of portfolio" if tier == "Tier 1" else "$25M" if tier == "Tier 2" else None),
+                    "cap_reference": ("3% of total cash - $10M buffer" if tier == "Tier 1" else "$25M" if tier == "Tier 2" else None),
                     "cap_used_pct": cap_pct,
                 })
             res.sort(key=lambda x: -x["amount"])
             return res[:TOP_N]
 
         out["direct"][scope] = {"portfolio_total": round(total, 2), "top": rows(False),
-                                "tier1_cap_usd": round(total * TIER1_ISSUER_CAP_PCT / 100.0, 2)}
+                                "tier1_cap_usd": tier1_cap_usd}
         out["lookthrough"][scope] = {"portfolio_total": round(total, 2), "top": rows(True),
-                                     "tier1_cap_usd": round(total * TIER1_ISSUER_CAP_PCT / 100.0, 2),
+                                     "tier1_cap_usd": tier1_cap_usd,
                                      "fund_lines": fund_lines}
     return out

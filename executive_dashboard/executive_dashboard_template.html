@@ -794,7 +794,7 @@
     <div class="sidebar-foot">
       <strong>Entities:</strong> Onshore 4ZT2 · Offshore 4ZTI<br/>
       <strong>Feeds:</strong> Daily Master · Bloomberg PM · Trading Blotter · LVNAV Holdings<br/>
-      <strong>Mode:</strong> Synthetic Mockup
+      <strong>Mode:</strong> <span id="sidebarMode">Synthetic Mockup</span>
     </div>
   </aside>
 
@@ -805,10 +805,10 @@
       <div class="topbar-left">
         <h1>Executive Dashboard</h1>
         <div class="topbar-meta">
-          <span>As of <strong class="num">Dec 27, 2026</strong></span>
+          <span>As of <strong class="num" id="asOfDate">Dec 27, 2026</strong></span>
           <span>·</span>
           <span id="entityLabel">Combined (Onshore 4ZT2 + Offshore 4ZTI)</span>
-          <span class="tag-syn">Synthetic Data</span>
+          <span class="tag-syn" id="tagSynthetic">Synthetic Data</span>
           <span class="status-wrap">
             <span class="lock-pill prelim" id="lockStatusPill">PRELIMINARY · intraday snapshot 10:42 ET</span>
             <span class="demo-switch" id="lockDemoSwitch" role="group" aria-label="Preview lock state">
@@ -872,19 +872,19 @@
     </section>
 
     <!-- Thin Market & Policy Strip -->
-    <section class="market-strip" aria-label="Market and Policy">
+    <section class="market-strip" id="marketStrip" aria-label="Market and Policy">
       <div class="ms-block">
-        <span class="ms-kicker">Next FOMC (Synthetic)</span>
-        <span class="ms-val num">Jan 28, 2027 · 32d</span>
+        <span class="ms-kicker" id="msFomcKicker">Next FOMC (Synthetic)</span>
+        <span class="ms-val num" id="msFomcVal">Jan 28, 2027 · 32d</span>
       </div>
       <div class="ms-block">
         <span class="ms-kicker">Implied Odds</span>
-        <div class="odds-bar">
-          <div class="odds-hold" style="width:74%"></div>
-          <div class="odds-cut" style="width:21%"></div>
-          <div class="odds-hike" style="width:5%"></div>
+        <div class="odds-bar" id="msOddsBar">
+          <div class="odds-hold" id="msOddsHoldBar" style="width:74%"></div>
+          <div class="odds-cut" id="msOddsCutBar" style="width:21%"></div>
+          <div class="odds-hike" id="msOddsHikeBar" style="width:5%"></div>
         </div>
-        <div class="odds-labels num">
+        <div class="odds-labels num" id="msOddsLabels">
           <span>Hold 74%</span><span>Cut 21%</span><span>Hike 5%</span>
         </div>
       </div>
@@ -896,7 +896,7 @@
         <span class="ms-kicker">Top 3 Rate-Sensitive (Break-Even)</span>
         <div class="rate-names" id="msTopNames"></div>
       </div>
-      <div class="ms-source">Source:<br/><strong>Bloomberg WIRP export</strong></div>
+      <div class="ms-source" id="msSource">Source:<br/><strong>Bloomberg WIRP export</strong></div>
     </section>
 
     <!-- Above-the-Fold Main Split: Maturity Ladder + Exceptions Panel -->
@@ -943,7 +943,7 @@
       <div class="panel">
         <div class="panel-head">
           <div>
-            <div class="panel-title">Two-Stage Cash Forecast Waterfall (Next 14 Days)</div>
+            <div class="panel-title" id="wfTitle">Two-Stage Cash Forecast Waterfall (Next 14 Days)</div>
             <div class="panel-sub">Opening balance → Stage 1 operating/tax flows → Stage 2 liquidity/investment → Projected ending cash</div>
           </div>
           <span class="badge badge-neutral num" id="wfDelta">Net +$185mm</span>
@@ -969,7 +969,7 @@
 
     <div id="cfFragmentHost" style="display:none;"><!--__CASHFLOW_TABLE_FRAGMENT__--></div>
     <!-- Row: Cash Flows (Past Week & Week Ahead) -->
-    <section class="grid-2">
+    <section class="grid-2" id="legacyCashflowSection">
       <div class="panel">
         <div class="panel-head">
           <div>
@@ -1040,7 +1040,7 @@
           <div class="panel-title">Exposure &amp; Compliance Breakdown</div>
           <div class="panel-sub">Direct Bloomberg PM holdings + indirect LVNAV fund look-through (unsecured bank % excludes repo &amp; supranationals)</div>
         </div>
-        <span class="badge badge-warn">SSB Direct: Fund (default)</span>
+        <span class="badge badge-warn" id="ssbDirBadge">SSB Direct: Fund (default)</span>
       </div>
       <div class="tab-bar" id="expTabs" role="tablist">
         <button class="tab-btn active" data-tab="bank">Bank Exposure</button>
@@ -1060,6 +1060,7 @@
           </table>
         </div>
       </div>
+      <div class="callout-note" id="fundAsOfNote" style="margin-top:8px;display:none;"></div>
     </section>
 
     <!-- Bottom Analytics Row: LVNAV NAV Stability + ±100bp Rate Sensitivity -->
@@ -1068,9 +1069,9 @@
         <div class="panel-head">
           <div>
             <div class="panel-title">LVNAV Mark-to-Market NAV Stability</div>
-            <div class="panel-sub">3 Offshore LVNAV funds vs $1.0000 par with ±10 bps ($0.9990 / $1.0010) collar</div>
+            <div class="panel-sub" id="lvnavSub">3 Offshore LVNAV funds vs $1.0000 par with ±10 bps ($0.9990 / $1.0010) collar</div>
           </div>
-          <span class="badge badge-ok num">Max Drift +2.4 bps</span>
+          <span class="badge badge-ok num" id="lvnavMaxDrift">Max Drift +2.4 bps</span>
         </div>
         <div id="chartLvnav" class="chart-box-sm"></div>
       </div>
@@ -1139,7 +1140,15 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 (function() {
   "use strict";
   const INJECTED_PAYLOAD = /*__EXEC_DASHBOARD_JSON__*/null;
+  const HAS_PAYLOAD = Boolean(
+    INJECTED_PAYLOAD &&
+    typeof INJECTED_PAYLOAD === "object" &&
+    INJECTED_PAYLOAD.schema === "executive_dashboard/v1"
+  );
 
+  // Demo constants exist ONLY for standalone no-payload preview (G1).
+  // When HAS_PAYLOAD is true, none of these constants are even instantiated or readable.
+  const DEMO = HAS_PAYLOAD ? null : (function() {
   const BENCHMARKS = {
     sofr_m5:   { label: "SOFR−5",   name: "SOFR − 5 bps",      rates: { today: 4.25, mtd: 4.27, ytd: 4.58 } },
     dcpf3m:    { label: "DCPF3M",   name: "Fed 90d AA Fin CP", rates: { today: 4.31, mtd: 4.33, ytd: 4.64 } },
@@ -1279,12 +1288,12 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         ratings: {
           names: ["P-1 / A-1+ (T1)","P-1 / A-1 (T1)","P-2 / A-2 (T2)","Gov / AAA MMF"],
           values: [1395, 1000, 105, 1120],
-          note: "Tier 2 total is $105.0mm (2.90% of portfolio) vs 3.00% cap — labeled placeholder, confirm vs 5% policy cap. Max Tier 2 tenor: 3 months.",
+          note: "Tier 2 total is $105.0mm (2.90% of portfolio) vs 5.00% policy cap (confirmed). Max Tier 2 tenor: 3 months.",
           headers: ["Rating Bucket","Tier","Exposure ($mm)","% Port","Policy Cap"],
           rows: [
             ["P-1 / A-1+",   "Tier 1", "$1,395.0", "38.5%", "3% cash − $10mm / issuer"],
             ["P-1 / A-1",    "Tier 1", "$1,000.0", "27.6%", "3% cash − $10mm / issuer"],
-            ["P-2 / A-2",    "Tier 2", "$105.0",   "2.90%", "3% placeholder (confirm vs 5%)"],
+            ["P-2 / A-2",    "Tier 2", "$105.0",   "2.90%", "5% of portfolio (confirmed)"],
             ["AAA Gov MMF",  "Funds",  "$1,120.0", "30.9%", "Liquidity sleeve"]
           ]
         }
@@ -1392,7 +1401,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
             ["AAA Gov MMF", "Funds",  "$1,120.0", "70.9%", "Liquidity sleeve"],
             ["P-1 / A-1+",  "Tier 1", "$310.0",   "19.6%", "3% cash − $10mm / issuer"],
             ["P-1 / A-1",   "Tier 1", "$150.0",   "9.5%",  "3% cash − $10mm / issuer"],
-            ["P-2 / A-2",   "Tier 2", "$0.0",     "0.0%",  "3% placeholder (confirm vs 5%)"]
+            ["P-2 / A-2",   "Tier 2", "$0.0",     "0.0%",  "5% of portfolio (confirmed)"]
           ]
         }
       },
@@ -1496,12 +1505,12 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         ratings: {
           names: ["P-1 / A-1+ (T1)","P-1 / A-1 (T1)","P-2 / A-2 (T2)"],
           values: [1085, 850, 105],
-          note: "All Tier 2 holdings ($105mm, 2.90% of combined cash) sit in Offshore 4ZTI vs 3% placeholder cap (confirm vs 5%).",
+          note: "All Tier 2 holdings ($105mm, 2.90% of combined cash) sit in Offshore 4ZTI vs 5% portfolio policy cap (confirmed).",
           headers: ["Rating Bucket","Tier","Exposure ($mm)","% 4ZTI","Policy Cap"],
           rows: [
             ["P-1 / A-1+", "Tier 1", "$1,085.0", "53.2%", "3% cash − $10mm / issuer"],
             ["P-1 / A-1",  "Tier 1", "$850.0",   "41.7%", "3% cash − $10mm / issuer"],
-            ["P-2 / A-2",  "Tier 2", "$105.0",   "5.15%", "3% combined placeholder (confirm vs 5%)"]
+            ["P-2 / A-2",  "Tier 2", "$105.0",   "5.15%", "5% of portfolio (confirmed)"]
           ]
         }
       },
@@ -1521,52 +1530,973 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     { name: "JPM USD Liq LVNAV",  data: [1.00005,1.00008,1.00006,1.00010,1.00012,1.00009,1.00013,1.00015,1.00011,1.00014,1.00016] }
   ];
 
-  const state = { entity: "ALL", bench: "sofr_m5", expTab: "bank", light: false, yieldWin: "today", lockStatus: "preliminary" };
-  window.__execState = state;
 
+    return { BENCHMARKS, YIELD_PERIOD_LABELS, INDUSTRY_GROUPS, getIndustryRows, DATA, LVNAV_DATES, LVNAV_SERIES };
+  })();
+
+  const ENTITY_TO_SCOPE = { "ALL": "combined", "4ZT2": "onshore", "4ZTI": "offshore" };
+
+  const state = {
+    entity: "ALL",
+    bench: HAS_PAYLOAD
+      ? ((INJECTED_PAYLOAD.meta && INJECTED_PAYLOAD.meta.default_benchmark) || ((INJECTED_PAYLOAD.meta && INJECTED_PAYLOAD.meta.benchmarks && INJECTED_PAYLOAD.meta.benchmarks[0]) || "SOFR−5bps"))
+      : "sofr_m5",
+    yieldWin: "today",
+    lockStatus: (HAS_PAYLOAD && INJECTED_PAYLOAD.meta && (INJECTED_PAYLOAD.meta.today_status === "locked" || INJECTED_PAYLOAD.meta.today_status === "preliminary"))
+      ? INJECTED_PAYLOAD.meta.today_status
+      : "preliminary",
+    expTab: "bank",
+    light: false
+  };
   const charts = {};
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function isNum(v) {
+    return typeof v === "number" && Number.isFinite(v);
+  }
+
+  function fmtUsdSmart(usd) {
+    if (!isNum(usd)) return "—";
+    const abs = Math.abs(usd);
+    const sign = usd < 0 ? "−" : "";
+    if (abs >= 1e9) return sign + "$" + (abs / 1e9).toFixed(2) + "B";
+    if (abs >= 1e6) return sign + "$" + (abs / 1e6).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 1 }) + "mm";
+    return sign + "$" + Math.round(abs).toLocaleString("en-US");
+  }
+
+  function fmtUsdMm(usd, dec) {
+    if (!isNum(usd)) return "—";
+    const d = dec == null ? 1 : dec;
+    const abs = Math.abs(usd) / 1e6;
+    const sign = usd < 0 ? "−" : "";
+    return sign + "$" + abs.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) + "mm";
+  }
+
+  function fmtSignedMm(usd, dec) {
+    if (!isNum(usd)) return "—";
+    const d = dec == null ? 2 : dec;
+    const abs = Math.abs(usd) / 1e6;
+    const sign = usd >= 0 ? "+" : "−";
+    return sign + "$" + abs.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) + "mm";
+  }
+
+  function fmtTimeShort(iso) {
+    if (!iso || typeof iso !== "string") return "";
+    const m = iso.match(/T(\d{2}:\d{2})/);
+    if (!m) return iso;
+    const tz = iso.endsWith("Z") ? " UTC" : (iso.includes("-05:00") || iso.includes("-04:00") ? " ET" : "");
+    return m[1] + tz;
+  }
+
+  function normBankKey(name) {
+    return String(name || "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+  }
+
+  function themeTokens() {
+    const light = state.light;
+    return {
+      text:   light ? "#0f172a" : "#e5ecf6",
+      sec:    light ? "#475569" : "#9aa8be",
+      muted:  light ? "#64748b" : "#64748b",
+      grid:   light ? "#e2e8f0" : "#1e2a3d",
+      bg:     light ? "#ffffff" : "#111a2b",
+      blue:   light ? "#2563eb" : "#3b82f6",
+      cyan:   light ? "#0284c7" : "#38bdf8",
+      indigo: light ? "#6366f1" : "#818cf8",
+      ok:     light ? "#059669" : "#10b981",
+      warn:   light ? "#d97706" : "#f59e0b",
+      bad:    light ? "#dc2626" : "#ef4444"
+    };
+  }
+
   function getChart(id) {
     if (!charts[id]) charts[id] = echarts.init(document.getElementById(id));
     return charts[id];
   }
 
-  function themeTokens() {
-    const cs = getComputedStyle(document.documentElement);
-    const v = k => cs.getPropertyValue(k).trim();
-    return {
-      text: v("--text-primary"),
-      sec: v("--text-secondary"),
-      muted: v("--text-muted"),
-      grid: v("--border-hairline"),
-      bg: v("--bg-surface"),
-      cyan: v("--accent-cyan"),
-      blue: v("--accent-blue"),
-      indigo: v("--accent-indigo"),
-      ok: v("--status-ok"),
-      warn: v("--status-warn"),
-      bad: v("--status-bad"),
-      slate: v("--accent-slate")
-    };
+  // =========================================================================
+  // PAYLOAD-DRIVEN RENDERERS (P1-P19, G1-G7 — zero reads of DEMO constants)
+  // =========================================================================
+  function getScopeKey() {
+    return ENTITY_TO_SCOPE[state.entity] || "combined";
   }
 
-  function renderIndustryPanel(t) {
-    const ent = state.entity;
-    const { rows, total } = getIndustryRows(ent);
-    const bankDirect = ent === "4ZT2" ? 215.0 : ent === "4ZTI" ? 470.0 : 685.0;
-    const lvnavBank = ent === "4ZT2" ? 0.0 : ent === "4ZTI" ? 388.0 : 457.0;
+  function renderBenchSelectPayload(meta, sc) {
+    const sel = document.getElementById("benchSelect");
+    const list = Array.isArray(meta.benchmarks) && meta.benchmarks.length ? meta.benchmarks : Object.keys((sc.kpis && sc.kpis.benchmarks) || {});
+    if (list.length && list.indexOf(state.bench) < 0) {
+      state.bench = (meta.default_benchmark && list.indexOf(meta.default_benchmark) >= 0) ? meta.default_benchmark : list[0];
+    }
+    const yw = sc.kpis && sc.kpis.yield_windows && sc.kpis.yield_windows[state.yieldWin];
+    const winBench = yw && yw.benchmarks && typeof yw.benchmarks === "object" ? yw.benchmarks : null;
+    const baseBench = (sc.kpis && sc.kpis.benchmarks) || {};
+    sel.innerHTML = list.map(name => {
+      const bObj = (winBench && winBench[name]) || baseBench[name];
+      const rateTxt = (bObj && isNum(bObj.rate_pct)) ? (bObj.rate_pct.toFixed(2) + "%") : "— · awaiting source";
+      return '<option value="' + esc(name) + '"' + (name === state.bench ? " selected" : "") + '>' + esc(name) + " (" + rateTxt + ")</option>";
+    }).join("");
+    sel.value = state.bench;
+  }
+
+  function renderMarketStripPayload(scopeKey) {
+    const mp = INJECTED_PAYLOAD.market_policy;
+    const strip = mp && mp.strip && mp.strip[scopeKey];
+    const mpMeta = (mp && mp.meta) || {};
+    if (!mp || !strip) {
+      document.getElementById("msFomcKicker").textContent = "Next FOMC";
+      document.getElementById("msFomcVal").textContent = "not available";
+      document.getElementById("msOddsHoldBar").style.width = "0%";
+      document.getElementById("msOddsCutBar").style.width = "0%";
+      document.getElementById("msOddsHikeBar").style.width = "0%";
+      document.getElementById("msOddsLabels").innerHTML = "<span>not available</span>";
+      document.getElementById("msImpact").textContent = "not available";
+      document.getElementById("msTopNames").innerHTML = '<span class="rate-chip">not available</span>';
+      document.getElementById("msSource").innerHTML = "Source:<br/><strong>not available</strong>";
+      return;
+    }
+    document.getElementById("msFomcKicker").textContent = mpMeta.synthetic === true ? "Next FOMC (Synthetic)" : "Next FOMC";
+    const dt = strip.next_meeting_date || "—";
+    const days = isNum(strip.days_to_fomc) ? (" · " + Math.round(strip.days_to_fomc) + "d") : "";
+    document.getElementById("msFomcVal").textContent = dt + days;
+
+    const pHold = isNum(strip.prob_hold_pct) ? strip.prob_hold_pct : 0;
+    const pCut = isNum(strip.prob_cut_pct) ? strip.prob_cut_pct : 0;
+    const pHike = isNum(strip.prob_hike_pct) ? strip.prob_hike_pct : 0;
+    document.getElementById("msOddsHoldBar").style.width = pHold.toFixed(1) + "%";
+    document.getElementById("msOddsCutBar").style.width = pCut.toFixed(1) + "%";
+    document.getElementById("msOddsHikeBar").style.width = pHike.toFixed(1) + "%";
+    document.getElementById("msOddsLabels").innerHTML =
+      "<span>Hold " + (isNum(strip.prob_hold_pct) ? pHold.toFixed(1).replace(/\.0$/, "") + "%" : "—") + "</span>" +
+      "<span>Cut " + (isNum(strip.prob_cut_pct) ? pCut.toFixed(1).replace(/\.0$/, "") + "%" : "—") + "</span>" +
+      "<span>Hike " + (isNum(strip.prob_hike_pct) ? pHike.toFixed(1).replace(/\.0$/, "") + "%" : "—") + "</span>";
+
+    document.getElementById("msImpact").textContent =
+      "+25bp: " + fmtSignedMm(strip.portfolio_impact_25bp, 2) + " · +50bp: " + fmtSignedMm(strip.portfolio_impact_50bp, 2);
+
+    const top3 = Array.isArray(strip.top3_sensitive) ? strip.top3_sensitive : [];
+    document.getElementById("msTopNames").innerHTML = top3.length
+      ? top3.map(n =>
+          '<span class="rate-chip"><strong>' + esc(n.parent || "—") + '</strong> <span class="num">' +
+          (isNum(n.weighted_days) ? Math.round(n.weighted_days) + "d" : "—") +
+          " · BE " + (isNum(n.breakeven_overnight_pct) ? n.breakeven_overnight_pct.toFixed(2) + "%" : "—") +
+          "</span></span>"
+        ).join("")
+      : '<span class="rate-chip">— · awaiting source</span>';
+
+    const srcLabel = mpMeta.source ? String(mpMeta.source).replace(/_/g, " ") : "—";
+    document.getElementById("msSource").innerHTML =
+      "Source:<br/><strong>" + esc(srcLabel) + (mpMeta.as_of ? " · " + esc(mpMeta.as_of) : "") + "</strong>";
+  }
+
+  function renderLadderPayload(sc, t) {
+    const ml = sc.maturity_ladder || {};
+    const buckets = Array.isArray(ml.buckets) ? ml.buckets : [];
+    const portTot = sc.kpis && isNum(sc.kpis.total_portfolio_usd) ? sc.kpis.total_portfolio_usd : 0;
+
+    if (isNum(ml.total_maturing_30d_usd)) {
+      const pctTxt = portTot > 0 ? (" (" + ((ml.total_maturing_30d_usd / portTot) * 100).toFixed(1) + "%)") : "";
+      document.getElementById("ladderSummary").textContent = "Next 30d: " + fmtUsdMm(ml.total_maturing_30d_usd, 0) + pctTxt;
+    } else {
+      document.getElementById("ladderSummary").textContent = "Next 30d: — · awaiting source";
+    }
+    document.getElementById("ladderSub").textContent =
+      ml.subtitle || (ml.max_maturity_date ? ("Through max maturity (" + ml.max_maturity_date + ")") : "— · awaiting source");
+
+    const hasTierSplit = buckets.some(b => isNum(b.tier1_cp_usd) || isNum(b.tier2_cp_usd));
+    const labels = buckets.map(b => b.label || "—");
+    const fundsSeries = buckets.map(b => Math.round((((b.mmf_usd || 0) + (b.lvnav_usd || 0)) / 1e6) * 10) / 10);
+    const series = hasTierSplit
+      ? [
+          { name: "Tier 1 CP", type: "bar", stack: "s", data: buckets.map(b => Math.round(((b.tier1_cp_usd || 0) / 1e6) * 10) / 10), itemStyle: { color: t.blue } },
+          { name: "Tier 2 CP", type: "bar", stack: "s", data: buckets.map(b => Math.round(((b.tier2_cp_usd || 0) / 1e6) * 10) / 10), itemStyle: { color: t.warn } },
+          { name: "Funds & Sweep", type: "bar", stack: "s", data: fundsSeries, itemStyle: { color: t.indigo, borderRadius: [3,3,0,0] } }
+        ]
+      : [
+          { name: "Commercial Paper", type: "bar", stack: "s", data: buckets.map(b => Math.round(((b.cp_usd || 0) / 1e6) * 10) / 10), itemStyle: { color: t.blue } },
+          { name: "Funds & Sweep", type: "bar", stack: "s", data: fundsSeries, itemStyle: { color: t.indigo, borderRadius: [3,3,0,0] } }
+        ];
+
+    const ch = getChart("chartLadder");
+    ch.setOption({
+      animationDuration: 300,
+      tooltip: {
+        trigger: "axis", axisPointer: { type: "shadow" },
+        backgroundColor: t.bg, borderColor: t.grid, textStyle: { color: t.text, fontSize: 11.5 },
+        formatter: function(params) {
+          const idx = params[0].dataIndex;
+          const b = buckets[idx] || {};
+          const totMm = isNum(b.total_usd) ? (b.total_usd / 1e6) : params.reduce((a, p) => a + (Number(p.value) || 0), 0);
+          let out = '<div style="font-weight:700;margin-bottom:4px;">' + esc(params[0].axisValue) + " · Total $" + totMm.toLocaleString("en-US", { maximumFractionDigits: 1 }) + "mm</div>";
+          params.forEach(p => {
+            if (p.value > 0) out += "<div>" + p.marker + " " + esc(p.seriesName) + ": <strong>$" + Number(p.value).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "mm</strong></div>";
+          });
+          if (isNum(b.avg_yield_pct)) {
+            out += '<div style="margin-top:4px;color:' + t.sec + ';">Avg Yield: <strong>' + b.avg_yield_pct.toFixed(2) + "%</strong></div>";
+          }
+          return out;
+        }
+      },
+      legend: { top: 0, right: 0, textStyle: { color: t.sec, fontSize: 11 }, itemWidth: 10, itemHeight: 10 },
+      grid: { left: 46, right: 12, top: 30, bottom: 26 },
+      xAxis: { type: "category", data: labels, axisLine: { lineStyle: { color: t.grid } }, axisLabel: { color: t.muted, fontSize: 10, interval: 0 } },
+      yAxis: { type: "value", name: "$mm", nameTextStyle: { color: t.muted, fontSize: 10 }, splitLine: { lineStyle: { color: t.grid, type: "dashed" } }, axisLabel: { color: t.muted, fontSize: 10 } },
+      series: series
+    }, true);
+  }
+
+  function renderWaterfallPayload(sc, t) {
+    const wf = sc.waterfall || {};
+    const titleEl = document.getElementById("wfTitle");
+    titleEl.textContent = "Two-Stage Cash Forecast Waterfall" + (wf.horizon_label ? " (" + wf.horizon_label + ")" : "");
+
+    const flows = Array.isArray(wf.flows) ? wf.flows : [];
+    const items = [];
+    if (isNum(wf.opening_cash)) {
+      items.push({ name: "Opening\nBalance", type: "total", val: wf.opening_cash });
+    }
+    const stage1 = flows.filter(f => f.stage === 1);
+    const stage2 = flows.filter(f => f.stage !== 1);
+    stage1.forEach(f => items.push({ name: String(f.label || f.key || ""), type: "flow", val: Number(f.amount || 0) }));
+    if (isNum(wf.after_actuals_cash) && stage1.length > 0 && stage2.length > 0) {
+      items.push({ name: "After\nActuals", type: "total", val: wf.after_actuals_cash });
+    }
+    stage2.forEach(f => items.push({ name: String(f.label || f.key || ""), type: "flow", val: Number(f.amount || 0) }));
+    if (isNum(wf.projected_ending_cash)) {
+      items.push({ name: "Projected\nEnding", type: "total", val: wf.projected_ending_cash });
+    }
+
+    if (isNum(wf.opening_cash) && isNum(wf.projected_ending_cash)) {
+      const delta = wf.projected_ending_cash - wf.opening_cash;
+      document.getElementById("wfDelta").textContent = "Net " + (delta >= 0 ? "+" : "−") + "$" + Math.abs(delta).toFixed(1).replace(/\.0$/, "") + "mm";
+    } else {
+      document.getElementById("wfDelta").textContent = "Net — · awaiting source";
+    }
+
+    const base = [];
+    const vals = [];
+    let running = 0;
+    items.forEach(it => {
+      if (it.type === "total") {
+        base.push(0);
+        vals.push({ value: it.val, itemStyle: { color: t.blue, borderRadius: [3,3,0,0] } });
+        running = it.val;
+      } else if (it.val >= 0) {
+        base.push(running);
+        vals.push({ value: it.val, itemStyle: { color: t.ok, borderRadius: [3,3,0,0] } });
+        running += it.val;
+      } else {
+        running += it.val;
+        base.push(running);
+        vals.push({ value: Math.abs(it.val), rawVal: it.val, itemStyle: { color: t.bad, borderRadius: [3,3,0,0] } });
+      }
+    });
+
+    const totals = items.filter(i => i.type === "total").map(i => i.val);
+    const minTotal = totals.length ? Math.min.apply(null, totals) : 0;
+    const minY = Math.max(0, Math.floor((minTotal - 450) / 100) * 100);
+    const ch = getChart("chartWaterfall");
+    ch.setOption({
+      animationDuration: 300,
+      tooltip: {
+        trigger: "axis", axisPointer: { type: "shadow" },
+        backgroundColor: t.bg, borderColor: t.grid, textStyle: { color: t.text, fontSize: 11.5 },
+        formatter: function(params) {
+          const it = items[params[0].dataIndex];
+          if (!it) return "";
+          const sign = it.type === "total" ? "" : (it.val >= 0 ? "+" : "−");
+          return "<strong>" + esc(it.name.replace(/\n/g, " ")) + "</strong><br/>" + sign + "$" + Math.abs(it.val).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "mm";
+        }
+      },
+      grid: { left: 52, right: 12, top: 22, bottom: 44 },
+      xAxis: {
+        type: "category", data: items.map(i => i.name),
+        axisLine: { lineStyle: { color: t.grid } },
+        axisLabel: { color: t.sec, fontSize: 9.5, interval: 0, width: 74, overflow: "truncate" }
+      },
+      yAxis: { type: "value", min: minY, splitLine: { lineStyle: { color: t.grid, type: "dashed" } }, axisLabel: { color: t.muted, fontSize: 10, formatter: v => "$" + v } },
+      series: [
+        { type: "bar", stack: "wf", silent: true, itemStyle: { color: "transparent" }, data: base },
+        {
+          type: "bar", stack: "wf", barMaxWidth: 34, data: vals,
+          label: {
+            show: true, position: "top", color: t.text, fontSize: 10, fontFamily: "monospace",
+            formatter: function(p) {
+              const it = items[p.dataIndex];
+              if (!it) return "";
+              if (it.type === "total") return "$" + (it.val / 1000).toFixed(2) + "B";
+              return (it.val >= 0 ? "+" : "−") + Math.abs(it.val).toFixed(1).replace(/\.0$/, "");
+            }
+          }
+        }
+      ]
+    }, true);
+  }
+
+  function renderIndustryPanelPayload(sc, t) {
+    const ib = sc.industry_breakdown;
+    const rows = (ib && Array.isArray(ib.rows)) ? ib.rows.map(r => ({
+      group: r.group || "—",
+      val: isNum(r.exposure_usd) ? (r.exposure_usd / 1e6) : 0,
+      pct: isNum(r.pct_of_portfolio) ? r.pct_of_portfolio : 0
+    })) : [];
+    const total = (ib && isNum(ib.total_usd)) ? (ib.total_usd / 1e6) : rows.reduce((a, r) => a + r.val, 0);
+
+    if (!rows.length) {
+      document.getElementById("indTotalBadge").textContent = "Total: — · awaiting source";
+      document.getElementById("indFootnote").textContent = "Industry breakdown awaiting source.";
+      document.getElementById("tblIndBody").innerHTML = '<tr><td colspan="3" style="color:var(--text-muted);">— · awaiting source</td></tr>';
+      document.getElementById("tblIndFoot").innerHTML = "";
+      getChart("chartIndustryMain").clear();
+      return;
+    }
+
+    document.getElementById("indTotalBadge").textContent =
+      "Total: $" + total.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "mm (100.0%)";
+    document.getElementById("indFootnote").textContent = ib.direct_bank_tie_note || "";
+
+    document.getElementById("tblIndBody").innerHTML = rows.map(r =>
+      '<tr><td style="font-weight:' + (r.group === "Banks" ? "700" : "500") + '">' + esc(r.group) +
+      (r.group === "Banks" ? ' <span class="badge badge-neutral" style="margin-left:4px;">Direct</span>' : "") + "</td>" +
+      '<td class="r num">$' + r.val.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "</td>" +
+      '<td class="r num">' + r.pct.toFixed(2) + "%</td></tr>"
+    ).join("");
+
+    document.getElementById("tblIndFoot").innerHTML =
+      '<tr class="tfoot-row"><td>Total Portfolio</td><td class="r num">$' +
+      total.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) +
+      '</td><td class="r num">100.00%</td></tr>';
+
+    const ch = getChart("chartIndustryMain");
+    ch.setOption({
+      animationDuration: 280,
+      tooltip: {
+        trigger: "axis", axisPointer: { type: "shadow" },
+        backgroundColor: t.bg, borderColor: t.grid, textStyle: { color: t.text, fontSize: 11.5 },
+        formatter: function(params) {
+          const p = params[0];
+          const pct = total > 0 ? ((p.value / total) * 100).toFixed(2) : "0.00";
+          return "<strong>" + esc(p.name) + "</strong><br/>$" + Number(p.value).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "mm (" + pct + "%)";
+        }
+      },
+      grid: { left: 172, right: 24, top: 8, bottom: 22 },
+      xAxis: {
+        type: "value",
+        splitLine: { lineStyle: { color: t.grid, type: "dashed" } },
+        axisLabel: { color: t.muted, fontSize: 10, formatter: v => "$" + v }
+      },
+      yAxis: {
+        type: "category", inverse: true,
+        data: rows.map(r => r.group),
+        axisLine: { lineStyle: { color: t.grid } },
+        axisLabel: { color: t.sec, fontSize: 10.5 }
+      },
+      series: [{
+        type: "bar", barMaxWidth: 16,
+        data: rows.map(r => ({
+          value: Math.round(r.val * 10) / 10,
+          itemStyle: {
+            color: r.group === "Banks" ? t.blue : (r.group.indexOf("LVNAV") >= 0 ? t.indigo : t.cyan),
+            borderRadius: [0, 3, 3, 0]
+          }
+        }))
+      }]
+    }, true);
+  }
+
+  function renderFundAsOfNotePayload() {
+    const noteEl = document.getElementById("fundAsOfNote");
+    const be = INJECTED_PAYLOAD.bank_exposure;
+    if (!be || (!Array.isArray(be.funds) && !(be.bank_exposure && be.bank_exposure.footnotes))) {
+      noteEl.style.display = "none";
+      return;
+    }
+    const funds = Array.isArray(be.funds) ? be.funds : [];
+    const foot = (be.bank_exposure && be.bank_exposure.footnotes) || {};
+    const parts = funds.map(f => {
+      const nm = esc(f.short_name || f.fund_name || "Fund");
+      const mth = f.method ? " (" + esc(String(f.method).replace(/_/g, "-")) + ")" : "";
+      const dt = f.holdings_as_of_date
+        ? (f.holdings_as_of && f.holdings_as_of !== f.holdings_as_of_date
+            ? esc(f.holdings_as_of) + " [" + esc(f.holdings_as_of_date) + "]"
+            : esc(f.holdings_as_of_date))
+        : esc(f.holdings_as_of || "awaiting source");
+      const staleTag = f.stale ? ' <span class="badge badge-warn">STALE</span>' : "";
+      return "<strong>" + nm + "</strong>: " + dt + mth + staleTag;
+    });
+    const staleList = Array.isArray(foot.stale_funds) && foot.stale_funds.length
+      ? (" · Stale funds: " + esc(foot.stale_funds.join(", ")))
+      : "";
+    noteEl.innerHTML =
+      "<strong>Fund Look-Through As-Of:</strong> " +
+      (parts.length ? parts.join(" · ") : esc(foot.text || "awaiting source")) +
+      staleList;
+    noteEl.style.display = "block";
+  }
+
+  function renderExposurePayload(scopeKey, sc, t) {
+    const be = INJECTED_PAYLOAD.bank_exposure;
+    const cr = INJECTED_PAYLOAD.compliance_rules || {};
+    const tab = state.expTab;
+
+    // SSB Direct header badge (P16)
+    const ssbBadge = document.getElementById("ssbDirBadge");
+    const trt = be && be.ssb_dir && be.ssb_dir.treatment;
+    if (trt === "fund") {
+      ssbBadge.textContent = "SSB Direct: Fund";
+      ssbBadge.className = "badge badge-ok";
+    } else if (trt === "bank_deposit") {
+      ssbBadge.textContent = "SSB Direct: Bank Deposit";
+      ssbBadge.className = "badge badge-warn";
+    } else {
+      ssbBadge.textContent = "SSB Direct: awaiting source";
+      ssbBadge.className = "badge badge-neutral";
+    }
+
+    renderFundAsOfNotePayload();
+
+    const ch = getChart("chartExposure");
+    let ex = null;
+
+    if (tab === "bank") {
+      const beSc = be && be.bank_exposure && be.bank_exposure.scopes && be.bank_exposure.scopes[scopeKey];
+      const dbl = (be && be.compliance && be.compliance.scopes && be.compliance.scopes[scopeKey] && be.compliance.scopes[scopeKey].direct_bank_limits) || [];
+      const statusMap = {};
+      dbl.forEach(r => { if (r && r.name) statusMap[normBankKey(r.name)] = r.status || "—"; });
+      const topBanks = (beSc && Array.isArray(beSc.top_banks)) ? beSc.top_banks : [];
+      if (!beSc || !topBanks.length) {
+        ex = { note: "Bank exposure awaiting source.", headers: ["Bank Parent", "Direct ($mm)", "Indirect ($mm)", "Total ($mm)", "% Port", "Status"], rows: [["—", "—", "—", "—", "—", "awaiting source"]], names: [], direct: [], indirect: [] };
+      } else {
+        const dblFoot = (cr.direct_bank_limits && cr.direct_bank_limits.footnote) ? (" · " + cr.direct_bank_limits.footnote) : "";
+        ex = {
+          names: topBanks.map(b => b.name || "—"),
+          direct: topBanks.map(b => Math.round(((b.direct || 0) / 1e6) * 10) / 10),
+          indirect: topBanks.map(b => Math.round(((b.lookthrough || 0) / 1e6) * 10) / 10),
+          note: "Direct unsecured bank " + fmtUsdMm(beSc.direct_unsecured_bank, 1) + " · Indirect LVNAV look-through " + fmtUsdMm(beSc.indirect_unsecured_bank, 1) + dblFoot,
+          headers: ["Bank Parent", "Direct ($mm)", "Indirect ($mm)", "Total ($mm)", "% Port", "Status"],
+          rows: topBanks.map(b => [
+            b.name || "—",
+            "$" + ((b.direct || 0) / 1e6).toFixed(1),
+            "$" + ((b.lookthrough || 0) / 1e6).toFixed(1),
+            "$" + ((b.total || 0) / 1e6).toFixed(1),
+            isNum(b.pct_of_portfolio) ? b.pct_of_portfolio.toFixed(2) + "%" : "—",
+            statusMap[normBankKey(b.name)] || "—"
+          ])
+        };
+      }
+    } else if (tab === "industry") {
+      const ib = sc.industry_breakdown;
+      const rows = (ib && Array.isArray(ib.rows)) ? ib.rows : [];
+      const totalMm = (ib && isNum(ib.total_usd)) ? (ib.total_usd / 1e6) : rows.reduce((a, r) => a + ((r.exposure_usd || 0) / 1e6), 0);
+      ex = {
+        names: rows.map(r => r.group || "—"),
+        values: rows.map(r => Math.round(((r.exposure_usd || 0) / 1e6) * 10) / 10),
+        note: (ib && ib.direct_bank_tie_note) || "Industry breakdown awaiting source.",
+        headers: ["Bloomberg Industry Group", "Exposure ($mm)", "% Port"],
+        rows: rows.length
+          ? rows.map(r => [r.group || "—", "$" + ((r.exposure_usd || 0) / 1e6).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), (isNum(r.pct_of_portfolio) ? r.pct_of_portfolio.toFixed(2) + "%" : "—")])
+              .concat([["Total Portfolio", "$" + totalMm.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), "100.00%"]])
+          : [["—", "—", "awaiting source"]]
+      };
+    } else if (tab === "top10") {
+      const conc = be && be.concentration && be.concentration.lookthrough && be.concentration.lookthrough[scopeKey];
+      const top = (conc && Array.isArray(conc.top)) ? conc.top : [];
+      ex = {
+        names: top.map(r => r.name || "—"),
+        values: top.map(r => Math.round(((r.amount || 0) / 1e6) * 10) / 10),
+        note: top.length
+          ? ("Top " + top.length + " counterparties (direct + line-level LVNAV look-through). Portfolio total: " + fmtUsdMm(conc.portfolio_total, 1) + ".")
+          : "Top 10 concentration awaiting source.",
+        headers: ["Parent / Fund", "Direct ($mm)", "Look-Through ($mm)", "Total ($mm)", "% Port"],
+        rows: top.length
+          ? top.map(r => [
+              r.name || "—",
+              "$" + ((r.direct || 0) / 1e6).toFixed(1),
+              "$" + ((r.lookthrough || 0) / 1e6).toFixed(1),
+              "$" + ((r.amount || 0) / 1e6).toFixed(1),
+              isNum(r.pct_of_portfolio) ? r.pct_of_portfolio.toFixed(2) + "%" : "—"
+            ])
+          : [["—", "—", "—", "—", "awaiting source"]]
+      };
+    } else {
+      // ratings
+      const rat = be && be.ratings && be.ratings.scopes && be.ratings.scopes[scopeKey];
+      const tiers = (rat && Array.isArray(rat.tiers)) ? rat.tiers : [];
+      const t2Cap = isNum(cr.tier2_portfolio_cap_pct) ? cr.tier2_portfolio_cap_pct : null;
+      const t2Pct = (rat && isNum(rat.tier2_pct_of_portfolio)) ? rat.tier2_pct_of_portfolio : null;
+      const mSummary = (rat && Array.isArray(rat.moodys)) ? rat.moodys.filter(m => m.amount > 0).map(m => m.rating + " " + fmtUsdMm(m.amount, 1)).join(" · ") : "";
+      const spSummary = (rat && Array.isArray(rat.sp)) ? rat.sp.filter(s => s.amount > 0).map(s => s.rating + " " + fmtUsdMm(s.amount, 1)).join(" · ") : "";
+      const noteParts = [];
+      if (t2Pct != null && t2Cap != null) noteParts.push("Tier 2: " + t2Pct.toFixed(2) + "% of portfolio vs " + t2Cap.toFixed(1).replace(/\.0$/, "") + "% policy cap.");
+      if (mSummary) noteParts.push("Moody's: " + mSummary + ".");
+      if (spSummary) noteParts.push("S&P: " + spSummary + ".");
+      ex = {
+        names: tiers.map(r => r.tier || "—"),
+        values: tiers.map(r => Math.round(((r.amount || 0) / 1e6) * 10) / 10),
+        note: noteParts.length ? noteParts.join(" ") : "Ratings breakdown awaiting source.",
+        headers: ["Tier / Bucket", "Exposure ($mm)", "% CP", "% Port", "Policy Cap"],
+        rows: tiers.length
+          ? tiers.map(r => {
+              const capTxt = r.tier === "Tier 1"
+                ? (isNum(cr.tier1_cap_usd) ? fmtUsdMm(cr.tier1_cap_usd, 1) + " / issuer" : "3% cash − $10mm / issuer")
+                : r.tier === "Tier 2"
+                  ? ((isNum(cr.tier2_per_issuer_usd) ? fmtUsdMm(cr.tier2_per_issuer_usd, 0) + "/issuer · " : "") + (t2Cap != null ? t2Cap.toFixed(1).replace(/\.0$/, "") + "% portfolio cap" : "—"))
+                  : "Review";
+              return [
+                r.tier || "—",
+                "$" + ((r.amount || 0) / 1e6).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+                isNum(r.pct_of_cp) ? r.pct_of_cp.toFixed(1) + "%" : "—",
+                isNum(r.pct_of_portfolio) ? r.pct_of_portfolio.toFixed(2) + "%" : "—",
+                capTxt
+              ];
+            })
+          : [["—", "—", "—", "—", "awaiting source"]]
+      };
+    }
+
+    document.getElementById("expNote").textContent = ex.note;
+    document.getElementById("expThead").innerHTML = "<tr>" + ex.headers.map((h, i) => '<th class="' + (i > 0 && i < ex.headers.length - 1 ? "r" : (i === ex.headers.length - 1 && tab === "industry" ? "r" : "")) + '">' + esc(h) + "</th>").join("") + "</tr>";
+    document.getElementById("expTbody").innerHTML = ex.rows.map(r =>
+      "<tr>" + r.map((c, i) => {
+        const s = String(c == null ? "—" : c);
+        const isNumCell = i > 0 && (s.startsWith("$") || s.endsWith("%") || /^\d+$/.test(s));
+        let content = esc(s);
+        if (s === "BREACH") content = '<span class="badge badge-bad">BREACH</span>';
+        else if (s.startsWith("WARN") || s === "NO_ALLOCATION") content = '<span class="badge badge-warn">' + esc(s.replace(/_/g, " ")) + "</span>";
+        else if (s === "PASS") content = '<span class="badge badge-ok">PASS</span>';
+        return '<td class="' + (isNumCell ? "r num" : "") + '">' + content + "</td>";
+      }).join("") + "</tr>"
+    ).join("");
+
+    if (tab === "bank") {
+      ch.setOption({
+        animationDuration: 280,
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, backgroundColor: t.bg, borderColor: t.grid, textStyle: { color: t.text, fontSize: 11.5 } },
+        legend: { top: 0, right: 0, textStyle: { color: t.sec, fontSize: 11 } },
+        grid: { left: 48, right: 14, top: 28, bottom: 26 },
+        xAxis: { type: "category", data: ex.names, axisLine: { lineStyle: { color: t.grid } }, axisLabel: { color: t.sec, fontSize: 10, interval: 0, width: 80, overflow: "truncate" } },
+        yAxis: { type: "value", name: "$mm", nameTextStyle: { color: t.muted, fontSize: 10 }, splitLine: { lineStyle: { color: t.grid, type: "dashed" } }, axisLabel: { color: t.muted, fontSize: 10 } },
+        series: [
+          { name: "Direct Bank CP/CD", type: "bar", stack: "b", data: ex.direct, itemStyle: { color: t.blue } },
+          { name: "Indirect LVNAV Look-Through", type: "bar", stack: "b", data: ex.indirect, itemStyle: { color: t.cyan, borderRadius: [3,3,0,0] } }
+        ]
+      }, true);
+    } else if (tab === "ratings") {
+      ch.setOption({
+        animationDuration: 280,
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, backgroundColor: t.bg, borderColor: t.grid, textStyle: { color: t.text, fontSize: 11.5 } },
+        grid: { left: 54, right: 16, top: 20, bottom: 28 },
+        xAxis: { type: "category", data: ex.names, axisLine: { lineStyle: { color: t.grid } }, axisLabel: { color: t.sec, fontSize: 10.5 } },
+        yAxis: { type: "value", name: "$mm", nameTextStyle: { color: t.muted, fontSize: 10 }, splitLine: { lineStyle: { color: t.grid, type: "dashed" } }, axisLabel: { color: t.muted, fontSize: 10 } },
+        series: [{
+          type: "bar", barMaxWidth: 42,
+          data: ex.values.map((v, idx) => ({
+            value: v,
+            itemStyle: { color: String(ex.names[idx]).includes("Tier 2") ? t.warn : (String(ex.names[idx]).includes("Unrated") ? t.bad : t.blue), borderRadius: [3,3,0,0] }
+          }))
+        }]
+      }, true);
+    } else {
+      ch.setOption({
+        animationDuration: 280,
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, backgroundColor: t.bg, borderColor: t.grid, textStyle: { color: t.text, fontSize: 11.5 } },
+        grid: { left: tab === "industry" ? 168 : 132, right: 20, top: 12, bottom: 24 },
+        xAxis: { type: "value", splitLine: { lineStyle: { color: t.grid, type: "dashed" } }, axisLabel: { color: t.muted, fontSize: 10, formatter: v => "$" + v } },
+        yAxis: { type: "category", inverse: true, data: ex.names, axisLine: { lineStyle: { color: t.grid } }, axisLabel: { color: t.sec, fontSize: 10, width: tab === "industry" ? 158 : 122, overflow: "truncate" } },
+        series: [{ type: "bar", barMaxWidth: 16, data: ex.values, itemStyle: { color: t.cyan, borderRadius: [0,3,3,0] } }]
+      }, true);
+    }
+  }
+
+  function renderLvnavPayload(meta, sc, t) {
+    const rows = Array.isArray(sc.lvnav_stability) ? sc.lvnav_stability : [];
+    const flagBps = isNum(meta.nav_drift_flag_bps) ? meta.nav_drift_flag_bps : 10;
+    const ch = getChart("chartLvnav");
+    const subEl = document.getElementById("lvnavSub");
+    const driftEl = document.getElementById("lvnavMaxDrift");
+
+    if (!rows.length) {
+      subEl.textContent = "No Offshore LVNAV funds in selected scope";
+      driftEl.textContent = "—";
+      driftEl.className = "badge badge-neutral num";
+      ch.setOption({
+        animationDuration: 200,
+        xAxis: { show: false }, yAxis: { show: false }, series: [],
+        graphic: [{ type: "text", left: "center", top: "middle", style: { text: "No LVNAV holdings in this scope", fill: t.muted, fontSize: 12 } }]
+      }, true);
+      return;
+    }
+
+    const collar = flagBps / 10000;
+    subEl.textContent = rows.length + " Offshore LVNAV " + (rows.length === 1 ? "fund" : "funds") + " vs $1.0000 par with ±" + flagBps + " bps ($" + (1 - collar).toFixed(4) + " / $" + (1 + collar).toFixed(4) + ") collar";
+
+    let maxRow = rows[0];
+    let anyFlagged = false;
+    rows.forEach(r => {
+      if (r.flagged) anyFlagged = true;
+      if (isNum(r.drift_bps) && (!isNum(maxRow.drift_bps) || Math.abs(r.drift_bps) > Math.abs(maxRow.drift_bps))) {
+        maxRow = r;
+      }
+    });
+    if (isNum(maxRow.drift_bps)) {
+      driftEl.textContent = "Max Drift " + (maxRow.drift_bps >= 0 ? "+" : "−") + Math.abs(maxRow.drift_bps).toFixed(1) + " bps";
+      driftEl.className = "badge " + (anyFlagged ? "badge-bad" : "badge-ok") + " num";
+    } else {
+      driftEl.textContent = "Max Drift —";
+      driftEl.className = "badge badge-neutral num";
+    }
+
+    const hasHistory = rows.some(r => Array.isArray(r.history) && r.history.length > 0);
+    let xDates = [];
+    if (hasHistory) {
+      const seen = new Set();
+      rows.forEach(r => (r.history || []).forEach(pt => { if (pt && pt.date && !seen.has(pt.date)) { seen.add(pt.date); xDates.push(pt.date); } }));
+    } else {
+      xDates = [meta.as_of || "Latest"];
+    }
+
+    const colors = [t.blue, t.cyan, t.indigo, t.ok, t.warn];
+    let minNav = 1 - collar - 0.0002;
+    let maxNav = 1 + collar + 0.0002;
+    const series = rows.map((r, idx) => {
+      let pts;
+      if (hasHistory && Array.isArray(r.history) && r.history.length > 0) {
+        const byDate = {};
+        r.history.forEach(pt => { if (pt && pt.date && isNum(pt.mtm_nav)) byDate[pt.date] = pt.mtm_nav; });
+        pts = xDates.map(d => (d in byDate ? byDate[d] : null));
+      } else {
+        pts = xDates.map((_, di) => (di === xDates.length - 1 && isNum(r.mtm_nav)) ? r.mtm_nav : null);
+      }
+      pts.forEach(v => { if (isNum(v)) { if (v - 0.0002 < minNav) minNav = v - 0.0002; if (v + 0.0002 > maxNav) maxNav = v + 0.0002; } });
+      return {
+        name: r.fund_name || ("Fund " + (idx + 1)),
+        type: "line", smooth: hasHistory, symbol: "circle", symbolSize: hasHistory ? 5 : 8,
+        lineStyle: { width: 2, color: colors[idx % colors.length] },
+        itemStyle: { color: colors[idx % colors.length] },
+        data: pts,
+        markLine: idx === 0 ? {
+          silent: true, symbol: "none",
+          label: { color: t.muted, fontSize: 9.5, position: "insideEndTop" },
+          data: [
+            { yAxis: 1.0000, lineStyle: { color: t.sec, type: "solid", width: 1 }, name: "Par $1.0000" },
+            { yAxis: 1.0000 + collar, lineStyle: { color: t.warn, type: "dashed", width: 1 }, name: "+" + flagBps + "bp" },
+            { yAxis: 1.0000 - collar, lineStyle: { color: t.warn, type: "dashed", width: 1 }, name: "−" + flagBps + "bp" }
+          ]
+        } : undefined
+      };
+    });
+
+    ch.setOption({
+      animationDuration: 280,
+      tooltip: { trigger: "axis", backgroundColor: t.bg, borderColor: t.grid, textStyle: { color: t.text, fontSize: 11.5 } },
+      legend: { top: 0, right: 0, textStyle: { color: t.sec, fontSize: 10.5 } },
+      grid: { left: 56, right: 18, top: 30, bottom: 24 },
+      xAxis: { type: "category", data: xDates, axisLine: { lineStyle: { color: t.grid } }, axisLabel: { color: t.muted, fontSize: 10 } },
+      yAxis: {
+        type: "value", min: Number(minNav.toFixed(4)), max: Number(maxNav.toFixed(4)),
+        splitLine: { lineStyle: { color: t.grid, type: "dashed" } },
+        axisLabel: { color: t.muted, fontSize: 10, formatter: v => "$" + v.toFixed(4) }
+      },
+      series: series
+    }, true);
+  }
+
+  function renderRateSensPayload(sc, t) {
+    const rs = sc.rate_sensitivity_100bp || {};
+    const tagEl = document.getElementById("rateSensTag");
+    tagEl.textContent = isNum(rs.portfolio_impact_100bp_usd)
+      ? ("+100bp: " + fmtSignedMm(rs.portfolio_impact_100bp_usd, 2))
+      : "+100bp: — · awaiting source";
+
+    const buckets = Array.isArray(rs.by_bucket) ? rs.by_bucket : [];
+    const hasMinus = buckets.some(b => isNum(b.impact_minus_100bp_usd));
+    const series = [
+      {
+        name: "+100 bps Shock", type: "bar",
+        data: buckets.map(b => isNum(b.impact_100bp_usd) ? Number((b.impact_100bp_usd / 1e6).toFixed(3)) : null),
+        itemStyle: { color: t.bad, borderRadius: [0,0,3,3] }
+      }
+    ];
+    if (hasMinus) {
+      series.push({
+        name: "−100 bps Shock", type: "bar",
+        data: buckets.map(b => isNum(b.impact_minus_100bp_usd) ? Number((b.impact_minus_100bp_usd / 1e6).toFixed(3)) : null),
+        itemStyle: { color: t.ok, borderRadius: [3,3,0,0] }
+      });
+    }
+
+    const ch = getChart("chartRateSens");
+    ch.setOption({
+      animationDuration: 280,
+      tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, backgroundColor: t.bg, borderColor: t.grid, textStyle: { color: t.text, fontSize: 11.5 } },
+      legend: { top: 0, right: 0, textStyle: { color: t.sec, fontSize: 11 } },
+      grid: { left: 48, right: 14, top: 30, bottom: 24 },
+      xAxis: { type: "category", data: buckets.map(b => b.label || "—"), axisLine: { lineStyle: { color: t.grid } }, axisLabel: { color: t.sec, fontSize: 10, interval: 0, width: 120, overflow: "truncate" } },
+      yAxis: {
+        type: "value", name: "$mm", nameTextStyle: { color: t.muted, fontSize: 10 },
+        splitLine: { lineStyle: { color: t.grid, type: "dashed" } },
+        axisLabel: { color: t.muted, fontSize: 10, formatter: v => (v >= 0 ? "+" : "") + v.toFixed(1) }
+      },
+      series: series
+    }, true);
+  }
+
+  function renderAllPayload() {
+    const t = themeTokens();
+    const meta = INJECTED_PAYLOAD.meta || {};
+    const cr = INJECTED_PAYLOAD.compliance_rules || {};
+    const scopes = INJECTED_PAYLOAD.scopes || {};
+    const scopeKey = getScopeKey();
+    const sc = scopes[scopeKey] || {};
+    const kpis = sc.kpis || {};
+
+    // P1: Top bar
+    document.getElementById("asOfDate").textContent = meta.as_of || "—";
+    document.getElementById("tagSynthetic").style.display = meta.synthetic === true ? "" : "none";
+    document.getElementById("sidebarMode").textContent = meta.synthetic === true ? "Synthetic Data" : "Live Data";
+    document.getElementById("lockDemoSwitch").style.display = "none";
+    document.getElementById("entityLabel").textContent = (meta.entity_labels && meta.entity_labels[scopeKey]) || scopeKey;
+
+    const isPrelim = meta.today_status === "preliminary";
+    const isLocked = meta.today_status === "locked";
+    const lockPill = document.getElementById("lockStatusPill");
+    const luShort = fmtTimeShort(meta.last_updated);
+    if (isLocked) {
+      lockPill.textContent = "LOCKED · noon close " + (meta.lock_time || luShort || "—");
+      lockPill.className = "lock-pill locked";
+    } else if (isPrelim) {
+      lockPill.textContent = "PRELIMINARY · intraday snapshot " + (luShort || meta.as_of || "—");
+      lockPill.className = "lock-pill prelim";
+    } else {
+      lockPill.textContent = "— · awaiting source";
+      lockPill.className = "lock-pill prelim";
+    }
+
+    // P2: Benchmark select
+    renderBenchSelectPayload(meta, sc);
+
+    // P3: Total Portfolio card
+    document.getElementById("kpiTotal").textContent = fmtUsdSmart(kpis.total_portfolio_usd);
+    const onTot = scopes.onshore && scopes.onshore.kpis && scopes.onshore.kpis.total_portfolio_usd;
+    const offTot = scopes.offshore && scopes.offshore.kpis && scopes.offshore.kpis.total_portfolio_usd;
+    const combTot = scopes.combined && scopes.combined.kpis && scopes.combined.kpis.total_portfolio_usd;
+    if (scopeKey === "combined" && isNum(onTot) && isNum(offTot) && isNum(combTot) && combTot > 0) {
+      const onPct = Math.round((onTot / combTot) * 100);
+      document.getElementById("kpiSplitTag").textContent = onPct + "% / " + (100 - onPct) + "%";
+    } else if (scopeKey === "onshore") {
+      document.getElementById("kpiSplitTag").textContent = "Onshore";
+    } else if (scopeKey === "offshore") {
+      document.getElementById("kpiSplitTag").textContent = "Offshore";
+    } else {
+      document.getElementById("kpiSplitTag").textContent = "—";
+    }
+    if (Array.isArray(kpis.composition) && kpis.composition.length > 0) {
+      document.getElementById("kpiTotalSub").textContent = kpis.composition.map(c => c.label + " " + fmtUsdSmart(c.usd)).join(" · ");
+    } else if (scopeKey === "combined" && isNum(onTot) && isNum(offTot)) {
+      document.getElementById("kpiTotalSub").textContent = "4ZT2 " + fmtUsdSmart(onTot) + " · 4ZTI " + fmtUsdSmart(offTot);
+    } else {
+      document.getElementById("kpiTotalSub").textContent = "— · awaiting source";
+    }
+
+    // P4: Yield card
+    const yw = kpis.yield_windows && kpis.yield_windows[state.yieldWin];
+    const yVal = (yw && isNum(yw.yield_pct)) ? yw.yield_pct : (state.yieldWin === "today" && isNum(kpis.book_yield_pct) ? kpis.book_yield_pct : null);
+    document.getElementById("kpiYield").textContent = isNum(yVal) ? (yVal.toFixed(2) + "%") : "—";
+
+    const winBench = yw && yw.benchmarks && typeof yw.benchmarks === "object" ? yw.benchmarks : null;
+    const bObj = (winBench && winBench[state.bench]) || (kpis.benchmarks && kpis.benchmarks[state.bench]);
+    const spEl = document.getElementById("kpiSpread");
+    if (bObj && isNum(bObj.spread_bps)) {
+      const sp = Math.round(bObj.spread_bps);
+      spEl.textContent = (sp >= 0 ? "+" : "−") + Math.abs(sp) + " bps";
+      spEl.className = "badge " + (sp >= 0 ? "badge-ok" : "badge-warn");
+    } else {
+      spEl.textContent = "—";
+      spEl.className = "badge badge-neutral";
+    }
+    document.getElementById("kpiBenchVal").textContent =
+      (bObj && isNum(bObj.rate_pct))
+        ? ("vs " + bObj.rate_pct.toFixed(2) + "% (" + state.bench + ")")
+        : ("awaiting source (" + state.bench + ")");
+    document.getElementById("kpiYieldPeriod").textContent =
+      (yw && yw.period_label) || (isNum(yVal) ? (state.yieldWin.toUpperCase() + " · annualized") : "awaiting source");
+    const prelimApp = yw ? Boolean(yw.preliminary_applicable) : (state.yieldWin === "today");
+    document.getElementById("yieldPrelimTag").style.display = (isPrelim && prelimApp) ? "inline-flex" : "none";
+    document.getElementById("blotterPrelimTag").style.display = isPrelim ? "inline-flex" : "none";
+
+    // P5: WAM / WAL card
+    const wamTxt = isNum(kpis.wam_days) ? (kpis.wam_days.toFixed(1).replace(/\.0$/, "") + "d") : "—";
+    const walTxt = isNum(kpis.wal_days) ? (kpis.wal_days.toFixed(1).replace(/\.0$/, "") + "d") : "—";
+    document.getElementById("kpiWamWal").textContent = wamTxt + " / " + walTxt;
+    if (Array.isArray(kpis.wam_breakdown) && kpis.wam_breakdown.length > 0) {
+      const wbTxt = kpis.wam_breakdown.map(w => w.label + " " + (isNum(w.wam_days) ? Math.round(w.wam_days) + "d" : "—")).join(" · ");
+      document.getElementById("kpiWamSub").textContent = isNum(kpis.wal_days) ? wbTxt : (wbTxt + " · WAL awaiting source");
+    } else {
+      document.getElementById("kpiWamSub").textContent = isNum(kpis.wal_days) ? "— · awaiting source" : "WAL: awaiting source";
+    }
+
+    // P6: Bank Exposure card
+    document.getElementById("kpiBank").textContent = isNum(kpis.bank_exposure_usd) ? fmtUsdMm(kpis.bank_exposure_usd, 0) : "—";
+    document.getElementById("kpiBankPct").textContent = isNum(kpis.bank_exposure_pct) ? (kpis.bank_exposure_pct.toFixed(1) + "%") : "—";
+    const beSc = INJECTED_PAYLOAD.bank_exposure && INJECTED_PAYLOAD.bank_exposure.bank_exposure && INJECTED_PAYLOAD.bank_exposure.bank_exposure.scopes && INJECTED_PAYLOAD.bank_exposure.bank_exposure.scopes[scopeKey];
+    if (beSc && (isNum(beSc.direct_unsecured_bank) || isNum(beSc.indirect_unsecured_bank))) {
+      document.getElementById("kpiBankSub").textContent = "Direct " + fmtUsdMm(beSc.direct_unsecured_bank, 0) + " · LVNAV " + fmtUsdMm(beSc.indirect_unsecured_bank, 0);
+    } else {
+      document.getElementById("kpiBankSub").textContent = "— · awaiting source";
+    }
+
+    // P7: Compliance card + nav pill
+    const excs = Array.isArray(sc.exceptions) ? sc.exceptions : [];
+    const nBreach = excs.filter(e => String(e.severity || "").toUpperCase() === "BREACH").length;
+    const nWarn = excs.filter(e => String(e.severity || "").toUpperCase() === "WARN").length;
+    const compStatus = String(kpis.compliance_status || (nBreach > 0 ? "BREACH" : nWarn > 0 ? "WARN" : "PASS")).toUpperCase();
+    const compCls = compStatus === "BREACH" ? "badge-bad" : (compStatus === "WARN" ? "badge-warn" : "badge-ok");
+    const compText = (nBreach > 0 || nWarn > 0) ? (nBreach + " BREACH · " + nWarn + " WARN") : compStatus;
+    document.getElementById("kpiCompBadge").innerHTML = '<span class="badge ' + compCls + '" style="font-size:13.5px;padding:4px 9px;">' + esc(compText) + "</span>";
+    const catCounts = {};
+    excs.forEach(e => {
+      const cat = String(e.category || "other").replace(/_/g, " ");
+      catCounts[cat] = (catCounts[cat] || 0) + 1;
+    });
+    const catParts = Object.keys(catCounts).map(k => catCounts[k] + " " + k);
+    document.getElementById("kpiCompSub").textContent = catParts.length ? catParts.join(" · ") : "0 exceptions";
+    document.getElementById("navWarnPill").textContent = String(isNum(kpis.exception_count) ? kpis.exception_count : excs.length);
+
+    // P8: Market & Policy strip
+    renderMarketStripPayload(scopeKey);
+
+    // P9: Maturity Ladder
+    renderLadderPayload(sc, t);
+
+    // P10: Exceptions panel
+    const excBadge = document.getElementById("excBadge");
+    excBadge.textContent = excs.length + (excs.length === 1 ? " Item" : " Items");
+    excBadge.className = "badge " + (nBreach > 0 ? "badge-bad" : (nWarn > 0 ? "badge-warn" : "badge-ok"));
+    document.getElementById("excList").innerHTML = excs.length
+      ? excs.map(e => {
+          const sev = String(e.severity || "INFO").toUpperCase();
+          const rowCls = sev === "BREACH" ? "bad" : (sev === "WARN" ? "warn" : "ok");
+          const bdgCls = sev === "BREACH" ? "badge-bad" : (sev === "WARN" ? "badge-warn" : "badge-ok");
+          const tag = String(e.category || sev).replace(/_/g, " ").toUpperCase();
+          const det = esc(e.detail || "") + (e.account ? " · " + esc(e.account) : "");
+          return '<div class="exc-item ' + rowCls + '">' +
+            '<div class="exc-top"><span>' + esc(e.title || "—") + '</span><span class="badge ' + bdgCls + '">' + esc(tag) + "</span></div>" +
+            '<div class="exc-detail">' + det + "</div>" +
+          "</div>";
+        }).join("")
+      : '<div class="exc-item ok"><div class="exc-top"><span>No active exceptions</span><span class="badge badge-ok">PASS</span></div></div>';
+
+    // P11: Blotter strip
+    const bl = sc.blotter || {};
+    document.getElementById("blotterCount").textContent =
+      isNum(bl.executed_count)
+        ? (bl.executed_count + " Trades Executed" + (isNum(bl.pending_count) ? " · " + bl.pending_count + " Pending" : ""))
+        : "— · awaiting source";
+    const inc = bl.income_today_vs_budget;
+    const incBlock = document.getElementById("incomeBlock");
+    if (inc && isNum(inc.budget_usd)) {
+      document.getElementById("incomeYieldSub").textContent = isNum(inc.annualized_yield_pct) ? ("(" + inc.annualized_yield_pct.toFixed(2) + "% ann.)") : "(—)";
+      const varColor = (isNum(inc.variance_usd) && inc.variance_usd < 0) ? "var(--status-warn)" : "var(--status-ok)";
+      const varPart = (isNum(inc.variance_usd) || isNum(inc.pct_of_budget))
+        ? (' <span style="color:' + varColor + ';font-size:11px;">(' +
+            (isNum(inc.variance_usd) ? fmtSignedMm(inc.variance_usd, 2) : "—") +
+            (isNum(inc.pct_of_budget) ? ", " + Math.round(inc.pct_of_budget) + "%" : "") +
+            ")</span>")
+        : "";
+      document.getElementById("blotterIncome").innerHTML = fmtUsdMm(inc.actual_usd, 2) + " vs " + fmtUsdMm(inc.budget_usd, 2) + varPart;
+      const mtdPart = (isNum(inc.mtd_actual_usd) && isNum(inc.mtd_budget_usd))
+        ? ("MTD " + fmtUsdMm(inc.mtd_actual_usd, 1) + " vs " + fmtUsdMm(inc.mtd_budget_usd, 1) + (isNum(inc.mtd_pct_of_budget) ? " (" + Math.round(inc.mtd_pct_of_budget) + "%)" : "") + " · ")
+        : "";
+      const annPart = isNum(inc.annual_budget_usd) ? ("Annual budget " + fmtUsdMm(inc.annual_budget_usd, 0)) : "Budget: awaiting source";
+      const basisPart = inc.budget_basis ? (" (" + String(inc.budget_basis).replace(/_/g, " ") + ")") : "";
+      document.getElementById("blotterIncomeNote").textContent = mtdPart + annPart + basisPart;
+      incBlock.title = "All-in portfolio income. " + annPart + basisPart + ".";
+    } else {
+      document.getElementById("incomeYieldSub").textContent = (inc && isNum(inc.annualized_yield_pct)) ? ("(" + inc.annualized_yield_pct.toFixed(2) + "% ann.)") : "(—)";
+      const actTxt = (inc && isNum(inc.actual_usd)) ? fmtUsdMm(inc.actual_usd, 2) : "—";
+      document.getElementById("blotterIncome").innerHTML = actTxt + ' <span style="color:var(--text-muted);font-size:11px;">(Budget: awaiting source)</span>';
+      document.getElementById("blotterIncomeNote").textContent =
+        "Budget: awaiting source" + (inc && isNum(inc.mtd_actual_usd) ? " · MTD actual " + fmtUsdMm(inc.mtd_actual_usd, 1) : "");
+      incBlock.title = "All-in portfolio income. Budget: awaiting source.";
+    }
+    const trades = Array.isArray(bl.trades) ? bl.trades : [];
+    document.getElementById("blotterPills").innerHTML = trades.length
+      ? trades.map(tr => {
+          const bits = [tr.account, tr.issuer, isNum(tr.tenor_days) ? (tr.tenor_days + "d") : null, isNum(tr.amount_usd) ? fmtUsdMm(tr.amount_usd, 0) : null, isNum(tr.rate_pct) ? ("@ " + tr.rate_pct.toFixed(2) + "%") : null].filter(Boolean);
+          const st = tr.status && String(tr.status).toLowerCase() === "pending" ? " (Pending)" : "";
+          return '<span class="b-pill num">' + esc(bits.join(" ") + st) + "</span>";
+        }).join("")
+      : '<span class="b-pill num">No trades recorded</span>';
+
+    // P12: Waterfall
+    renderWaterfallPayload(sc, t);
+
+    // P13: Counterparty Limit Utilization (uses compliance_rules.tier1_cap_usd!)
+    document.getElementById("capFormula").textContent = isNum(cr.tier1_cap_usd) ? ("T1 Cap: " + fmtUsdMm(cr.tier1_cap_usd, 1)) : "T1 Cap: — · awaiting source";
+    const lims = Array.isArray(sc.limit_utilization) ? sc.limit_utilization : [];
+    document.getElementById("limitList").innerHTML = lims.length
+      ? lims.map(l => {
+          const pct = isNum(l.utilization_pct) ? l.utilization_pct : (isNum(l.exposure_usd) && isNum(l.cap_usd) && l.cap_usd > 0 ? (l.exposure_usd / l.cap_usd) * 100 : 0);
+          const st = String(l.status || "").toUpperCase();
+          const cls = (st === "BREACH" || pct >= 100) ? "bad" : ((st === "WARN" || pct >= 80) ? "warn" : "ok");
+          const badgeCls = cls === "bad" ? "badge-bad" : (cls === "warn" ? "badge-warn" : "badge-neutral");
+          return '<div class="limit-row">' +
+            '<div class="limit-head">' +
+              '<span class="limit-name">' + esc(l.issuer || "—") + ' <span style="color:var(--text-muted);font-weight:500;font-size:10.5px;">(' + esc(l.tier || "—") + ")</span></span>" +
+              '<span class="limit-meta num">' + fmtUsdMm(l.exposure_usd, 1) + " / " + fmtUsdMm(l.cap_usd, 1) + ' <span class="badge ' + badgeCls + '" style="margin-left:4px;">' + pct.toFixed(0) + "%</span></span>" +
+            "</div>" +
+            '<div class="limit-track"><div class="limit-fill ' + cls + '" style="width:' + Math.min(Math.max(pct, 0), 100).toFixed(1) + '%"></div></div>' +
+          "</div>";
+        }).join("")
+      : '<div style="color:var(--text-muted);font-size:11.5px;">— · awaiting source</div>';
+
+    // P14: Legacy Past Week / Week Ahead panels ALWAYS hidden when payload is present
+    const legacyCf = document.getElementById("legacyCashflowSection");
+    if (legacyCf) legacyCf.style.display = "none";
+
+    // P15: Industry panel
+    renderIndustryPanelPayload(sc, t);
+
+    // P16 & P17: Exposure & Compliance tabs + Fund Look-Through As-Of
+    renderExposurePayload(scopeKey, sc, t);
+
+    // P18: LVNAV NAV Stability
+    renderLvnavPayload(meta, sc, t);
+
+    // P19: Rate Sensitivity
+    renderRateSensPayload(sc, t);
+  }
+
+  // =========================================================================
+  // STANDALONE NO-PAYLOAD DEMO PREVIEW RENDERERS (used ONLY when !HAS_PAYLOAD)
+  // =========================================================================
+  function renderIndustryPanelDemo(t) {
+    const ind = DEMO.getIndustryRows(state.entity);
+    const rows = ind.rows;
+    const total = ind.total;
+    const banksRow = rows.find(r => r.group === "Banks");
+    const lvnavRow = rows.find(r => r.group === "LVNAV Funds Look-Through");
+    const banksMm = banksRow ? banksRow.val : 0;
+    const lvnavMm = lvnavRow ? lvnavRow.val : 0;
 
     document.getElementById("indTotalBadge").textContent =
       "Total: $" + total.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "mm (100.0%)";
     document.getElementById("indFootnote").textContent =
-      ent === "4ZT2"
-        ? "Banks ($215.0mm) ties directly to Direct Bank CP/CD in Onshore 4ZT2. Zero LVNAV holdings in 4ZT2; Sovereign / Government ($1,120.0mm) reflects AAA Gov MMFs."
-        : "Banks ($" + bankDirect.toFixed(1) + "mm) ties directly to Direct Bank CP/CD on the Bank Exposure tab. Indirect bank look-through ($" + lvnavBank.toFixed(1) + "mm) sits inside LVNAV Funds Look-Through ($940.0mm) so the portfolio total ($" + total.toLocaleString("en-US", { minimumFractionDigits: 1 }) + "mm) does not double-count.";
+      state.entity === "4ZT2"
+        ? "Banks ($" + banksMm.toFixed(1) + "mm) ties directly to Direct Bank CP/CD on the Bank Exposure tab (plus $69.0mm overnight bank sweep). Zero LVNAV exposure in Onshore 4ZT2."
+        : "Banks ($" + banksMm.toFixed(1) + "mm) ties directly to Direct Bank CP/CD on the Bank Exposure tab. Indirect bank exposure inside LVNAV funds is inside LVNAV Funds Look-Through ($" + lvnavMm.toFixed(1) + "mm) so total portfolio does not double-count.";
 
     document.getElementById("tblIndBody").innerHTML = rows.map(r =>
       '<tr><td style="font-weight:' + (r.group === "Banks" ? "700" : "500") + '">' + r.group +
-      (r.group === "Banks" ? ' <span class="badge badge-neutral" style="margin-left:4px;">Direct</span>' : "") + '</td>' +
-      '<td class="r num">$' + r.val.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '</td>' +
-      '<td class="r num">' + r.pct.toFixed(2) + '%</td></tr>'
+      (r.group === "Banks" ? ' <span class="badge badge-neutral" style="margin-left:4px;">Direct</span>' : "") + "</td>" +
+      '<td class="r num">$' + r.val.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "</td>" +
+      '<td class="r num">' + r.pct.toFixed(2) + "%</td></tr>"
     ).join("");
 
     document.getElementById("tblIndFoot").innerHTML =
@@ -1587,33 +2517,21 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         }
       },
       grid: { left: 172, right: 24, top: 8, bottom: 22 },
-      xAxis: {
-        type: "value",
-        splitLine: { lineStyle: { color: t.grid, type: "dashed" } },
-        axisLabel: { color: t.muted, fontSize: 10, formatter: v => "$" + v }
-      },
-      yAxis: {
-        type: "category", inverse: true,
-        data: rows.map(r => r.group),
-        axisLine: { lineStyle: { color: t.grid } },
-        axisLabel: { color: t.sec, fontSize: 10.5 }
-      },
+      xAxis: { type: "value", splitLine: { lineStyle: { color: t.grid, type: "dashed" } }, axisLabel: { color: t.muted, fontSize: 10, formatter: v => "$" + v } },
+      yAxis: { type: "category", inverse: true, data: rows.map(r => r.group), axisLine: { lineStyle: { color: t.grid } }, axisLabel: { color: t.sec, fontSize: 10.5 } },
       series: [{
         type: "bar", barMaxWidth: 16,
         data: rows.map(r => ({
           value: r.val,
-          itemStyle: {
-            color: r.group === "Banks" ? t.blue : (r.group.indexOf("LVNAV") >= 0 ? t.indigo : t.cyan),
-            borderRadius: [0, 3, 3, 0]
-          }
+          itemStyle: { color: r.group === "Banks" ? t.blue : (r.group.indexOf("LVNAV") >= 0 ? t.indigo : t.cyan), borderRadius: [0, 3, 3, 0] }
         }))
       }]
     }, true);
   }
 
-  function renderAll() {
-    const d = DATA[state.entity];
-    const b = BENCHMARKS[state.bench];
+  function renderAllDemo() {
+    const d = DEMO.DATA[state.entity];
+    const b = DEMO.BENCHMARKS[state.bench];
     const t = themeTokens();
 
     document.getElementById("entityLabel").textContent = d.label;
@@ -1629,7 +2547,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     spEl.textContent = (spreadBps >= 0 ? "+" : "") + spreadBps + " bps";
     spEl.className = "badge " + (spreadBps >= 0 ? "badge-ok" : "badge-warn");
     document.getElementById("kpiBenchVal").textContent = "vs " + bRate.toFixed(2) + "% (" + b.label + ")";
-    document.getElementById("kpiYieldPeriod").textContent = YIELD_PERIOD_LABELS[state.yieldWin];
+    document.getElementById("kpiYieldPeriod").textContent = DEMO.YIELD_PERIOD_LABELS[state.yieldWin];
     const isPrelim = state.lockStatus === "preliminary";
     document.getElementById("yieldPrelimTag").style.display = (isPrelim && state.yieldWin === "today") ? "inline-flex" : "none";
     document.getElementById("blotterPrelimTag").style.display = isPrelim ? "inline-flex" : "none";
@@ -1643,35 +2561,35 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     document.getElementById("kpiBankPct").textContent = d.bankPct.toFixed(1) + "%";
     document.getElementById("kpiBankSub").textContent = d.bankSub;
 
-    document.getElementById("kpiCompBadge").innerHTML = '<span class="badge ' + d.compBadge.cls + '" style="font-size:13.5px;padding:4px 9px;">' + d.compBadge.text + '</span>';
+    document.getElementById("kpiCompBadge").innerHTML = '<span class="badge ' + d.compBadge.cls + '" style="font-size:13.5px;padding:4px 9px;">' + d.compBadge.text + "</span>";
     document.getElementById("kpiCompSub").textContent = d.compBadge.sub;
     document.getElementById("navWarnPill").textContent = d.compBadge.pill;
 
     document.getElementById("msImpact").textContent = d.msImpact;
     document.getElementById("msTopNames").innerHTML = d.topRateNames.map(n =>
-      '<span class="rate-chip"><strong>' + n.name + '</strong> <span class="num">' + n.days + 'd · BE ' + n.be + '</span></span>'
+      '<span class="rate-chip"><strong>' + n.name + '</strong> <span class="num">' + n.days + "d · BE " + n.be + "</span></span>"
     ).join("");
 
     document.getElementById("ladderSummary").textContent = d.ladderSummary;
     document.getElementById("ladderSub").textContent = d.ladder.subtitle;
-    renderLadder(d, t);
+    renderLadderDemo(d, t);
 
     document.getElementById("excBadge").textContent = d.exceptions.length + " Items";
     document.getElementById("excList").innerHTML = d.exceptions.map(e =>
       '<div class="exc-item ' + e.cls + '">' +
-        '<div class="exc-top"><span>' + e.title + '</span><span class="badge ' + (e.cls === "ok" ? "badge-ok" : "badge-warn") + '">' + e.tag + '</span></div>' +
-        '<div class="exc-detail">' + e.detail + '</div>' +
-      '</div>'
+        '<div class="exc-top"><span>' + e.title + '</span><span class="badge ' + (e.cls === "ok" ? "badge-ok" : "badge-warn") + '">' + e.tag + "</span></div>" +
+        '<div class="exc-detail">' + e.detail + "</div>" +
+      "</div>"
     ).join("");
 
     document.getElementById("blotterCount").textContent = d.blotter.count;
     document.getElementById("incomeYieldSub").textContent = "(" + d.blotter.incomeYld + ")";
-    document.getElementById("blotterIncome").innerHTML = d.blotter.incomeActual + " vs " + d.blotter.incomeBudget + ' <span style="color:var(--status-ok);font-size:11px;">(' + d.blotter.incomeVar + ')</span>';
+    document.getElementById("blotterIncome").innerHTML = d.blotter.incomeActual + " vs " + d.blotter.incomeBudget + ' <span style="color:var(--status-ok);font-size:11px;">(' + d.blotter.incomeVar + ")</span>";
     document.getElementById("blotterIncomeNote").textContent = d.blotter.incomeMtd;
-    document.getElementById("blotterPills").innerHTML = d.blotter.pills.map(p => '<span class="b-pill num">' + p + '</span>').join("");
+    document.getElementById("blotterPills").innerHTML = d.blotter.pills.map(p => '<span class="b-pill num">' + p + "</span>").join("");
 
     document.getElementById("wfDelta").textContent = d.wfDelta;
-    renderWaterfall(d, t);
+    renderWaterfallDemo(d, t);
 
     document.getElementById("capFormula").textContent = "T1 Cap: $" + d.t1CapMm.toFixed(1) + "mm";
     document.getElementById("limitList").innerHTML = d.limits.map(l => {
@@ -1680,37 +2598,44 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       const badgeCls = pct >= 100 ? "badge-bad" : pct >= 80 ? "badge-warn" : "badge-neutral";
       return '<div class="limit-row">' +
         '<div class="limit-head">' +
-          '<span class="limit-name">' + l.name + ' <span style="color:var(--text-muted);font-weight:500;font-size:10.5px;">(' + l.tier + ')</span></span>' +
-          '<span class="limit-meta num">$' + l.exp.toFixed(1) + 'mm / $' + l.cap.toFixed(1) + 'mm <span class="badge ' + badgeCls + '" style="margin-left:4px;">' + pct.toFixed(0) + '%</span></span>' +
-        '</div>' +
+          '<span class="limit-name">' + l.name + ' <span style="color:var(--text-muted);font-weight:500;font-size:10.5px;">(' + l.tier + ")</span></span>" +
+          '<span class="limit-meta num">$' + l.exp.toFixed(1) + "mm / $" + l.cap.toFixed(1) + 'mm <span class="badge ' + badgeCls + '" style="margin-left:4px;">' + pct.toFixed(0) + "%</span></span>" +
+        "</div>" +
         '<div class="limit-track"><div class="limit-fill ' + cls + '" style="width:' + Math.min(pct, 100).toFixed(1) + '%"></div></div>' +
-      '</div>';
+      "</div>";
     }).join("");
 
-    document.getElementById("pwNet").textContent = d.pwNet;
-    document.getElementById("tblPastWeek").innerHTML = d.pastWeek.map(r =>
-      '<tr><td class="num">' + r.date + '</td><td class="num">' + r.acct + '</td>' +
-      '<td class="' + (r.amt >= 0 ? "flow-in" : "flow-out") + '">' + r.type + '</td>' +
-      '<td class="r num ' + (r.amt >= 0 ? "flow-in" : "flow-out") + '">' + (r.amt >= 0 ? "+" : "−") + '$' + Math.abs(r.amt) + 'mm</td>' +
-      '<td>' + r.desc + '</td></tr>'
-    ).join("");
+    const cfHost = document.getElementById("cfFragmentHost");
+    const hasCfFrag = cfHost && cfHost.innerHTML.trim().length > 0 && !cfHost.innerHTML.includes("__CASHFLOW_TABLE_FRAGMENT__");
+    const legacyCf = document.getElementById("legacyCashflowSection");
+    if (hasCfFrag && legacyCf) {
+      legacyCf.style.display = "none";
+    } else {
+      document.getElementById("pwNet").textContent = d.pwNet;
+      document.getElementById("tblPastWeek").innerHTML = d.pastWeek.map(r =>
+        '<tr><td class="num">' + r.date + '</td><td class="num">' + r.acct + "</td>" +
+        '<td class="' + (r.amt >= 0 ? "flow-in" : "flow-out") + '">' + r.type + "</td>" +
+        '<td class="r num ' + (r.amt >= 0 ? "flow-in" : "flow-out") + '">' + (r.amt >= 0 ? "+" : "−") + "$" + Math.abs(r.amt) + "mm</td>" +
+        "<td>" + r.desc + "</td></tr>"
+      ).join("");
 
-    document.getElementById("waNet").textContent = d.waNet;
-    document.getElementById("tblWeekAhead").innerHTML = d.weekAhead.map(r =>
-      '<tr><td class="num">' + r.date + '</td><td class="num">' + r.acct + '</td>' +
-      '<td class="' + (r.amt >= 0 ? "flow-in" : "flow-out") + '">' + r.type + '</td>' +
-      '<td class="r num ' + (r.amt >= 0 ? "flow-in" : "flow-out") + '">' + (r.amt >= 0 ? "+" : "−") + '$' + Math.abs(r.amt) + 'mm</td>' +
-      '<td>' + r.desc + '</td></tr>'
-    ).join("");
+      document.getElementById("waNet").textContent = d.waNet;
+      document.getElementById("tblWeekAhead").innerHTML = d.weekAhead.map(r =>
+        '<tr><td class="num">' + r.date + '</td><td class="num">' + r.acct + "</td>" +
+        '<td class="' + (r.amt >= 0 ? "flow-in" : "flow-out") + '">' + r.type + "</td>" +
+        '<td class="r num ' + (r.amt >= 0 ? "flow-in" : "flow-out") + '">' + (r.amt >= 0 ? "+" : "−") + "$" + Math.abs(r.amt) + "mm</td>" +
+        "<td>" + r.desc + "</td></tr>"
+      ).join("");
+    }
 
-    renderIndustryPanel(t);
-    renderExposure(d, t);
-    renderLvnav(t);
+    renderIndustryPanelDemo(t);
+    renderExposureDemo(d, t);
+    renderLvnavDemo(t);
     document.getElementById("rateSensTag").textContent = d.rateSensTag;
-    renderRateSens(d, t);
+    renderRateSensDemo(d, t);
   }
 
-  function renderLadder(d, t) {
+  function renderLadderDemo(d, t) {
     const ch = getChart("chartLadder");
     ch.setOption({
       animationDuration: 300,
@@ -1721,11 +2646,9 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
           const idx = params[0].dataIndex;
           const total = d.ladder.t1[idx] + d.ladder.t2[idx] + d.ladder.funds[idx];
           const yld = d.ladder.avgYld[idx];
-          let out = '<div style="font-weight:700;margin-bottom:4px;">' + params[0].axisValue + ' · Total $' + total + 'mm</div>';
-          params.forEach(p => {
-            if (p.value > 0) out += '<div>' + p.marker + ' ' + p.seriesName + ': <strong>$' + p.value + 'mm</strong></div>';
-          });
-          if (yld > 0) out += '<div style="margin-top:4px;color:' + t.sec + ';">Avg Yield: <strong>' + yld.toFixed(2) + '%</strong></div>';
+          let out = '<div style="font-weight:700;margin-bottom:4px;">' + params[0].axisValue + " · Total $" + total + "mm</div>";
+          params.forEach(p => { if (p.value > 0) out += "<div>" + p.marker + " " + p.seriesName + ": <strong>$" + p.value + "mm</strong></div>"; });
+          if (yld > 0) out += '<div style="margin-top:4px;color:' + t.sec + ';">Avg Yield: <strong>' + yld.toFixed(2) + "%</strong></div>";
           return out;
         }
       },
@@ -1741,26 +2664,16 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     }, true);
   }
 
-  function renderWaterfall(d, t) {
+  function renderWaterfallDemo(d, t) {
     const ch = getChart("chartWaterfall");
     const items = d.waterfall;
     const base = [];
     const vals = [];
     let running = 0;
     items.forEach(it => {
-      if (it.type === "total") {
-        base.push(0);
-        vals.push({ value: it.val, itemStyle: { color: t.blue, borderRadius: [3,3,0,0] } });
-        running = it.val;
-      } else if (it.val >= 0) {
-        base.push(running);
-        vals.push({ value: it.val, itemStyle: { color: t.ok, borderRadius: [3,3,0,0] } });
-        running += it.val;
-      } else {
-        running += it.val;
-        base.push(running);
-        vals.push({ value: Math.abs(it.val), rawVal: it.val, itemStyle: { color: t.bad, borderRadius: [3,3,0,0] } });
-      }
+      if (it.type === "total") { base.push(0); vals.push({ value: it.val, itemStyle: { color: t.blue, borderRadius: [3,3,0,0] } }); running = it.val; }
+      else if (it.val >= 0) { base.push(running); vals.push({ value: it.val, itemStyle: { color: t.ok, borderRadius: [3,3,0,0] } }); running += it.val; }
+      else { running += it.val; base.push(running); vals.push({ value: Math.abs(it.val), rawVal: it.val, itemStyle: { color: t.bad, borderRadius: [3,3,0,0] } }); }
     });
     const minY = Math.floor((Math.min(...items.filter(i => i.type === "total").map(i => i.val)) - 450) / 100) * 100;
     ch.setOption({
@@ -1771,7 +2684,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         formatter: function(params) {
           const it = items[params[0].dataIndex];
           const sign = it.type === "total" ? "" : (it.val >= 0 ? "+" : "−");
-          return '<strong>' + it.name.replace(/\n/g, " ") + '</strong><br/>' + sign + '$' + Math.abs(it.val).toLocaleString() + 'mm';
+          return "<strong>" + it.name.replace(/\n/g, " ") + "</strong><br/>" + sign + "$" + Math.abs(it.val).toLocaleString() + "mm";
         }
       },
       grid: { left: 52, right: 12, top: 22, bottom: 38 },
@@ -1794,11 +2707,11 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     }, true);
   }
 
-  function renderExposure(d, t) {
+  function renderExposureDemo(d, t) {
     const tab = state.expTab;
     let ex = d.exposure[tab];
     if (tab === "industry") {
-      const ind = getIndustryRows(state.entity);
+      const ind = DEMO.getIndustryRows(state.entity);
       ex = {
         names: ind.rows.map(r => r.group),
         values: ind.rows.map(r => r.val),
@@ -1809,16 +2722,15 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       };
     }
     const ch = getChart("chartExposure");
-
     document.getElementById("expNote").textContent = ex.note;
-    document.getElementById("expThead").innerHTML = "<tr>" + ex.headers.map((h, i) => '<th class="' + (i > 0 && i < ex.headers.length - 1 ? "r" : (i === ex.headers.length - 1 && tab === "industry" ? "r" : "")) + '">' + h + '</th>').join("") + "</tr>";
+    document.getElementById("expThead").innerHTML = "<tr>" + ex.headers.map((h, i) => '<th class="' + (i > 0 && i < ex.headers.length - 1 ? "r" : (i === ex.headers.length - 1 && tab === "industry" ? "r" : "")) + '">' + h + "</th>").join("") + "</tr>";
     document.getElementById("expTbody").innerHTML = ex.rows.map(r =>
       "<tr>" + r.map((c, i) => {
-        const isNum = i > 0 && (c.startsWith("$") || c.endsWith("%") || /^\d+$/.test(c));
+        const isNumCell = i > 0 && (c.startsWith("$") || c.endsWith("%") || /^\d+$/.test(c));
         let content = c;
-        if (c.startsWith("WARN")) content = '<span class="badge badge-warn">' + c + '</span>';
+        if (c.startsWith("WARN")) content = '<span class="badge badge-warn">' + c + "</span>";
         else if (c === "PASS") content = '<span class="badge badge-ok">PASS</span>';
-        return '<td class="' + (isNum ? "r num" : "") + '">' + content + '</td>';
+        return '<td class="' + (isNumCell ? "r num" : "") + '">' + content + "</td>";
       }).join("") + "</tr>"
     ).join("");
 
@@ -1862,7 +2774,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     }
   }
 
-  function renderLvnav(t) {
+  function renderLvnavDemo(t) {
     const ch = getChart("chartLvnav");
     const colors = [t.blue, t.cyan, t.indigo];
     ch.setOption({
@@ -1870,13 +2782,9 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       tooltip: { trigger: "axis", backgroundColor: t.bg, borderColor: t.grid, textStyle: { color: t.text, fontSize: 11.5 } },
       legend: { top: 0, right: 0, textStyle: { color: t.sec, fontSize: 10.5 } },
       grid: { left: 56, right: 18, top: 30, bottom: 24 },
-      xAxis: { type: "category", data: LVNAV_DATES, axisLine: { lineStyle: { color: t.grid } }, axisLabel: { color: t.muted, fontSize: 10 } },
-      yAxis: {
-        type: "value", min: 0.9988, max: 1.0012,
-        splitLine: { lineStyle: { color: t.grid, type: "dashed" } },
-        axisLabel: { color: t.muted, fontSize: 10, formatter: v => "$" + v.toFixed(4) }
-      },
-      series: LVNAV_SERIES.map((s, idx) => ({
+      xAxis: { type: "category", data: DEMO.LVNAV_DATES, axisLine: { lineStyle: { color: t.grid } }, axisLabel: { color: t.muted, fontSize: 10 } },
+      yAxis: { type: "value", min: 0.9988, max: 1.0012, splitLine: { lineStyle: { color: t.grid, type: "dashed" } }, axisLabel: { color: t.muted, fontSize: 10, formatter: v => "$" + v.toFixed(4) } },
+      series: DEMO.LVNAV_SERIES.map((s, idx) => ({
         name: s.name, type: "line", smooth: true, symbol: "circle", symbolSize: 5,
         lineStyle: { width: 2, color: colors[idx] }, itemStyle: { color: colors[idx] },
         data: s.data,
@@ -1893,7 +2801,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     }, true);
   }
 
-  function renderRateSens(d, t) {
+  function renderRateSensDemo(d, t) {
     const ch = getChart("chartRateSens");
     ch.setOption({
       animationDuration: 280,
@@ -1901,16 +2809,20 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       legend: { top: 0, right: 0, textStyle: { color: t.sec, fontSize: 11 } },
       grid: { left: 48, right: 14, top: 30, bottom: 24 },
       xAxis: { type: "category", data: d.rateSens.buckets, axisLine: { lineStyle: { color: t.grid } }, axisLabel: { color: t.sec, fontSize: 10.5 } },
-      yAxis: {
-        type: "value", name: "$mm", nameTextStyle: { color: t.muted, fontSize: 10 },
-        splitLine: { lineStyle: { color: t.grid, type: "dashed" } },
-        axisLabel: { color: t.muted, fontSize: 10, formatter: v => (v >= 0 ? "+" : "") + v.toFixed(1) }
-      },
+      yAxis: { type: "value", name: "$mm", nameTextStyle: { color: t.muted, fontSize: 10 }, splitLine: { lineStyle: { color: t.grid, type: "dashed" } }, axisLabel: { color: t.muted, fontSize: 10, formatter: v => (v >= 0 ? "+" : "") + v.toFixed(1) } },
       series: [
         { name: "+100 bps Shock", type: "bar", data: d.rateSens.up100, itemStyle: { color: t.bad, borderRadius: [0,0,3,3] } },
         { name: "−100 bps Shock", type: "bar", data: d.rateSens.dn100, itemStyle: { color: t.ok, borderRadius: [3,3,0,0] } }
       ]
     }, true);
+  }
+
+  function renderAll() {
+    if (HAS_PAYLOAD) {
+      renderAllPayload();
+    } else {
+      renderAllDemo();
+    }
   }
 
   document.querySelectorAll("#entityToggle .seg-btn").forEach(btn => {
@@ -1950,7 +2862,12 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       document.querySelectorAll("#expTabs .tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       state.expTab = btn.getAttribute("data-tab");
-      renderExposure(DATA[state.entity], themeTokens());
+      if (HAS_PAYLOAD) {
+        const sk = getScopeKey();
+        renderExposurePayload(sk, (INJECTED_PAYLOAD.scopes || {})[sk] || {}, themeTokens());
+      } else {
+        renderExposureDemo(DEMO.DATA[state.entity], themeTokens());
+      }
     });
   });
 
@@ -1976,19 +2893,27 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     Object.values(charts).forEach(c => c && c.resize());
   });
 
-  if (INJECTED_PAYLOAD && typeof INJECTED_PAYLOAD === "object") {
-    const meta = INJECTED_PAYLOAD.meta || {};
-    if (meta.today_status === "locked" || meta.today_status === "preliminary") {
-      state.lockStatus = meta.today_status;
-      document.querySelectorAll("#lockDemoSwitch button").forEach(b => {
-        b.classList.toggle("active", b.getAttribute("data-lock") === state.lockStatus);
-      });
-    }
-    const cfHost = document.getElementById("cfFragmentHost");
-    if (cfHost && cfHost.innerHTML.trim().length > 0 && !cfHost.innerHTML.includes("__CASHFLOW_TABLE_FRAGMENT__")) {
-      cfHost.style.display = "block";
-    }
+  // Show injected cash-flow table fragment and hide legacy tables (P14)
+  const cfHost = document.getElementById("cfFragmentHost");
+  if (cfHost && cfHost.innerHTML.trim().length > 0 && !cfHost.innerHTML.includes("__CASHFLOW_TABLE_FRAGMENT__")) {
+    cfHost.style.display = "block";
+    const legacyCf = document.getElementById("legacyCashflowSection");
+    if (legacyCf) legacyCf.style.display = "none";
   }
+
+  // Expose minimal read-only inspection hook for automated verification (offline, no network)
+  window.__execDashboardDebug = function() {
+    return {
+      hasPayload: HAS_PAYLOAD,
+      demoNullWhenPayload: HAS_PAYLOAD ? (DEMO === null) : false,
+      scope: getScopeKey(),
+      expTab: state.expTab,
+      bench: state.bench,
+      yieldWin: state.yieldWin,
+      chartOptions: Object.fromEntries(Object.entries(charts).map(([k, ch]) => [k, ch ? ch.getOption() : null]))
+    };
+  };
+
   renderAll();
 })();
 </script>

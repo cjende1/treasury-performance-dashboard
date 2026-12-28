@@ -8,8 +8,8 @@ Account,Name,FullPCname,Instrument Type,Maturity (Days From Today),MV(N),Ask Yie
 4ZT2,SYNTH CP CREST 01/22/27,Synthetic Crest Healthcare,CP,35,68000000,4.41
 4ZT2,SYNTH CP VANGUARDIA 01/09/27,Synthetic Vanguardia Tech,CP,22,55000000,4.38
 4ZT1,SYNTH CP PACIFIC 02/19/27,Synthetic Pacific Banking Corp,CP,63,45000000,4.50
-4ZT1,BlackRock ICS USD Liquidity LVNAV,BlackRock ICS USD Liquidity,LVNAV,41,880000000,4.42
-4ZT1,State Street USD Liquidity LVNAV,State Street USD Liquidity,LVNAV,38,760000000,4.40
-4ZT1,JPM USD Liquidity LVNAV,JPM USD Liquidity,LVNAV,35,690000000,4.39
+4ZT1,BlackRock ICS USD Liquidity LVNAV,BlackRock ICS USD Liquidity,LVNAV,41,740000000,4.42
+4ZT1,State Street USD Liquidity LVNAV,State Street USD Liquidity,LVNAV,38,640000000,4.40
+4ZT1,JPM USD Liquidity LVNAV,JPM USD Liquidity,LVNAV,35,551920000,4.39
 4ZT2,Synthetic Govt MMF Alpha,Synthetic Govt MMF Alpha,MMF,28,920000000,4.34
 4ZT2,Synthetic Govt MMF Beta,Synthetic Govt MMF Beta,MMF,24,680000000,4.33

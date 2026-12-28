@@ -7,7 +7,7 @@
     "last_updated": "2026-12-18T10:42:00-05:00",
     "today_status": "preliminary",
     "lock_time": "12:05",
-    "generated_at": "2026-12-28T01:27:51+00:00",
+    "generated_at": "2026-12-28T17:53:58+00:00",
     "synthetic": true,
     "entity_labels": {
       "combined": "Combined",
@@ -73,17 +73,71 @@
           "today": {
             "yield_pct": 4.43,
             "period_label": "Today \u00b7 annualized",
-            "preliminary_applicable": true
+            "preliminary_applicable": true,
+            "benchmarks": {
+              "SOFR\u22125bps": {
+                "rate_pct": 4.28,
+                "spread_bps": 15.0
+              },
+              "DCPF3M": {
+                "rate_pct": 4.39,
+                "spread_bps": 4.0
+              },
+              "DTB3": {
+                "rate_pct": 4.24,
+                "spread_bps": 19.0
+              },
+              "4ZTI Sleeve Blend": {
+                "rate_pct": 4.35,
+                "spread_bps": 8.0
+              }
+            }
           },
           "mtd": {
             "yield_pct": 4.46,
             "period_label": "MTD (Dec 1\u201318) \u00b7 annualized",
-            "preliminary_applicable": false
+            "preliminary_applicable": false,
+            "benchmarks": {
+              "SOFR\u22125bps": {
+                "rate_pct": 4.3,
+                "spread_bps": 16.0
+              },
+              "DCPF3M": {
+                "rate_pct": 4.41,
+                "spread_bps": 5.0
+              },
+              "DTB3": {
+                "rate_pct": 4.26,
+                "spread_bps": 20.0
+              },
+              "4ZTI Sleeve Blend": {
+                "rate_pct": 4.37,
+                "spread_bps": 9.0
+              }
+            }
           },
           "ytd": {
             "yield_pct": 4.78,
             "period_label": "YTD 2026 \u00b7 annualized",
-            "preliminary_applicable": false
+            "preliminary_applicable": false,
+            "benchmarks": {
+              "SOFR\u22125bps": {
+                "rate_pct": 4.59,
+                "spread_bps": 19.0
+              },
+              "DCPF3M": {
+                "rate_pct": 4.7,
+                "spread_bps": 8.0
+              },
+              "DTB3": {
+                "rate_pct": 4.55,
+                "spread_bps": 23.0
+              },
+              "4ZTI Sleeve Blend": {
+                "rate_pct": 4.66,
+                "spread_bps": 12.0
+              }
+            }
           }
         },
         "benchmarks": {
@@ -104,8 +158,28 @@
             "spread_bps": 8.0
           }
         },
+        "composition": [
+          {
+            "label": "4ZT2",
+            "usd": 1795000000.0
+          },
+          {
+            "label": "4ZTI",
+            "usd": 2408920000.0
+          }
+        ],
         "wam_days": 39.2,
         "wal_days": 52.6,
+        "wam_breakdown": [
+          {
+            "label": "CP WAM",
+            "wam_days": 54.0
+          },
+          {
+            "label": "MMF WAM",
+            "wam_days": 22.0
+          }
+        ],
         "bank_exposure_usd": 2429479600.0,
         "bank_exposure_pct": 57.7908,
         "compliance_status": "BREACH",
@@ -163,7 +237,10 @@
             "mmf_usd": 1600000000.0,
             "lvnav_usd": 2000000000.0,
             "total_usd": 3600000000.0,
-            "count": 5
+            "count": 5,
+            "tier1_cp_usd": 0.0,
+            "tier2_cp_usd": 0.0,
+            "avg_yield_pct": 4.35
           },
           {
             "label": "2\u20137d",
@@ -171,7 +248,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 0.0,
-            "count": 0
+            "count": 0,
+            "tier1_cp_usd": 0.0,
+            "tier2_cp_usd": 0.0,
+            "avg_yield_pct": null
           },
           {
             "label": "8\u201330d",
@@ -179,7 +259,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 55000000.0,
-            "count": 1
+            "count": 1,
+            "tier1_cp_usd": 51150000.0,
+            "tier2_cp_usd": 3850000.0,
+            "avg_yield_pct": 4.41
           },
           {
             "label": "31\u201360d",
@@ -187,7 +270,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 204000000.0,
-            "count": 3
+            "count": 3,
+            "tier1_cp_usd": 189720000.0,
+            "tier2_cp_usd": 14280000.0,
+            "avg_yield_pct": 4.44
           },
           {
             "label": "61\u201390d",
@@ -195,7 +281,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 318000000.0,
-            "count": 4
+            "count": 4,
+            "tier1_cp_usd": 295740000.0,
+            "tier2_cp_usd": 22260000.0,
+            "avg_yield_pct": 4.47
           },
           {
             "label": "91\u2013120d",
@@ -203,7 +292,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 95000000.0,
-            "count": 1
+            "count": 1,
+            "tier1_cp_usd": 88350000.0,
+            "tier2_cp_usd": 6650000.0,
+            "avg_yield_pct": 4.5
           }
         ],
         "total_maturing_7d_usd": 3600000000.0,
@@ -282,6 +374,7 @@
         "outflows": -537.7,
         "projected_ending_cash": 4272.0,
         "actuals_through": "2026-12-17",
+        "horizon_label": "Next 14 Days",
         "flow_keys": [
           "collections",
           "tax_ref_act",
@@ -495,10 +588,40 @@
         {
           "fund_name": "BlackRock ICS USD Liquidity LVNAV",
           "account": "4ZTI",
-          "balance_usd": 880000000.0,
+          "balance_usd": 740000000.0,
           "mtm_nav": 1.0002,
           "wam_days": 41,
           "wal_days": 58,
+          "history": [
+            {
+              "date": "Dec 12",
+              "mtm_nav": 1.0001
+            },
+            {
+              "date": "Dec 13",
+              "mtm_nav": 1.0001
+            },
+            {
+              "date": "Dec 14",
+              "mtm_nav": 1.0002
+            },
+            {
+              "date": "Dec 15",
+              "mtm_nav": 1.0002
+            },
+            {
+              "date": "Dec 16",
+              "mtm_nav": 1.0001
+            },
+            {
+              "date": "Dec 17",
+              "mtm_nav": 1.0002
+            },
+            {
+              "date": "Dec 18",
+              "mtm_nav": 1.0002
+            }
+          ],
           "par_nav": 1.0,
           "drift_bps": 2.0,
           "flagged": false
@@ -506,10 +629,40 @@
         {
           "fund_name": "State Street USD Liquidity LVNAV",
           "account": "4ZTI",
-          "balance_usd": 760000000.0,
+          "balance_usd": 640000000.0,
           "mtm_nav": 0.9999,
           "wam_days": 38,
           "wal_days": 54,
+          "history": [
+            {
+              "date": "Dec 12",
+              "mtm_nav": 1.0
+            },
+            {
+              "date": "Dec 13",
+              "mtm_nav": 0.9999
+            },
+            {
+              "date": "Dec 14",
+              "mtm_nav": 1.0
+            },
+            {
+              "date": "Dec 15",
+              "mtm_nav": 0.9999
+            },
+            {
+              "date": "Dec 16",
+              "mtm_nav": 0.9999
+            },
+            {
+              "date": "Dec 17",
+              "mtm_nav": 0.9999
+            },
+            {
+              "date": "Dec 18",
+              "mtm_nav": 0.9999
+            }
+          ],
           "par_nav": 1.0,
           "drift_bps": -1.0,
           "flagged": false
@@ -517,34 +670,67 @@
         {
           "fund_name": "JPM USD Liquidity LVNAV",
           "account": "4ZTI",
-          "balance_usd": 690000000.0,
+          "balance_usd": 551920000.0,
           "mtm_nav": 0.9989,
           "wam_days": 35,
           "wal_days": 51,
+          "history": [
+            {
+              "date": "Dec 12",
+              "mtm_nav": 0.9997
+            },
+            {
+              "date": "Dec 13",
+              "mtm_nav": 0.9995
+            },
+            {
+              "date": "Dec 14",
+              "mtm_nav": 0.9993
+            },
+            {
+              "date": "Dec 15",
+              "mtm_nav": 0.9991
+            },
+            {
+              "date": "Dec 16",
+              "mtm_nav": 0.999
+            },
+            {
+              "date": "Dec 17",
+              "mtm_nav": 0.9989
+            },
+            {
+              "date": "Dec 18",
+              "mtm_nav": 0.9989
+            }
+          ],
           "par_nav": 1.0,
           "drift_bps": -11.0,
           "flagged": true
         }
       ],
       "rate_sensitivity_100bp": {
-        "portfolio_impact_25bp_usd": -1221159.74,
-        "portfolio_impact_50bp_usd": -2442319.46,
-        "portfolio_impact_100bp_usd": -4884638.89,
+        "portfolio_impact_25bp_usd": -1116070.84,
+        "portfolio_impact_50bp_usd": -2232141.68,
+        "portfolio_impact_100bp_usd": -4464283.35,
         "cp_opportunity_cost_100bp_usd": -1240472.23,
-        "lvnav_nav_impact_100bp_usd": -2475277.77,
+        "lvnav_nav_impact_100bp_usd": -2054922.23,
         "mmf_impact_100bp_usd": -1168888.89,
         "by_bucket": [
           {
             "label": "Commercial Paper (Opp. Cost)",
-            "impact_100bp_usd": -1240472.23
+            "impact_100bp_usd": -1240472.23,
+            "impact_minus_100bp_usd": 1240472.23
           },
           {
             "label": "Offshore LVNAVs (NAV Drift)",
-            "impact_100bp_usd": -2475277.77
+            "impact_100bp_usd": -2054922.23,
+            "impact_minus_100bp_usd": 2054922.23
           },
           {
             "label": "Onshore Govt MMFs",
-            "impact_100bp_usd": -1168888.89
+            "impact_100bp_usd": -1168888.89,
+            "impact_minus_100bp_usd": 1168888.89
           }
         ]
       }
@@ -557,17 +743,71 @@
           "today": {
             "yield_pct": 4.36,
             "period_label": "Today \u00b7 annualized",
-            "preliminary_applicable": true
+            "preliminary_applicable": true,
+            "benchmarks": {
+              "SOFR\u22125bps": {
+                "rate_pct": 4.28,
+                "spread_bps": 8.0
+              },
+              "DCPF3M": {
+                "rate_pct": 4.39,
+                "spread_bps": -3.0
+              },
+              "DTB3": {
+                "rate_pct": 4.24,
+                "spread_bps": 12.0
+              },
+              "4ZTI Sleeve Blend": {
+                "rate_pct": 4.35,
+                "spread_bps": 1.0
+              }
+            }
           },
           "mtd": {
             "yield_pct": 4.38,
             "period_label": "MTD (Dec 1\u201318) \u00b7 annualized",
-            "preliminary_applicable": false
+            "preliminary_applicable": false,
+            "benchmarks": {
+              "SOFR\u22125bps": {
+                "rate_pct": 4.3,
+                "spread_bps": 8.0
+              },
+              "DCPF3M": {
+                "rate_pct": 4.41,
+                "spread_bps": -3.0
+              },
+              "DTB3": {
+                "rate_pct": 4.26,
+                "spread_bps": 12.0
+              },
+              "4ZTI Sleeve Blend": {
+                "rate_pct": 4.37,
+                "spread_bps": 1.0
+              }
+            }
           },
           "ytd": {
             "yield_pct": 4.68,
             "period_label": "YTD 2026 \u00b7 annualized",
-            "preliminary_applicable": false
+            "preliminary_applicable": false,
+            "benchmarks": {
+              "SOFR\u22125bps": {
+                "rate_pct": 4.59,
+                "spread_bps": 9.0
+              },
+              "DCPF3M": {
+                "rate_pct": 4.7,
+                "spread_bps": -2.0
+              },
+              "DTB3": {
+                "rate_pct": 4.55,
+                "spread_bps": 13.0
+              },
+              "4ZTI Sleeve Blend": {
+                "rate_pct": 4.66,
+                "spread_bps": 2.0
+              }
+            }
           }
         },
         "benchmarks": {
@@ -588,8 +828,28 @@
             "spread_bps": 1.0
           }
         },
+        "composition": [
+          {
+            "label": "Gov MMFs",
+            "usd": 1600000000.0
+          },
+          {
+            "label": "CP",
+            "usd": 195000000.0
+          }
+        ],
         "wam_days": 28.4,
         "wal_days": 36.0,
+        "wam_breakdown": [
+          {
+            "label": "Gov MMF WAM",
+            "wam_days": 26.0
+          },
+          {
+            "label": "CP WAM",
+            "wam_days": 45.0
+          }
+        ],
         "bank_exposure_usd": 104530000.0,
         "bank_exposure_pct": 30.9004,
         "compliance_status": "BREACH",
@@ -619,7 +879,10 @@
             "mmf_usd": 1600000000.0,
             "lvnav_usd": 0.0,
             "total_usd": 1600000000.0,
-            "count": 2
+            "count": 2,
+            "tier1_cp_usd": 0.0,
+            "tier2_cp_usd": 0.0,
+            "avg_yield_pct": 4.3
           },
           {
             "label": "2\u20137d",
@@ -627,7 +890,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 0.0,
-            "count": 0
+            "count": 0,
+            "tier1_cp_usd": 0.0,
+            "tier2_cp_usd": 0.0,
+            "avg_yield_pct": null
           },
           {
             "label": "8\u201330d",
@@ -635,7 +901,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 55000000.0,
-            "count": 1
+            "count": 1,
+            "tier1_cp_usd": 55000000.0,
+            "tier2_cp_usd": 0.0,
+            "avg_yield_pct": 4.36
           },
           {
             "label": "31\u201360d",
@@ -643,7 +912,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 140000000.0,
-            "count": 2
+            "count": 2,
+            "tier1_cp_usd": 140000000.0,
+            "tier2_cp_usd": 0.0,
+            "avg_yield_pct": 4.39
           },
           {
             "label": "61\u201390d",
@@ -651,7 +923,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 0.0,
-            "count": 0
+            "count": 0,
+            "tier1_cp_usd": 0.0,
+            "tier2_cp_usd": 0.0,
+            "avg_yield_pct": null
           },
           {
             "label": "91\u2013120d",
@@ -659,7 +934,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 0.0,
-            "count": 0
+            "count": 0,
+            "tier1_cp_usd": 0.0,
+            "tier2_cp_usd": 0.0,
+            "avg_yield_pct": null
           }
         ],
         "total_maturing_7d_usd": 1600000000.0,
@@ -708,6 +986,7 @@
         "outflows": -348.4,
         "projected_ending_cash": 1795.0,
         "actuals_through": "2026-12-17",
+        "horizon_label": "Next 14 Days",
         "flow_keys": [
           "collections",
           "vendor_act",
@@ -862,15 +1141,18 @@
         "by_bucket": [
           {
             "label": "Commercial Paper (Opp. Cost)",
-            "impact_100bp_usd": -197722.22
+            "impact_100bp_usd": -197722.22,
+            "impact_minus_100bp_usd": 197722.22
           },
           {
             "label": "Offshore LVNAVs (NAV Drift)",
-            "impact_100bp_usd": 0
+            "impact_100bp_usd": 0,
+            "impact_minus_100bp_usd": 0
           },
           {
             "label": "Onshore Govt MMFs",
-            "impact_100bp_usd": -1168888.89
+            "impact_100bp_usd": -1168888.89,
+            "impact_minus_100bp_usd": 1168888.89
           }
         ]
       }
@@ -883,17 +1165,71 @@
           "today": {
             "yield_pct": 4.48,
             "period_label": "Today \u00b7 annualized",
-            "preliminary_applicable": true
+            "preliminary_applicable": true,
+            "benchmarks": {
+              "SOFR\u22125bps": {
+                "rate_pct": 4.28,
+                "spread_bps": 20.0
+              },
+              "DCPF3M": {
+                "rate_pct": 4.39,
+                "spread_bps": 9.0
+              },
+              "DTB3": {
+                "rate_pct": 4.24,
+                "spread_bps": 24.0
+              },
+              "4ZTI Sleeve Blend": {
+                "rate_pct": 4.35,
+                "spread_bps": 13.0
+              }
+            }
           },
           "mtd": {
             "yield_pct": 4.52,
             "period_label": "MTD (Dec 1\u201318) \u00b7 annualized",
-            "preliminary_applicable": false
+            "preliminary_applicable": false,
+            "benchmarks": {
+              "SOFR\u22125bps": {
+                "rate_pct": 4.3,
+                "spread_bps": 22.0
+              },
+              "DCPF3M": {
+                "rate_pct": 4.41,
+                "spread_bps": 11.0
+              },
+              "DTB3": {
+                "rate_pct": 4.26,
+                "spread_bps": 26.0
+              },
+              "4ZTI Sleeve Blend": {
+                "rate_pct": 4.37,
+                "spread_bps": 15.0
+              }
+            }
           },
           "ytd": {
             "yield_pct": 4.86,
             "period_label": "YTD 2026 \u00b7 annualized",
-            "preliminary_applicable": false
+            "preliminary_applicable": false,
+            "benchmarks": {
+              "SOFR\u22125bps": {
+                "rate_pct": 4.59,
+                "spread_bps": 27.0
+              },
+              "DCPF3M": {
+                "rate_pct": 4.7,
+                "spread_bps": 16.0
+              },
+              "DTB3": {
+                "rate_pct": 4.55,
+                "spread_bps": 31.0
+              },
+              "4ZTI Sleeve Blend": {
+                "rate_pct": 4.66,
+                "spread_bps": 20.0
+              }
+            }
           }
         },
         "benchmarks": {
@@ -914,8 +1250,28 @@
             "spread_bps": 13.0
           }
         },
+        "composition": [
+          {
+            "label": "LVNAVs",
+            "usd": 1931920000.0
+          },
+          {
+            "label": "Term CP",
+            "usd": 477000000.0
+          }
+        ],
         "wam_days": 47.3,
         "wal_days": 65.0,
+        "wam_breakdown": [
+          {
+            "label": "Term CP WAM",
+            "wam_days": 68.0
+          },
+          {
+            "label": "LVNAV WAM",
+            "wam_days": 38.0
+          }
+        ],
         "bank_exposure_usd": 2324949600.0,
         "bank_exposure_pct": 60.144,
         "compliance_status": "BREACH",
@@ -959,7 +1315,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 2000000000.0,
             "total_usd": 2000000000.0,
-            "count": 3
+            "count": 3,
+            "tier1_cp_usd": 0.0,
+            "tier2_cp_usd": 0.0,
+            "avg_yield_pct": 4.39
           },
           {
             "label": "2\u20137d",
@@ -967,7 +1326,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 0.0,
-            "count": 0
+            "count": 0,
+            "tier1_cp_usd": 0.0,
+            "tier2_cp_usd": 0.0,
+            "avg_yield_pct": null
           },
           {
             "label": "8\u201330d",
@@ -975,7 +1337,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 0.0,
-            "count": 0
+            "count": 0,
+            "tier1_cp_usd": 0.0,
+            "tier2_cp_usd": 0.0,
+            "avg_yield_pct": null
           },
           {
             "label": "31\u201360d",
@@ -983,7 +1348,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 64000000.0,
-            "count": 1
+            "count": 1,
+            "tier1_cp_usd": 58240000.0,
+            "tier2_cp_usd": 5760000.0,
+            "avg_yield_pct": 4.48
           },
           {
             "label": "61\u201390d",
@@ -991,7 +1359,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 318000000.0,
-            "count": 4
+            "count": 4,
+            "tier1_cp_usd": 289380000.0,
+            "tier2_cp_usd": 28620000.0,
+            "avg_yield_pct": 4.51
           },
           {
             "label": "91\u2013120d",
@@ -999,7 +1370,10 @@
             "mmf_usd": 0.0,
             "lvnav_usd": 0.0,
             "total_usd": 95000000.0,
-            "count": 1
+            "count": 1,
+            "tier1_cp_usd": 86450000.0,
+            "tier2_cp_usd": 8550000.0,
+            "avg_yield_pct": 4.54
           }
         ],
         "total_maturing_7d_usd": 2000000000.0,
@@ -1068,6 +1442,7 @@
         "outflows": -189.3,
         "projected_ending_cash": 2477.0,
         "actuals_through": "2026-12-17",
+        "horizon_label": "Next 14 Days",
         "flow_keys": [
           "ic_act",
           "tax_ref_act",
@@ -1233,10 +1608,40 @@
         {
           "fund_name": "BlackRock ICS USD Liquidity LVNAV",
           "account": "4ZTI",
-          "balance_usd": 880000000.0,
+          "balance_usd": 740000000.0,
           "mtm_nav": 1.0002,
           "wam_days": 41,
           "wal_days": 58,
+          "history": [
+            {
+              "date": "Dec 12",
+              "mtm_nav": 1.0001
+            },
+            {
+              "date": "Dec 13",
+              "mtm_nav": 1.0001
+            },
+            {
+              "date": "Dec 14",
+              "mtm_nav": 1.0002
+            },
+            {
+              "date": "Dec 15",
+              "mtm_nav": 1.0002
+            },
+            {
+              "date": "Dec 16",
+              "mtm_nav": 1.0001
+            },
+            {
+              "date": "Dec 17",
+              "mtm_nav": 1.0002
+            },
+            {
+              "date": "Dec 18",
+              "mtm_nav": 1.0002
+            }
+          ],
           "par_nav": 1.0,
           "drift_bps": 2.0,
           "flagged": false
@@ -1244,10 +1649,40 @@
         {
           "fund_name": "State Street USD Liquidity LVNAV",
           "account": "4ZTI",
-          "balance_usd": 760000000.0,
+          "balance_usd": 640000000.0,
           "mtm_nav": 0.9999,
           "wam_days": 38,
           "wal_days": 54,
+          "history": [
+            {
+              "date": "Dec 12",
+              "mtm_nav": 1.0
+            },
+            {
+              "date": "Dec 13",
+              "mtm_nav": 0.9999
+            },
+            {
+              "date": "Dec 14",
+              "mtm_nav": 1.0
+            },
+            {
+              "date": "Dec 15",
+              "mtm_nav": 0.9999
+            },
+            {
+              "date": "Dec 16",
+              "mtm_nav": 0.9999
+            },
+            {
+              "date": "Dec 17",
+              "mtm_nav": 0.9999
+            },
+            {
+              "date": "Dec 18",
+              "mtm_nav": 0.9999
+            }
+          ],
           "par_nav": 1.0,
           "drift_bps": -1.0,
           "flagged": false
@@ -1255,34 +1690,67 @@
         {
           "fund_name": "JPM USD Liquidity LVNAV",
           "account": "4ZTI",
-          "balance_usd": 690000000.0,
+          "balance_usd": 551920000.0,
           "mtm_nav": 0.9989,
           "wam_days": 35,
           "wal_days": 51,
+          "history": [
+            {
+              "date": "Dec 12",
+              "mtm_nav": 0.9997
+            },
+            {
+              "date": "Dec 13",
+              "mtm_nav": 0.9995
+            },
+            {
+              "date": "Dec 14",
+              "mtm_nav": 0.9993
+            },
+            {
+              "date": "Dec 15",
+              "mtm_nav": 0.9991
+            },
+            {
+              "date": "Dec 16",
+              "mtm_nav": 0.999
+            },
+            {
+              "date": "Dec 17",
+              "mtm_nav": 0.9989
+            },
+            {
+              "date": "Dec 18",
+              "mtm_nav": 0.9989
+            }
+          ],
           "par_nav": 1.0,
           "drift_bps": -11.0,
           "flagged": true
         }
       ],
       "rate_sensitivity_100bp": {
-        "portfolio_impact_25bp_usd": -879506.96,
-        "portfolio_impact_50bp_usd": -1759013.89,
-        "portfolio_impact_100bp_usd": -3518027.78,
+        "portfolio_impact_25bp_usd": -774418.06,
+        "portfolio_impact_50bp_usd": -1548836.11,
+        "portfolio_impact_100bp_usd": -3097672.24,
         "cp_opportunity_cost_100bp_usd": -1042750.01,
-        "lvnav_nav_impact_100bp_usd": -2475277.77,
+        "lvnav_nav_impact_100bp_usd": -2054922.23,
         "mmf_impact_100bp_usd": 0,
         "by_bucket": [
           {
             "label": "Commercial Paper (Opp. Cost)",
-            "impact_100bp_usd": -1042750.01
+            "impact_100bp_usd": -1042750.01,
+            "impact_minus_100bp_usd": 1042750.01
           },
           {
             "label": "Offshore LVNAVs (NAV Drift)",
-            "impact_100bp_usd": -2475277.77
+            "impact_100bp_usd": -2054922.23,
+            "impact_minus_100bp_usd": 2054922.23
           },
           {
             "label": "Onshore Govt MMFs",
-            "impact_100bp_usd": 0
+            "impact_100bp_usd": 0,
+            "impact_minus_100bp_usd": 0
           }
         ]
       }
@@ -1293,7 +1761,7 @@
     "meta": {
       "title": "Market & Policy \u2014 Fed Rate Path & Portfolio Rate Sensitivity",
       "as_of": "2026-12-18",
-      "generated_at": "2026-12-28T01:27:51+00:00",
+      "generated_at": "2026-12-28T17:53:58+00:00",
       "source": "bloomberg_wirp",
       "synthetic": true,
       "entity_labels": {
@@ -1386,14 +1854,14 @@
     },
     "scopes": {
       "combined": {
-        "portfolio_mv_usd": 4602000000.0,
+        "portfolio_mv_usd": 4203920000.0,
         "weighted_wam_days": 38.2,
         "holding_count": 14,
         "impacts": {
-          "-25bp": 1221159.74,
-          "+25bp": -1221159.74,
-          "+50bp": -2442319.46,
-          "+100bp": -4884638.89
+          "-25bp": 1116070.84,
+          "+25bp": -1116070.84,
+          "+50bp": -2232141.68,
+          "+100bp": -4464283.35
         },
         "top3_sensitive": [
           {
@@ -1482,45 +1950,20 @@
               "4ZTI"
             ],
             "holding_count": 1,
-            "mv_usd": 880000000.0,
+            "mv_usd": 740000000.0,
             "weighted_days": 41.0,
             "weighted_yield_pct": 4.42,
             "impacts": {
-              "-25bp": 250555.56,
-              "+25bp": -250555.56,
-              "+50bp": -501111.11,
-              "+100bp": -1002222.22
+              "-25bp": 210694.44,
+              "+25bp": -210694.44,
+              "+50bp": -421388.89,
+              "+100bp": -842777.78
             },
-            "impact_25bp": -250555.56,
-            "impact_50bp": -501111.11,
-            "impact_100bp": -1002222.22,
+            "impact_25bp": -210694.44,
+            "impact_50bp": -421388.89,
+            "impact_100bp": -842777.78,
             "breakeven_overnight_pct": 4.42,
             "cushion_25bp_bps": 9.0,
-            "is_cp": false
-          },
-          {
-            "parent": "State Street USD Liquidity",
-            "instrument_types": [
-              "LVNAV"
-            ],
-            "accounts": [
-              "4ZTI"
-            ],
-            "holding_count": 1,
-            "mv_usd": 760000000.0,
-            "weighted_days": 38.0,
-            "weighted_yield_pct": 4.4,
-            "impacts": {
-              "-25bp": 200555.56,
-              "+25bp": -200555.56,
-              "+50bp": -401111.11,
-              "+100bp": -802222.22
-            },
-            "impact_25bp": -200555.56,
-            "impact_50bp": -401111.11,
-            "impact_100bp": -802222.22,
-            "breakeven_overnight_pct": 4.4,
-            "cushion_25bp_bps": 7.0,
             "is_cp": false
           },
           {
@@ -1549,6 +1992,31 @@
             "is_cp": false
           },
           {
+            "parent": "State Street USD Liquidity",
+            "instrument_types": [
+              "LVNAV"
+            ],
+            "accounts": [
+              "4ZTI"
+            ],
+            "holding_count": 1,
+            "mv_usd": 640000000.0,
+            "weighted_days": 38.0,
+            "weighted_yield_pct": 4.4,
+            "impacts": {
+              "-25bp": 168888.89,
+              "+25bp": -168888.89,
+              "+50bp": -337777.78,
+              "+100bp": -675555.56
+            },
+            "impact_25bp": -168888.89,
+            "impact_50bp": -337777.78,
+            "impact_100bp": -675555.56,
+            "breakeven_overnight_pct": 4.4,
+            "cushion_25bp_bps": 7.0,
+            "is_cp": false
+          },
+          {
             "parent": "JPM USD Liquidity",
             "instrument_types": [
               "LVNAV"
@@ -1557,18 +2025,18 @@
               "4ZTI"
             ],
             "holding_count": 1,
-            "mv_usd": 690000000.0,
+            "mv_usd": 551920000.0,
             "weighted_days": 35.0,
             "weighted_yield_pct": 4.39,
             "impacts": {
-              "-25bp": 167708.33,
-              "+25bp": -167708.33,
-              "+50bp": -335416.67,
-              "+100bp": -670833.33
+              "-25bp": 134147.22,
+              "+25bp": -134147.22,
+              "+50bp": -268294.44,
+              "+100bp": -536588.89
             },
-            "impact_25bp": -167708.33,
-            "impact_50bp": -335416.67,
-            "impact_100bp": -670833.33,
+            "impact_25bp": -134147.22,
+            "impact_50bp": -268294.44,
+            "impact_100bp": -536588.89,
             "breakeven_overnight_pct": 4.39,
             "cushion_25bp_bps": 6.0,
             "is_cp": false
@@ -1807,44 +2275,20 @@
             "account": "4ZTI",
             "instrument_type": "LVNAV",
             "days_to_maturity": 41.0,
-            "mv_usd": 880000000.0,
+            "mv_usd": 740000000.0,
             "ask_yield_pct": 4.42,
             "impacts": {
-              "-25bp": 250555.56,
-              "+25bp": -250555.56,
-              "+50bp": -501111.11,
-              "+100bp": -1002222.22
+              "-25bp": 210694.44,
+              "+25bp": -210694.44,
+              "+50bp": -421388.89,
+              "+100bp": -842777.78
             },
-            "impact_25bp": -250555.56,
-            "impact_50bp": -501111.11,
-            "impact_100bp": -1002222.22,
+            "impact_25bp": -210694.44,
+            "impact_50bp": -421388.89,
+            "impact_100bp": -842777.78,
             "breakeven_overnight_pct": 4.42,
             "cushion_25bp_bps": 9.0,
             "cushion_50bp_bps": 9.0,
-            "breakeven_engine": "reference_adapter",
-            "is_opportunity_cost": false
-          },
-          {
-            "name": "State Street USD Liquidity LVNAV",
-            "parent": "State Street USD Liquidity",
-            "scope": "offshore",
-            "account": "4ZTI",
-            "instrument_type": "LVNAV",
-            "days_to_maturity": 38.0,
-            "mv_usd": 760000000.0,
-            "ask_yield_pct": 4.4,
-            "impacts": {
-              "-25bp": 200555.56,
-              "+25bp": -200555.56,
-              "+50bp": -401111.11,
-              "+100bp": -802222.22
-            },
-            "impact_25bp": -200555.56,
-            "impact_50bp": -401111.11,
-            "impact_100bp": -802222.22,
-            "breakeven_overnight_pct": 4.4,
-            "cushion_25bp_bps": 7.0,
-            "cushion_50bp_bps": 7.0,
             "breakeven_engine": "reference_adapter",
             "is_opportunity_cost": false
           },
@@ -1873,23 +2317,47 @@
             "is_opportunity_cost": false
           },
           {
+            "name": "State Street USD Liquidity LVNAV",
+            "parent": "State Street USD Liquidity",
+            "scope": "offshore",
+            "account": "4ZTI",
+            "instrument_type": "LVNAV",
+            "days_to_maturity": 38.0,
+            "mv_usd": 640000000.0,
+            "ask_yield_pct": 4.4,
+            "impacts": {
+              "-25bp": 168888.89,
+              "+25bp": -168888.89,
+              "+50bp": -337777.78,
+              "+100bp": -675555.56
+            },
+            "impact_25bp": -168888.89,
+            "impact_50bp": -337777.78,
+            "impact_100bp": -675555.56,
+            "breakeven_overnight_pct": 4.4,
+            "cushion_25bp_bps": 7.0,
+            "cushion_50bp_bps": 7.0,
+            "breakeven_engine": "reference_adapter",
+            "is_opportunity_cost": false
+          },
+          {
             "name": "JPM USD Liquidity LVNAV",
             "parent": "JPM USD Liquidity",
             "scope": "offshore",
             "account": "4ZTI",
             "instrument_type": "LVNAV",
             "days_to_maturity": 35.0,
-            "mv_usd": 690000000.0,
+            "mv_usd": 551920000.0,
             "ask_yield_pct": 4.39,
             "impacts": {
-              "-25bp": 167708.33,
-              "+25bp": -167708.33,
-              "+50bp": -335416.67,
-              "+100bp": -670833.33
+              "-25bp": 134147.22,
+              "+25bp": -134147.22,
+              "+50bp": -268294.44,
+              "+100bp": -536588.89
             },
-            "impact_25bp": -167708.33,
-            "impact_50bp": -335416.67,
-            "impact_100bp": -670833.33,
+            "impact_25bp": -134147.22,
+            "impact_50bp": -268294.44,
+            "impact_100bp": -536588.89,
             "breakeven_overnight_pct": 4.39,
             "cushion_25bp_bps": 6.0,
             "cushion_50bp_bps": 6.0,
@@ -2141,38 +2609,38 @@
           {
             "name": "BlackRock ICS USD Liquidity LVNAV",
             "account": "4ZTI",
-            "mv_usd": 880000000.0,
+            "mv_usd": 740000000.0,
             "wam_days": 41.0,
             "nav_drift_25bp_bps": -2.85,
             "nav_drift_50bp_bps": -5.69,
             "nav_drift_100bp_bps": -11.39,
-            "impact_25bp": -250555.56,
-            "impact_50bp": -501111.11,
-            "impact_100bp": -1002222.22
+            "impact_25bp": -210694.44,
+            "impact_50bp": -421388.89,
+            "impact_100bp": -842777.78
           },
           {
             "name": "State Street USD Liquidity LVNAV",
             "account": "4ZTI",
-            "mv_usd": 760000000.0,
+            "mv_usd": 640000000.0,
             "wam_days": 38.0,
             "nav_drift_25bp_bps": -2.64,
             "nav_drift_50bp_bps": -5.28,
             "nav_drift_100bp_bps": -10.56,
-            "impact_25bp": -200555.56,
-            "impact_50bp": -401111.11,
-            "impact_100bp": -802222.22
+            "impact_25bp": -168888.89,
+            "impact_50bp": -337777.78,
+            "impact_100bp": -675555.56
           },
           {
             "name": "JPM USD Liquidity LVNAV",
             "account": "4ZTI",
-            "mv_usd": 690000000.0,
+            "mv_usd": 551920000.0,
             "wam_days": 35.0,
             "nav_drift_25bp_bps": -2.43,
             "nav_drift_50bp_bps": -4.86,
             "nav_drift_100bp_bps": -9.72,
-            "impact_25bp": -167708.33,
-            "impact_50bp": -335416.67,
-            "impact_100bp": -670833.33
+            "impact_25bp": -134147.22,
+            "impact_50bp": -268294.44,
+            "impact_100bp": -536588.89
           }
         ]
       },
@@ -2515,14 +2983,14 @@
         "lvnav_nav_drift": []
       },
       "offshore": {
-        "portfolio_mv_usd": 2807000000.0,
-        "weighted_wam_days": 45.1,
+        "portfolio_mv_usd": 2408920000.0,
+        "weighted_wam_days": 46.3,
         "holding_count": 9,
         "impacts": {
-          "-25bp": 879506.96,
-          "+25bp": -879506.96,
-          "+50bp": -1759013.89,
-          "+100bp": -3518027.78
+          "-25bp": 774418.06,
+          "+25bp": -774418.06,
+          "+50bp": -1548836.11,
+          "+100bp": -3097672.24
         },
         "top3_sensitive": [
           {
@@ -2611,18 +3079,18 @@
               "4ZTI"
             ],
             "holding_count": 1,
-            "mv_usd": 880000000.0,
+            "mv_usd": 740000000.0,
             "weighted_days": 41.0,
             "weighted_yield_pct": 4.42,
             "impacts": {
-              "-25bp": 250555.56,
-              "+25bp": -250555.56,
-              "+50bp": -501111.11,
-              "+100bp": -1002222.22
+              "-25bp": 210694.44,
+              "+25bp": -210694.44,
+              "+50bp": -421388.89,
+              "+100bp": -842777.78
             },
-            "impact_25bp": -250555.56,
-            "impact_50bp": -501111.11,
-            "impact_100bp": -1002222.22,
+            "impact_25bp": -210694.44,
+            "impact_50bp": -421388.89,
+            "impact_100bp": -842777.78,
             "breakeven_overnight_pct": 4.42,
             "cushion_25bp_bps": 9.0,
             "is_cp": false
@@ -2636,18 +3104,18 @@
               "4ZTI"
             ],
             "holding_count": 1,
-            "mv_usd": 760000000.0,
+            "mv_usd": 640000000.0,
             "weighted_days": 38.0,
             "weighted_yield_pct": 4.4,
             "impacts": {
-              "-25bp": 200555.56,
-              "+25bp": -200555.56,
-              "+50bp": -401111.11,
-              "+100bp": -802222.22
+              "-25bp": 168888.89,
+              "+25bp": -168888.89,
+              "+50bp": -337777.78,
+              "+100bp": -675555.56
             },
-            "impact_25bp": -200555.56,
-            "impact_50bp": -401111.11,
-            "impact_100bp": -802222.22,
+            "impact_25bp": -168888.89,
+            "impact_50bp": -337777.78,
+            "impact_100bp": -675555.56,
             "breakeven_overnight_pct": 4.4,
             "cushion_25bp_bps": 7.0,
             "is_cp": false
@@ -2661,18 +3129,18 @@
               "4ZTI"
             ],
             "holding_count": 1,
-            "mv_usd": 690000000.0,
+            "mv_usd": 551920000.0,
             "weighted_days": 35.0,
             "weighted_yield_pct": 4.39,
             "impacts": {
-              "-25bp": 167708.33,
-              "+25bp": -167708.33,
-              "+50bp": -335416.67,
-              "+100bp": -670833.33
+              "-25bp": 134147.22,
+              "+25bp": -134147.22,
+              "+50bp": -268294.44,
+              "+100bp": -536588.89
             },
-            "impact_25bp": -167708.33,
-            "impact_50bp": -335416.67,
-            "impact_100bp": -670833.33,
+            "impact_25bp": -134147.22,
+            "impact_50bp": -268294.44,
+            "impact_100bp": -536588.89,
             "breakeven_overnight_pct": 4.39,
             "cushion_25bp_bps": 6.0,
             "is_cp": false
@@ -2811,17 +3279,17 @@
             "account": "4ZTI",
             "instrument_type": "LVNAV",
             "days_to_maturity": 41.0,
-            "mv_usd": 880000000.0,
+            "mv_usd": 740000000.0,
             "ask_yield_pct": 4.42,
             "impacts": {
-              "-25bp": 250555.56,
-              "+25bp": -250555.56,
-              "+50bp": -501111.11,
-              "+100bp": -1002222.22
+              "-25bp": 210694.44,
+              "+25bp": -210694.44,
+              "+50bp": -421388.89,
+              "+100bp": -842777.78
             },
-            "impact_25bp": -250555.56,
-            "impact_50bp": -501111.11,
-            "impact_100bp": -1002222.22,
+            "impact_25bp": -210694.44,
+            "impact_50bp": -421388.89,
+            "impact_100bp": -842777.78,
             "breakeven_overnight_pct": 4.42,
             "cushion_25bp_bps": 9.0,
             "cushion_50bp_bps": 9.0,
@@ -2835,17 +3303,17 @@
             "account": "4ZTI",
             "instrument_type": "LVNAV",
             "days_to_maturity": 38.0,
-            "mv_usd": 760000000.0,
+            "mv_usd": 640000000.0,
             "ask_yield_pct": 4.4,
             "impacts": {
-              "-25bp": 200555.56,
-              "+25bp": -200555.56,
-              "+50bp": -401111.11,
-              "+100bp": -802222.22
+              "-25bp": 168888.89,
+              "+25bp": -168888.89,
+              "+50bp": -337777.78,
+              "+100bp": -675555.56
             },
-            "impact_25bp": -200555.56,
-            "impact_50bp": -401111.11,
-            "impact_100bp": -802222.22,
+            "impact_25bp": -168888.89,
+            "impact_50bp": -337777.78,
+            "impact_100bp": -675555.56,
             "breakeven_overnight_pct": 4.4,
             "cushion_25bp_bps": 7.0,
             "cushion_50bp_bps": 7.0,
@@ -2859,17 +3327,17 @@
             "account": "4ZTI",
             "instrument_type": "LVNAV",
             "days_to_maturity": 35.0,
-            "mv_usd": 690000000.0,
+            "mv_usd": 551920000.0,
             "ask_yield_pct": 4.39,
             "impacts": {
-              "-25bp": 167708.33,
-              "+25bp": -167708.33,
-              "+50bp": -335416.67,
-              "+100bp": -670833.33
+              "-25bp": 134147.22,
+              "+25bp": -134147.22,
+              "+50bp": -268294.44,
+              "+100bp": -536588.89
             },
-            "impact_25bp": -167708.33,
-            "impact_50bp": -335416.67,
-            "impact_100bp": -670833.33,
+            "impact_25bp": -134147.22,
+            "impact_50bp": -268294.44,
+            "impact_100bp": -536588.89,
             "breakeven_overnight_pct": 4.39,
             "cushion_25bp_bps": 6.0,
             "cushion_50bp_bps": 6.0,
@@ -3025,38 +3493,38 @@
           {
             "name": "BlackRock ICS USD Liquidity LVNAV",
             "account": "4ZTI",
-            "mv_usd": 880000000.0,
+            "mv_usd": 740000000.0,
             "wam_days": 41.0,
             "nav_drift_25bp_bps": -2.85,
             "nav_drift_50bp_bps": -5.69,
             "nav_drift_100bp_bps": -11.39,
-            "impact_25bp": -250555.56,
-            "impact_50bp": -501111.11,
-            "impact_100bp": -1002222.22
+            "impact_25bp": -210694.44,
+            "impact_50bp": -421388.89,
+            "impact_100bp": -842777.78
           },
           {
             "name": "State Street USD Liquidity LVNAV",
             "account": "4ZTI",
-            "mv_usd": 760000000.0,
+            "mv_usd": 640000000.0,
             "wam_days": 38.0,
             "nav_drift_25bp_bps": -2.64,
             "nav_drift_50bp_bps": -5.28,
             "nav_drift_100bp_bps": -10.56,
-            "impact_25bp": -200555.56,
-            "impact_50bp": -401111.11,
-            "impact_100bp": -802222.22
+            "impact_25bp": -168888.89,
+            "impact_50bp": -337777.78,
+            "impact_100bp": -675555.56
           },
           {
             "name": "JPM USD Liquidity LVNAV",
             "account": "4ZTI",
-            "mv_usd": 690000000.0,
+            "mv_usd": 551920000.0,
             "wam_days": 35.0,
             "nav_drift_25bp_bps": -2.43,
             "nav_drift_50bp_bps": -4.86,
             "nav_drift_100bp_bps": -9.72,
-            "impact_25bp": -167708.33,
-            "impact_50bp": -335416.67,
-            "impact_100bp": -670833.33
+            "impact_25bp": -134147.22,
+            "impact_50bp": -268294.44,
+            "impact_100bp": -536588.89
           }
         ]
       }
@@ -3069,9 +3537,9 @@
         "prob_hold_pct": 71.0,
         "prob_hike_pct": 6.5,
         "implied_rate_pct": 4.28,
-        "portfolio_impact_25bp": -1221159.74,
-        "portfolio_impact_50bp": -2442319.46,
-        "portfolio_impact_100bp": -4884638.89,
+        "portfolio_impact_25bp": -1116070.84,
+        "portfolio_impact_50bp": -2232141.68,
+        "portfolio_impact_100bp": -4464283.35,
         "top3_sensitive": [
           {
             "parent": "Synthetic Pacific Banking Corp",
@@ -3143,9 +3611,9 @@
         "prob_hold_pct": 71.0,
         "prob_hike_pct": 6.5,
         "implied_rate_pct": 4.28,
-        "portfolio_impact_25bp": -879506.96,
-        "portfolio_impact_50bp": -1759013.89,
-        "portfolio_impact_100bp": -3518027.78,
+        "portfolio_impact_25bp": -774418.06,
+        "portfolio_impact_50bp": -1548836.11,
+        "portfolio_impact_100bp": -3097672.24,
         "top3_sensitive": [
           {
             "parent": "Synthetic Pacific Banking Corp",
@@ -3182,7 +3650,7 @@
       "title": "Bank & Counterparty Exposure",
       "subtitle": "Direct CP bank exposure + LVNAV look-through \u00b7 Industry \u00b7 Concentration \u00b7 Ratings",
       "as_of": "2026-12-18",
-      "generated_at": "2026-12-27T20:27:51-05:00",
+      "generated_at": "2026-12-28T12:51:56-05:00",
       "synthetic": true,
       "direct_source": "portfolio_manager",
       "entity_labels": {
@@ -4487,8 +4955,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 71.17
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 77.3
             },
             {
               "name": "Synthetic Bank D",
@@ -4501,8 +4969,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 55.19
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 59.95
             },
             {
               "name": "Synthetic Industrials",
@@ -4516,8 +4984,8 @@
                 "offshore",
                 "onshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 51.29
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 55.71
             },
             {
               "name": "Synthetic Bank A",
@@ -4530,8 +4998,8 @@
               "accounts": [
                 "onshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 47.42
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 51.51
             },
             {
               "name": "Synthetic Auto Finance",
@@ -4544,8 +5012,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 43.48
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 47.22
             },
             {
               "name": "Synthetic Bank E",
@@ -4558,8 +5026,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 39.34
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 42.73
             },
             {
               "name": "Synthetic Sovereign",
@@ -4572,8 +5040,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 35.59
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 38.66
             },
             {
               "name": "Synthetic Bank B",
@@ -4586,8 +5054,8 @@
               "accounts": [
                 "onshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 35.46
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 38.51
             },
             {
               "name": "Synthetic Development Bank",
@@ -4600,8 +5068,8 @@
               "accounts": [
                 "onshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 27.68
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 30.06
             },
             {
               "name": "Synthetic Consumer",
@@ -4618,7 +5086,7 @@
               "cap_used_pct": 119.24
             }
           ],
-          "tier1_cap_usd": 126117600.0
+          "tier1_cap_usd": 116117600.0
         },
         "onshore": {
           "portfolio_total": 338280000.0,
@@ -4634,8 +5102,8 @@
               "accounts": [
                 "onshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 589.35
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 51.51
             },
             {
               "name": "Synthetic Bank B",
@@ -4648,8 +5116,8 @@
               "accounts": [
                 "onshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 440.66
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 38.51
             },
             {
               "name": "Synthetic Industrials",
@@ -4662,8 +5130,8 @@
               "accounts": [
                 "onshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 392.77
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 34.33
             },
             {
               "name": "Synthetic Development Bank",
@@ -4676,8 +5144,8 @@
               "accounts": [
                 "onshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 344.0
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 30.06
             },
             {
               "name": "Synthetic Consumer",
@@ -4708,7 +5176,7 @@
               "cap_used_pct": null
             }
           ],
-          "tier1_cap_usd": 10148400.0
+          "tier1_cap_usd": 116117600.0
         },
         "offshore": {
           "portfolio_total": 3865640000.0,
@@ -4724,8 +5192,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 77.4
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 77.3
             },
             {
               "name": "Synthetic Bank D",
@@ -4738,8 +5206,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 60.02
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 59.95
             },
             {
               "name": "Synthetic Auto Finance",
@@ -4752,8 +5220,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 47.28
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 47.22
             },
             {
               "name": "Synthetic Bank E",
@@ -4766,8 +5234,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 42.79
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 42.73
             },
             {
               "name": "Synthetic Sovereign",
@@ -4780,8 +5248,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 38.71
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 38.66
             },
             {
               "name": "Synthetic Industrials",
@@ -4794,8 +5262,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 21.41
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 21.38
             },
             {
               "name": "Synthetic Diversified Finance",
@@ -4812,7 +5280,7 @@
               "cap_used_pct": 92.4
             }
           ],
-          "tier1_cap_usd": 115969200.0
+          "tier1_cap_usd": 116117600.0
         }
       },
       "lookthrough": {
@@ -4842,8 +5310,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 71.17
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 77.3
             },
             {
               "name": "ROYAL BANK OF CANADA",
@@ -4868,8 +5336,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 55.19
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 59.95
             },
             {
               "name": "Synthetic Industrials",
@@ -4883,8 +5351,8 @@
                 "offshore",
                 "onshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 51.29
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 55.71
             },
             {
               "name": "Synthetic Bank A",
@@ -4897,8 +5365,8 @@
               "accounts": [
                 "onshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 47.42
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 51.51
             },
             {
               "name": "BANK OF MONTREAL",
@@ -4923,8 +5391,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 43.48
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 47.22
             },
             {
               "name": "CREDIT AGRICOLE",
@@ -4949,11 +5417,11 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 39.34
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 42.73
             }
           ],
-          "tier1_cap_usd": 126117600.0,
+          "tier1_cap_usd": 116117600.0,
           "fund_lines": [
             {
               "name": "Sweep",
@@ -5043,8 +5511,8 @@
               "accounts": [
                 "onshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 589.35
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 51.51
             },
             {
               "name": "Synthetic Bank B",
@@ -5057,8 +5525,8 @@
               "accounts": [
                 "onshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 440.66
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 38.51
             },
             {
               "name": "Synthetic Industrials",
@@ -5071,8 +5539,8 @@
               "accounts": [
                 "onshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 392.77
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 34.33
             },
             {
               "name": "Synthetic Development Bank",
@@ -5085,8 +5553,8 @@
               "accounts": [
                 "onshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 344.0
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 30.06
             },
             {
               "name": "Synthetic Consumer",
@@ -5117,7 +5585,7 @@
               "cap_used_pct": null
             }
           ],
-          "tier1_cap_usd": 10148400.0,
+          "tier1_cap_usd": 116117600.0,
           "fund_lines": [
             {
               "name": "Sweep",
@@ -5187,8 +5655,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 77.4
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 77.3
             },
             {
               "name": "ROYAL BANK OF CANADA",
@@ -5213,8 +5681,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 60.02
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 59.95
             },
             {
               "name": "BANK OF MONTREAL",
@@ -5239,8 +5707,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 47.28
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 47.22
             },
             {
               "name": "CREDIT AGRICOLE",
@@ -5265,8 +5733,8 @@
               "accounts": [
                 "offshore"
               ],
-              "cap_reference": "3% of portfolio",
-              "cap_used_pct": 42.79
+              "cap_reference": "3% of total cash - $10M buffer",
+              "cap_used_pct": 42.73
             },
             {
               "name": "NETHERLANDS (KINGDOM OF)",
@@ -5293,7 +5761,7 @@
               "cap_used_pct": null
             }
           ],
-          "tier1_cap_usd": 115969200.0,
+          "tier1_cap_usd": 116117600.0,
           "fund_lines": [
             {
               "name": "Sweep",
@@ -5332,6 +5800,7 @@
       },
       "caps": {
         "tier1_issuer_cap_pct": 3.0,
+        "tier1_buffer_usd": 10000000.0,
         "tier2_issuer_cap_usd": 25000000.0,
         "note": "Reference lines only - informational, not a compliance check."
       }
@@ -6330,7 +6799,8 @@
         "stale": false,
         "status": "ok",
         "fetched_at": "2026-12-27T14:34:11-05:00",
-        "assumptions_used": null
+        "assumptions_used": null,
+        "holdings_as_of_date": "2026-12-24"
       },
       {
         "fund_id": "state_street_usd_lvnav",
@@ -6352,7 +6822,8 @@
           "repo_bank_share": 1.0,
           "note": "Commercial Paper and Corporate and Bank Notes mix bank and non-bank issuers; the bank share is an assumption until line-level holdings (semi-annual / annual report or client-service holdings file) are available.",
           "bank_share_of_corporate_and_bank_notes": 0.5
-        }
+        },
+        "holdings_as_of_date": "2026-12-27"
       },
       {
         "fund_id": "jpm_usd_lvnav",
@@ -6373,7 +6844,8 @@
           "bank_share_of_cp": 0.75,
           "repo_bank_share": 1.0,
           "note": "Financial Co. Com Paper includes some agency / supranational issuers, so the bank share is an assumption. U.S. Treasury Repo is partly with FICC (not a bank); repo is reported separately and excluded from unsecured bank, and repo_bank_share can be lowered if the FICC share is known."
-        }
+        },
+        "holdings_as_of_date": "2026-11-30"
       }
     ],
     "ssb_dir": {

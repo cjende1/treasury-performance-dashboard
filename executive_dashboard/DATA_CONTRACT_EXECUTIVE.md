@@ -102,3 +102,29 @@ Christian's live operational files are on OneDrive for Business. The paths below
 
 **Resolver API (`common/input_paths.py`):** `resolve_onedrive_root()`, `find_daily_master()`, `find_current_blotter()`, `list_archive_blotters()`, `blotter_for_month(month)`, `resolve_all()`, `open_readonly(path)`.
 **Wiring:** `cashflow_table.build_payload.build_from_files(..., resolve_daily_master=True, onedrive_root=...)` locates the live Daily Master when no `daily_master_path` is given; `bank_exposure.build_bank_exposure_payload(..., daily_master="auto")` does the same for the Tier 1 cap. The Daily Master readers (`cashflow_table/loaders/daily_master.py`, `bank_exposure/calc/compliance.py`) read through a temporary copy. Calculation logic is unchanged; explicit paths still work as before. No payload contract change.
+
+
+## Additive Data-Driven Panel Fields (A3 — `executive_dashboard/v1`)
+
+All fields below are **optional** and **additive** (schema remains `"executive_dashboard/v1"`). Every field is type-checked by `validate_payload()` when present. When a field is omitted or `null`, the template renders `"—"` with `"awaiting source"` (never falling back to hardcoded constants and never inventing or flipping signs).
+
+### Nullable Awaiting-Source Fields (G5)
+
+| Field | Nullable? | Description |
+|---|---|---|
+| `scopes[s].kpis.benchmarks[name].rate_pct` / `spread_bps` (+ optional `status`) | Yes (`null`) | Benchmark rate and spread may be `null` (with optional `status: "awaiting_source"`) when benchmark feed is unavailable. |
+| `scopes[s].kpis.wal_days` | Yes (`null`) | Portfolio WAL may be `null` when WAL is not yet supplied; template renders `"—"`. |
+| `scopes[s].blotter.income_today_vs_budget.budget_usd` / `annual_budget_usd` / `variance_usd` / `pct_of_budget` | Yes (`null`) | Budget fields may be `null` before annual budget curve is loaded; template renders `"Budget: awaiting source"` with no variance or %. |
+
+### Optional Additive Fields (G7)
+
+| Panel | Field | Type | Fallback when omitted |
+|---|---|---|---|
+| P2 | `scopes[s].kpis.yield_windows[today|mtd|ytd].benchmarks[name]` | `{rate_pct: number|null, spread_bps: number|null, status?: string}` | Falls back to `scopes[s].kpis.benchmarks[name]`; never invents per-window rates. |
+| P3 | `scopes[s].kpis.composition` | `Array<{label: string, usd: number}>` | Falls back to onshore/offshore split sub-line (for combined) or `"—"`. |
+| P5 | `scopes[s].kpis.wam_breakdown` | `Array<{label: string, wam_days: number|null}>` | Renders `"—"` (awaiting source). |
+| P9 | `scopes[s].maturity_ladder.buckets[].tier1_cp_usd`, `tier2_cp_usd`, `avg_yield_pct` | `number | null` | If absent, renders single CP series (no guessed tier split) and omits avg yield tooltip line. |
+| P12 | `scopes[s].waterfall.horizon_label` | `string | null` | Omits parenthetical horizon suffix in waterfall title. |
+| P17 | `bank_exposure.funds[].holdings_as_of_date` | `string (YYYY-MM-DD) | null` | Displays `holdings_as_of` text; ISO date enables deterministic staleness checks even when `holdings_as_of` is descriptive text. |
+| P18 | `scopes[s].lvnav_stability[].history` | `Array<{date: string, mtm_nav: number}>` | Plots the latest single point per fund only. |
+| P19 | `scopes[s].rate_sensitivity_100bp.by_bucket[].impact_minus_100bp_usd` | `number | null` | Renders `+100 bps Shock` bar series only; never flips signs in JavaScript. |

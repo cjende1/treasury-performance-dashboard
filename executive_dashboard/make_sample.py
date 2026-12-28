@@ -21,6 +21,7 @@ if str(ROOT) not in sys.path:
 
 from market_policy.build_payload import generate_sample_file as generate_mp_sample
 from executive_dashboard.build_payload import (
+    AWAITING_SOURCE_SAMPLE_PATH,
     GENERIC_SAMPLE_PATH,
     SAMPLE_PATH,
     _json_safe,
@@ -45,12 +46,12 @@ def _load_first(candidates: List[Path]) -> Dict[str, Any] | None:
     return None
 
 
-def _make_benchmarks(book_yield: float) -> Dict[str, Dict[str, float]]:
+def _make_benchmarks(book_yield: float, offset: float = 0.0) -> Dict[str, Dict[str, float]]:
     rates = {
-        "SOFR−5bps": 4.28,
-        "DCPF3M": 4.39,
-        "DTB3": 4.24,
-        "4ZTI Sleeve Blend": 4.35,
+        "SOFR−5bps": round(4.28 + offset, 2),
+        "DCPF3M": round(4.39 + offset, 2),
+        "DTB3": round(4.24 + offset, 2),
+        "4ZTI Sleeve Blend": round(4.35 + offset, 2),
     }
     return {
         k: {"rate_pct": v, "spread_bps": round((book_yield - v) * 100.0, 1)}
@@ -72,6 +73,7 @@ def _make_waterfall(opening: float, flows: List[Dict[str, Any]]) -> Dict[str, An
         "outflows": outflows,
         "projected_ending_cash": ending,
         "actuals_through": "2026-12-17",
+        "horizon_label": "Next 14 Days",
         "flow_keys": [f["key"] for f in flows],
         "flows": flows,
     }
@@ -154,10 +156,62 @@ def build_default_sample() -> Dict[str, Any]:
         {"key": "outflows_fcst", "label": "Other Outflows (Fcst)", "amount": -170.2, "stage": 2},
     ])
 
+    # Populate optional P17 holdings_as_of_date (YYYY-MM-DD) on bank_exposure.funds
+    if isinstance(bank_payload, dict) and isinstance(bank_payload.get("funds"), list):
+        _as_of_dates = {
+            "blackrock_ics_usd": "2026-12-24",
+            "state_street_usd_lvnav": "2026-12-27",
+            "jpm_usd_lvnav": "2026-11-30",
+        }
+        for _f in bank_payload["funds"]:
+            if isinstance(_f, dict) and not _f.get("holdings_as_of_date"):
+                _f["holdings_as_of_date"] = _as_of_dates.get(_f.get("fund_id"))
+
+    # Enrich ladder buckets with optional P9 fields (tier1_cp_usd, tier2_cp_usd, avg_yield_pct)
+    def _enrich_ladder(lad: Dict[str, Any], base_yld: float, t2_share: float) -> None:
+        for idx, b in enumerate(lad.get("buckets") or []):
+            cp = float(b.get("cp_usd") or 0.0)
+            t2 = round(cp * t2_share, 2) if cp > 0 else 0.0
+            t1 = round(cp - t2, 2)
+            b["tier1_cp_usd"] = t1
+            b["tier2_cp_usd"] = t2
+            b["avg_yield_pct"] = round(base_yld + idx * 0.03, 2) if float(b.get("total_usd") or 0.0) > 0 else None
+
+    _enrich_ladder(ladder_onshore, 4.30, 0.0)
+    _enrich_ladder(ladder_offshore, 4.39, 0.09)
+    _enrich_ladder(ladder_combined, 4.35, 0.07)
+
     lvnav_rows = [
-        {"fund_name": "BlackRock ICS USD Liquidity LVNAV", "account": "4ZTI", "balance_usd": 880_000_000.0, "mtm_nav": 1.0002, "wam_days": 41, "wal_days": 58},
-        {"fund_name": "State Street USD Liquidity LVNAV", "account": "4ZTI", "balance_usd": 760_000_000.0, "mtm_nav": 0.9999, "wam_days": 38, "wal_days": 54},
-        {"fund_name": "JPM USD Liquidity LVNAV", "account": "4ZTI", "balance_usd": 690_000_000.0, "mtm_nav": 0.9989, "wam_days": 35, "wal_days": 51},
+        {
+            "fund_name": "BlackRock ICS USD Liquidity LVNAV", "account": "4ZTI", "balance_usd": 740_000_000.0,
+            "mtm_nav": 1.0002, "wam_days": 41, "wal_days": 58,
+            "history": [
+                {"date": "Dec 12", "mtm_nav": 1.0001}, {"date": "Dec 13", "mtm_nav": 1.0001},
+                {"date": "Dec 14", "mtm_nav": 1.0002}, {"date": "Dec 15", "mtm_nav": 1.0002},
+                {"date": "Dec 16", "mtm_nav": 1.0001}, {"date": "Dec 17", "mtm_nav": 1.0002},
+                {"date": "Dec 18", "mtm_nav": 1.0002},
+            ],
+        },
+        {
+            "fund_name": "State Street USD Liquidity LVNAV", "account": "4ZTI", "balance_usd": 640_000_000.0,
+            "mtm_nav": 0.9999, "wam_days": 38, "wal_days": 54,
+            "history": [
+                {"date": "Dec 12", "mtm_nav": 1.0000}, {"date": "Dec 13", "mtm_nav": 0.9999},
+                {"date": "Dec 14", "mtm_nav": 1.0000}, {"date": "Dec 15", "mtm_nav": 0.9999},
+                {"date": "Dec 16", "mtm_nav": 0.9999}, {"date": "Dec 17", "mtm_nav": 0.9999},
+                {"date": "Dec 18", "mtm_nav": 0.9999},
+            ],
+        },
+        {
+            "fund_name": "JPM USD Liquidity LVNAV", "account": "4ZTI", "balance_usd": 551_920_000.0,
+            "mtm_nav": 0.9989, "wam_days": 35, "wal_days": 51,
+            "history": [
+                {"date": "Dec 12", "mtm_nav": 0.9997}, {"date": "Dec 13", "mtm_nav": 0.9995},
+                {"date": "Dec 14", "mtm_nav": 0.9993}, {"date": "Dec 15", "mtm_nav": 0.9991},
+                {"date": "Dec 16", "mtm_nav": 0.9990}, {"date": "Dec 17", "mtm_nav": 0.9989},
+                {"date": "Dec 18", "mtm_nav": 0.9989},
+            ],
+        },
     ]
 
     def _make_industry_breakdown(port_usd: float, weights: list) -> Dict[str, Any]:
@@ -195,13 +249,21 @@ def build_default_sample() -> Dict[str, Any]:
                 "total_portfolio_usd": 4_203_920_000.0,
                 "book_yield_pct": 4.43,
                 "yield_windows": {
-                    "today": {"yield_pct": 4.43, "period_label": "Today · annualized", "preliminary_applicable": True},
-                    "mtd": {"yield_pct": 4.46, "period_label": "MTD (Dec 1–18) · annualized", "preliminary_applicable": False},
-                    "ytd": {"yield_pct": 4.78, "period_label": "YTD 2026 · annualized", "preliminary_applicable": False},
+                    "today": {"yield_pct": 4.43, "period_label": "Today · annualized", "preliminary_applicable": True, "benchmarks": _make_benchmarks(4.43, 0.0)},
+                    "mtd": {"yield_pct": 4.46, "period_label": "MTD (Dec 1–18) · annualized", "preliminary_applicable": False, "benchmarks": _make_benchmarks(4.46, 0.02)},
+                    "ytd": {"yield_pct": 4.78, "period_label": "YTD 2026 · annualized", "preliminary_applicable": False, "benchmarks": _make_benchmarks(4.78, 0.31)},
                 },
                 "benchmarks": _make_benchmarks(4.43),
+                "composition": [
+                    {"label": "4ZT2", "usd": 1_795_000_000.0},
+                    {"label": "4ZTI", "usd": 2_408_920_000.0},
+                ],
                 "wam_days": 39.2,
                 "wal_days": 52.6,
+                "wam_breakdown": [
+                    {"label": "CP WAM", "wam_days": 54.0},
+                    {"label": "MMF WAM", "wam_days": 22.0},
+                ],
             },
             "maturity_ladder": ladder_combined,
             "blotter": {
@@ -239,13 +301,21 @@ def build_default_sample() -> Dict[str, Any]:
                 "total_portfolio_usd": 1_795_000_000.0,
                 "book_yield_pct": 4.36,
                 "yield_windows": {
-                    "today": {"yield_pct": 4.36, "period_label": "Today · annualized", "preliminary_applicable": True},
-                    "mtd": {"yield_pct": 4.38, "period_label": "MTD (Dec 1–18) · annualized", "preliminary_applicable": False},
-                    "ytd": {"yield_pct": 4.68, "period_label": "YTD 2026 · annualized", "preliminary_applicable": False},
+                    "today": {"yield_pct": 4.36, "period_label": "Today · annualized", "preliminary_applicable": True, "benchmarks": _make_benchmarks(4.36, 0.0)},
+                    "mtd": {"yield_pct": 4.38, "period_label": "MTD (Dec 1–18) · annualized", "preliminary_applicable": False, "benchmarks": _make_benchmarks(4.38, 0.02)},
+                    "ytd": {"yield_pct": 4.68, "period_label": "YTD 2026 · annualized", "preliminary_applicable": False, "benchmarks": _make_benchmarks(4.68, 0.31)},
                 },
                 "benchmarks": _make_benchmarks(4.36),
+                "composition": [
+                    {"label": "Gov MMFs", "usd": 1_600_000_000.0},
+                    {"label": "CP", "usd": 195_000_000.0},
+                ],
                 "wam_days": 28.4,
                 "wal_days": 36.0,
+                "wam_breakdown": [
+                    {"label": "Gov MMF WAM", "wam_days": 26.0},
+                    {"label": "CP WAM", "wam_days": 45.0},
+                ],
             },
             "maturity_ladder": ladder_onshore,
             "blotter": {
@@ -283,13 +353,21 @@ def build_default_sample() -> Dict[str, Any]:
                 "total_portfolio_usd": 2_408_920_000.0,
                 "book_yield_pct": 4.48,
                 "yield_windows": {
-                    "today": {"yield_pct": 4.48, "period_label": "Today · annualized", "preliminary_applicable": True},
-                    "mtd": {"yield_pct": 4.52, "period_label": "MTD (Dec 1–18) · annualized", "preliminary_applicable": False},
-                    "ytd": {"yield_pct": 4.86, "period_label": "YTD 2026 · annualized", "preliminary_applicable": False},
+                    "today": {"yield_pct": 4.48, "period_label": "Today · annualized", "preliminary_applicable": True, "benchmarks": _make_benchmarks(4.48, 0.0)},
+                    "mtd": {"yield_pct": 4.52, "period_label": "MTD (Dec 1–18) · annualized", "preliminary_applicable": False, "benchmarks": _make_benchmarks(4.52, 0.02)},
+                    "ytd": {"yield_pct": 4.86, "period_label": "YTD 2026 · annualized", "preliminary_applicable": False, "benchmarks": _make_benchmarks(4.86, 0.31)},
                 },
                 "benchmarks": _make_benchmarks(4.48),
+                "composition": [
+                    {"label": "LVNAVs", "usd": 1_931_920_000.0},
+                    {"label": "Term CP", "usd": 477_000_000.0},
+                ],
                 "wam_days": 47.3,
                 "wal_days": 65.0,
+                "wam_breakdown": [
+                    {"label": "Term CP WAM", "wam_days": 68.0},
+                    {"label": "LVNAV WAM", "wam_days": 38.0},
+                ],
             },
             "maturity_ladder": ladder_offshore,
             "blotter": {
@@ -369,8 +447,52 @@ def build_generic_keys_sample() -> Dict[str, Any]:
     return base
 
 
+def build_awaiting_source_sample() -> Dict[str, Any]:
+    """G5 synthetic sample with awaiting-source nulls (benchmarks, wal_days, budget)."""
+    base = json.loads(SAMPLE_PATH.read_text(encoding="utf-8"))
+    for s in ("combined", "onshore", "offshore"):
+        sc = base["scopes"][s]
+        kpis = sc["kpis"]
+        kpis["wal_days"] = None
+        kpis.pop("wam_breakdown", None)
+        kpis.pop("composition", None)
+        for bname in list(kpis["benchmarks"].keys()):
+            kpis["benchmarks"][bname] = {
+                "rate_pct": None,
+                "spread_bps": None,
+                "status": "awaiting_source",
+            }
+        yw = kpis.get("yield_windows") or {}
+        for wk in ("today", "mtd", "ytd"):
+            if isinstance(yw.get(wk), dict):
+                yw[wk].pop("benchmarks", None)
+        inc = sc["blotter"].get("income_today_vs_budget")
+        if isinstance(inc, dict):
+            inc["budget_usd"] = None
+            inc["annual_budget_usd"] = None
+            inc["variance_usd"] = None
+            inc["pct_of_budget"] = None
+            inc["mtd_budget_usd"] = None
+            inc["mtd_pct_of_budget"] = None
+        for bkt in sc.get("maturity_ladder", {}).get("buckets") or []:
+            bkt.pop("tier1_cp_usd", None)
+            bkt.pop("tier2_cp_usd", None)
+            bkt.pop("avg_yield_pct", None)
+        for lv in sc.get("lvnav_stability") or []:
+            lv.pop("history", None)
+        for rbk in sc.get("rate_sensitivity_100bp", {}).get("by_bucket") or []:
+            rbk.pop("impact_minus_100bp_usd", None)
+    errs = validate_payload(base)
+    if errs:
+        raise ValueError(f"Awaiting-source sample failed validation: {errs}")
+    AWAITING_SOURCE_SAMPLE_PATH.write_text(json.dumps(_json_safe(base), indent=2) + "\n", encoding="utf-8")
+    return base
+
+
 if __name__ == "__main__":
     p = build_default_sample()
     g = build_generic_keys_sample()
+    a = build_awaiting_source_sample()
     print(f"Wrote {SAMPLE_PATH.name} (Tier1 cap={p['compliance_rules']['tier1_cap_usd']:,.0f}, exceptions={len(p['scopes']['combined']['exceptions'])})")
     print(f"Wrote {GENERIC_SAMPLE_PATH.name} (generic flow keys={len(g['scopes']['combined']['waterfall']['flow_keys'])})")
+    print(f"Wrote {AWAITING_SOURCE_SAMPLE_PATH.name} (validate_payload={validate_payload(a)})")
