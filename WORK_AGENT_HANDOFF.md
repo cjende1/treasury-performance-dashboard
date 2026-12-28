@@ -8,7 +8,7 @@
 5. **Report back with SHA-256 verification output, `validate_payload()` output (`[]`), and side-by-side screenshots compared against `mockups/exec_dashboard_mockup.html`.**
 6. **DO NOT TOUCH** the existing Performance (Clearwater tie-out) page, the CP Tie-Out Bridge, or any other local Streamlit app upgrades.
 
-> **Executive Dashboard Landing Page — APPROVED (Dec 27, 2026):** Christian has reviewed and approved `mockups/exec_dashboard_mockup.html`. Its visual shell has been promoted **verbatim** into `executive_dashboard/executive_dashboard_template.html` (zero visual, CSS, chart, layout, or text differences — only the 3 non-visual injection hooks: `#cfFragmentHost` placeholder, `INJECTED_PAYLOAD` JSON hook, and hydration sync).
+> **Executive Dashboard Landing Page — APPROVED Visual Baseline (`44f151fa`, Dec 27, 2026) + A3 Data-Driven Wiring (`cac39895`, Dec 28, 2026):** Christian approved the visual design at `44f151fa` (`mockups/exec_dashboard_mockup.html`) and approved the A3 data-driven panel wiring merged on `main` at `cac39895b34e384bb124086e18175dd1ee3af3ed`. All 19 panels (P1–P19) in `executive_dashboard/executive_dashboard_template.html` now read strictly from `INJECTED_PAYLOAD` (`executive_dashboard/v1`) with zero visual, CSS, chart, or layout changes vs `44f151fa`, only the two approved G3 text updates (confirmed 5% Tier 2 cap wording; payload-driven annual budget text), P14 legacy cash-flow hiding, P17 fund look-through as-of footnote, and all 5 other templates byte-identical.
 
 ---
 
@@ -20,7 +20,7 @@
 | `bank_exposure/bank_exposure_template.html` | Approved module template | `4200b0f8f24d5b5b6e7874e1815f37c58e22ae057e12c699beae82dea6d2fa0d` |
 | `cashflow_table/cashflow_table_template.html` | Approved module template (investment exclusion + footnotes) | `62532c76d522ef1b9572cad996466df199e61b95fd1f874bd4e8ea58e3f0bccc` |
 | `market_policy/market_policy_template.html` | Approved Market & Policy standalone template | `34326f72e41dfc6adbd721cc24cf5c8aef1b4a3e7bea9a9bfb3412e7bdf112be` |
-| `executive_dashboard/executive_dashboard_template.html` | **APPROVED (Dec 27, 2026)** Landing page template | `d78d12d56eb74d0e1ddae26a132c60dbcaabb02938b0c5b89f418cb0cce44c3e` |
+| `executive_dashboard/executive_dashboard_template.html` | **APPROVED (Dec 28, 2026, A3 data-driven, `cac39895`; visual baseline `44f151fa`)** — raw & LF-normalized | `37bfc84807e4e0cbb4811abd9b1e796588d68335183dd948e5d11b010de62627` |
 | `mockups/exec_dashboard_mockup.html` | **APPROVED (Dec 27, 2026)** Visual reference mockup | `02353a62aa978b211a93579b39242e74a412f78dea4fbf177a0a2d9f0c2e29ba` |
 
 Verification command (Bash / Git Bash):

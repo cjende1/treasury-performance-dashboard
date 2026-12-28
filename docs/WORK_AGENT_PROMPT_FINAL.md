@@ -7,7 +7,7 @@
 You are integrating the newly approved **Merck Treasury Executive Dashboard** into our local Streamlit Cash Forecast Manager app. Follow every rule below **strictly and in order**. Losing approved visuals is my #1 concern — treat every approved HTML template as an immutable binary artifact.
 
 ### 1. Pull the Public Repo & Confirm `HEAD`
-1. Run `git pull origin main` in `cjende1/treasury-performance-dashboard` and confirm `git rev-parse HEAD` equals **the commit containing this file / HEAD after `git pull origin main`**.
+1. Run `git pull origin main` in `cjende1/treasury-performance-dashboard` and confirm `git rev-parse HEAD` is on `main` at or after the A3 data-driven panels commit **`cac39895b34e384bb124086e18175dd1ee3af3ed`** (this docs update commit is the latest `main` `HEAD`; approved visual baseline remains **`44f151fa`**).
 2. Before touching any code, read in full:
    - `FORECAST_DASHBOARD_BUILD_BRIEF.md` (Golden Rules, dynamic payload contract, synthetic-only public repo rule, Section 10 delivery checklist)
    - `WORK_AGENT_HANDOFF.md`
@@ -22,7 +22,7 @@ Verify every template and mockup against this exact SHA-256 manifest **before** 
 | `bank_exposure/bank_exposure_template.html` | `4200b0f8f24d5b5b6e7874e1815f37c58e22ae057e12c699beae82dea6d2fa0d` |
 | `cashflow_table/cashflow_table_template.html` | `62532c76d522ef1b9572cad996466df199e61b95fd1f874bd4e8ea58e3f0bccc` |
 | `market_policy/market_policy_template.html` | `34326f72e41dfc6adbd721cc24cf5c8aef1b4a3e7bea9a9bfb3412e7bdf112be` |
-| `executive_dashboard/executive_dashboard_template.html` | `d78d12d56eb74d0e1ddae26a132c60dbcaabb02938b0c5b89f418cb0cce44c3e` |
+| `executive_dashboard/executive_dashboard_template.html` | `37bfc84807e4e0cbb4811abd9b1e796588d68335183dd948e5d11b010de62627` *(raw & LF-normalized; A3 data-driven P1–P19 at `cac39895`, visuals identical to approved `44f151fa`, only G3 text updates; other 5 templates unchanged)* |
 | `mockups/exec_dashboard_mockup.html` | `02353a62aa978b211a93579b39242e74a412f78dea4fbf177a0a2d9f0c2e29ba` |
 
 ### 3. Strict Visual Preservation Rules
