@@ -1,0 +1,10 @@
+# Merck Global Treasury — Cash Forecast Manager dark theme
+# Copy to .streamlit/config.toml (do not overwrite custom server/auth settings if present)
+
+[theme]
+base = "dark"
+primaryColor = "#00857C"
+backgroundColor = "#060D1A"
+secondaryBackgroundColor = "#0C2340"
+textColor = "#F4F8FB"
+font = "sans serif"

@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>MERCK · Global Treasury — Command Center</title>
+<style>
+  :root {
+    --merck-teal: #00857C;
+    --merck-teal-dark: #005C55;
+    --merck-mint: #6ECEB2;
+    --merck-aqua: #73F0D4;
+    --merck-navy: #0C2340;
+    --merck-midnight: #051F42;
+    --merck-lime: #BFED33;
+    --merck-pastel-blue: #69B8F7;
+
+    --bg-base: #060D1A;
+    --border-hairline: rgba(110, 206, 178, 0.15);
+    --border-subtle: rgba(148, 163, 184, 0.10);
+    --border-teal: rgba(115, 240, 212, 0.45);
+
+    --text-primary: #F4F8FB;
+    --text-secondary: #A9BBD0;
+    --text-muted: #768AA3;
+    --text-faint: #4A5E78;
+
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Liberation Serif", serif;
+    --font-sans: "Invention", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+    --radius-sharp: 2px;
+    --radius-panel: 4px;
+    --nav-h: 58px;
+    --max-w: 1340px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #060D1A;
+    background-image:
+      radial-gradient(ellipse 76% 48% at 82% 0%, rgba(0, 133, 124, 0.22) 0%, transparent 56%),
+      radial-gradient(ellipse 52% 44% at 12% 10%, rgba(12, 35, 64, 0.72) 0%, transparent 62%),
+      linear-gradient(180deg, #060D1A 0%, #09162B 48%, #050B16 100%);
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Bounded hero backdrop stage — never allocates a huge full-document GPU canvas in iframes */
+  .hero-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 460px;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  /* Static dot-matrix + static fallback SVG globe for instant first paint before JS runs */
+  .hero-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.16;
+    background-image: radial-gradient(rgba(110, 206, 178, 0.26) 0.75px, transparent 0.75px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 70% 80% at 80% 40%, black 0%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 80% 40%, black 0%, transparent 72%);
+  }
+
+  .static-globe-fallback {
+    position: absolute;
+    right: 3%;
+    top: 12px;
+    width: 440px;
+    height: 440px;
+    opacity: 0.55;
+    transition: opacity 300ms ease;
+  }
+
+  .hero-backdrop.canvas-ready .static-globe-fallback {
+    opacity: 0;
+  }
+
+  #bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* ==================== TOP MEGA-MENU ==================== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--nav-h);
+    background: rgba(6, 13, 26, 0.94);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  @supports (backdrop-filter: blur(12px)) {
+    @media (min-width: 960px) {
+      .topbar {
+        background: rgba(6, 13, 26, 0.86);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+    }
+  }
+
+  .topbar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--merck-teal) 0%, var(--merck-mint) 55%, rgba(191, 237, 51, 0.65) 100%);
+  }
+
+  .topbar-inner {
+    max-width: var(--max-w);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 4px 0;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .logo-slot {
+    display: inline-flex;
+    align-items: center;
+    min-height: 20px;
+  }
+
+  .logo-slot img { height: 20px; width: auto; display: block; }
+  .logo-fallback { display: inline-flex; align-items: center; gap: 7px; }
+  .logo-accent-pip {
+    width: 3px;
+    height: 15px;
+    background: linear-gradient(180deg, var(--merck-aqua), var(--merck-teal));
+    border-radius: 1px;
+  }
+
+  .brand-mark {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: 0.24em;
+    color: var(--text-primary);
+    text-transform: uppercase;
+  }
+
+  .brand-sep { width: 1px; height: 15px; background: rgba(110, 206, 178, 0.35); }
+
+  .brand-sub {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    transition: color 180ms ease;
+  }
+
+  .brand-btn:hover .brand-sub { color: var(--merck-aqua); }
+
+  /* Nav Groups */
+  .nav-groups {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 100%;
+  }
+
+  .nav-group {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-trigger {
+    position: relative;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 0 13px;
+    height: 100%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    transition: color 180ms ease;
+  }
+
+  .nav-trigger::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 12px;
+    width: 0;
+    height: 2px;
+    background: var(--merck-aqua);
+    transition: width 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-trigger:hover,
+  .nav-group.open .nav-trigger,
+  .nav-trigger.active { color: var(--text-primary); }
+
+  .nav-trigger:hover::after,
+  .nav-group.open .nav-trigger::after,
+  .nav-trigger.active::after { width: calc(100% - 24px); }
+
+  .nav-trigger.active::after {
+    background: linear-gradient(90deg, var(--merck-teal), var(--merck-aqua));
+  }
+
+  .nav-chevron {
+    width: 10px;
+    height: 10px;
+    opacity: 0.55;
+    transition: transform 200ms ease, opacity 200ms ease;
+  }
+
+  .nav-group:hover .nav-chevron,
+  .nav-group.open .nav-chevron { transform: rotate(180deg); opacity: 0.95; }
+
+  .mega-dropdown {
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    min-width: 315px;
+    max-width: min(435px, 92vw);
+    padding: 12px;
+    background: #081324;
+    border: 1px solid rgba(110, 206, 178, 0.24);
+    border-top: 2px solid var(--merck-teal);
+    border-radius: var(--radius-panel);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1), visibility 160ms;
+  }
+
+  .mega-dropdown.wide { min-width: 410px; }
+
+  .nav-group:hover .mega-dropdown,
+  .nav-group.open .mega-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .mega-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--merck-aqua);
+    padding: 4px 10px 8px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 6px;
+  }
+
+  .mega-item {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    border-left: 2px solid transparent;
+    border-radius: var(--radius-sharp);
+    padding: 8px 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: background 150ms ease, border-color 150ms ease;
+  }
+
+  .mega-item:hover { background: rgba(0, 133, 124, 0.15); border-left-color: var(--merck-aqua); }
+  .mega-item.current { background: rgba(0, 133, 124, 0.18); border-left-color: var(--merck-lime); }
+  .mega-item-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  .mega-item-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.38; }
+  .mega-item:hover .mega-item-desc { color: var(--text-secondary); }
+
+  /* Right Utility Cluster + Subtle Fullscreen Control */
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .cmdk-btn, .fs-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: var(--radius-sharp);
+    background: rgba(12, 35, 64, 0.82);
+    border: 1px solid var(--border-hairline);
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+  }
+
+  .cmdk-btn:hover, .fs-btn:hover {
+    border-color: var(--merck-teal);
+    color: var(--text-primary);
+    background: rgba(0, 133, 124, 0.18);
+  }
+
+  .fs-btn { padding: 5px 8px; }
+  .fs-btn.active { border-color: var(--merck-aqua); color: var(--merck-aqua); }
+
+  .kbd {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(110, 206, 178, 0.22);
+    color: var(--text-secondary);
+  }
+
+  .asof-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sharp);
+    background: rgba(0, 133, 124, 0.20);
+    border: 1px solid rgba(115, 240, 212, 0.32);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--merck-aqua);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--merck-lime);
+    box-shadow: 0 0 6px rgba(191, 237, 51, 0.70);
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    background: rgba(12, 35, 64, 0.85);
+    border: 1px solid var(--border-hairline);
+    color: var(--text-primary);
+    border-radius: var(--radius-sharp);
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .mobile-drawer {
+    display: none;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(6, 13, 26, 0.98);
+    z-index: 95;
+    overflow-y: auto;
+    padding: 18px;
+  }
+
+  .mobile-drawer.open { display: block; }
+  .mobile-group { margin-bottom: 18px; }
+  .mobile-group-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--merck-aqua);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .fs-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 250;
+    padding: 9px 14px;
+    border-radius: var(--radius-sharp);
+    background: #08182E;
+    border: 1px solid var(--merck-teal);
+    color: var(--text-primary);
+    font-size: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    display: none;
+  }
+  .fs-toast.show { display: block; animation: fadeIn 180ms ease; }
+
+  /* ==================== MAIN SHELL ==================== */
+  main {
+    position: relative;
+    z-index: 2;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px 48px;
+  }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 200ms ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== HERO ==================== */
+  .hero {
+    padding: 34px 0 24px;
+    max-width: 780px;
+    position: relative;
+  }
+
+  .hero-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .hero-logo-slot {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 12px;
+    border-right: 1px solid rgba(110, 206, 178, 0.28);
+  }
+
+  .hero-logo-slot img { height: 18px; width: auto; display: block; }
+
+  .hero-logo-text {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .hero-eyebrow {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--merck-aqua);
+  }
+
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(30px, 3.8vw, 50px);
+    line-height: 1.07;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+  }
+
+  .hero h1 em { font-style: italic; color: #DCEDF2; }
+
+  .hero-subtitle {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 610px;
+    font-weight: 300;
+  }
+
+  .hero-meta-bar {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .hero-meta-item { display: inline-flex; align-items: center; gap: 7px; }
+  .hero-meta-item strong { color: var(--text-secondary); font-weight: 600; }
+  .meta-divider { width: 3px; height: 3px; border-radius: 50%; background: var(--text-faint); }
+
+  /* ==================== SECTION HEAD ==================== */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 13px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+    color: var(--merck-mint);
+  }
+
+  .section-hint { font-size: 11.5px; color: var(--text-muted); }
+
+  /* ==================== ARCHITECTURAL PANELS (GPU-LIGHT, ZERO CARD BLUR) ==================== */
+  .portal-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .tile {
+    position: relative;
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 160px;
+    padding: 20px 22px 18px;
+    border-radius: var(--radius-panel);
+    background: linear-gradient(180deg, #0D203B 0%, #081529 100%);
+    border: 1px solid var(--border-hairline);
+    box-shadow: 0 1px 0 rgba(115, 240, 212, 0.05) inset, 0 10px 26px rgba(0, 0, 0, 0.34);
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+      transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 240ms ease,
+      box-shadow 240ms ease,
+      background 240ms ease;
+  }
+
+  .tile::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--merck-teal) 0%, var(--merck-aqua) 75%, var(--merck-lime) 100%);
+    transition: width 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tile:hover, .tile.is-hovered {
+    transform: translateY(-3px);
+    border-color: var(--border-teal);
+    background: linear-gradient(180deg, #102849 0%, #09182F 100%);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48), 0 0 24px rgba(0, 133, 124, 0.18);
+  }
+
+  .tile:hover::after, .tile.is-hovered::after { width: 100%; }
+
+  .tile.featured {
+    grid-column: span 8;
+    min-height: 200px;
+    padding: 25px 28px 22px;
+    background:
+      radial-gradient(ellipse 68% 95% at 94% 16%, rgba(0, 133, 124, 0.32) 0%, transparent 62%),
+      linear-gradient(135deg, #0D2543 0%, #061C3B 100%);
+    border-color: rgba(110, 206, 178, 0.32);
+    border-left: 3px solid var(--merck-teal);
+  }
+
+  .tile.featured:hover, .tile.featured.is-hovered { border-left-color: var(--merck-aqua); }
+  .tile.span-4 { grid-column: span 4; }
+  .tile.span-3 { grid-column: span 3; min-height: 156px; }
+
+  .featured-motif {
+    position: absolute;
+    right: 22px;
+    bottom: 12px;
+    width: 248px;
+    height: 132px;
+    opacity: 0.62;
+    pointer-events: none;
+    transition: opacity 260ms ease, transform 300ms ease;
+  }
+
+  .tile.featured:hover .featured-motif,
+  .tile.featured.is-hovered .featured-motif { opacity: 0.90; transform: translateY(-2px); }
+
+  .tile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 13px;
+  }
+
+  .tile-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sharp);
+    background: rgba(0, 133, 124, 0.16);
+    border: 1px solid rgba(110, 206, 178, 0.28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--merck-aqua);
+    flex-shrink: 0;
+  }
+
+  .tile:hover .tile-icon, .tile.is-hovered .tile-icon {
+    background: rgba(0, 133, 124, 0.30);
+    border-color: var(--merck-aqua);
+  }
+
+  .tile-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .tile.featured .tile-tag { color: var(--merck-lime); }
+  .tile-body { position: relative; z-index: 1; max-width: 96%; }
+  .tile.featured .tile-body { max-width: 58%; }
+
+  .tile-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .tile.featured .tile-title { font-size: 26px; margin-bottom: 8px; }
+  .tile-desc { font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+  .tile.featured .tile-desc { font-size: 13.5px; line-height: 1.56; }
+
+  .tile-footer {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  .tile-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--merck-aqua);
+    font-weight: 600;
+    opacity: 0.88;
+  }
+
+  .tile-arrow { display: inline-block; transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .tile:hover .tile-cta, .tile.is-hovered .tile-cta { opacity: 1; color: #FFFFFF; }
+  .tile:hover .tile-arrow, .tile.is-hovered .tile-arrow { transform: translateX(4px); color: var(--merck-lime); }
+
+  /* ==================== INNER PAGE STATE ==================== */
+  .inner-header-band {
+    margin: 20px 0 16px;
+    padding: 18px 24px;
+    border-radius: var(--radius-panel);
+    background: linear-gradient(180deg, #0D223F 0%, #081529 100%);
+    border: 1px solid var(--border-hairline);
+    border-left: 3px solid var(--merck-teal);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-muted); margin-bottom: 5px; }
+  .breadcrumb button { background: none; border: none; color: var(--merck-aqua); font-size: 11.5px; font-weight: 500; cursor: pointer; padding: 0; }
+  .breadcrumb button:hover { text-decoration: underline; }
+  .inner-title { font-family: var(--font-serif); font-size: 26px; font-weight: 400; color: var(--text-primary); line-height: 1.15; }
+  .inner-subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
+  .inner-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  .seg-control { display: inline-flex; padding: 3px; border-radius: var(--radius-sharp); background: #050B16; border: 1px solid var(--border-hairline); }
+  .seg-btn { background: none; border: none; color: var(--text-muted); font-size: 11.5px; font-weight: 500; padding: 5px 12px; border-radius: 2px; cursor: pointer; transition: background 150ms ease, color 150ms ease; }
+  .seg-btn.active { background: var(--merck-teal); color: #FFFFFF; }
+
+  .dark-action-btn {
+    background: #0D223F;
+    border: 1px solid var(--border-hairline);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: var(--radius-sharp);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dark-action-btn:hover { border-color: var(--merck-aqua); background: rgba(0, 133, 124, 0.22); color: var(--text-primary); }
+
+  .dashboard-mount {
+    min-height: 460px;
+    border-radius: var(--radius-panel);
+    background-color: #071222;
+    background-image: radial-gradient(ellipse 60% 45% at 50% 0%, rgba(0, 133, 124, 0.11) 0%, transparent 65%);
+    border: 1px dashed rgba(110, 206, 178, 0.26);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 44px 24px;
+    gap: 13px;
+  }
+
+  .mount-badge { font-family: var(--font-mono); font-size: 11px; color: var(--merck-aqua); background: rgba(0, 133, 124, 0.14); border: 1px solid rgba(115, 240, 212, 0.30); padding: 5px 12px; border-radius: var(--radius-sharp); }
+  .mount-heading { font-family: var(--font-serif); font-size: 24px; font-weight: 400; color: var(--text-primary); }
+  .mount-copy { max-width: 540px; font-size: 13px; line-height: 1.65; color: var(--text-secondary); }
+  .mount-meta { margin-top: 6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+  .mount-chip { padding: 4px 10px; border-radius: var(--radius-sharp); background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border-subtle); }
+
+  /* ==================== COLLAPSIBLE STREAMLIT NOTE ==================== */
+  .streamlit-note { margin-top: 24px; border-radius: var(--radius-panel); border: 1px solid var(--border-hairline); background: #081529; overflow: hidden; }
+  .streamlit-note summary { list-style: none; padding: 13px 20px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 500; color: var(--text-secondary); user-select: none; }
+  .streamlit-note summary::-webkit-details-marker { display: none; }
+  .streamlit-note summary:hover { color: var(--text-primary); background: rgba(0, 133, 124, 0.08); }
+  .streamlit-note-body { padding: 16px 20px 20px; border-top: 1px solid var(--border-subtle); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .map-card { padding: 14px 16px; border-radius: var(--radius-sharp); background: #050C18; border: 1px solid var(--border-subtle); border-left: 2px solid var(--merck-teal); }
+  .map-card h4 { font-size: 12px; font-weight: 700; color: var(--merck-aqua); margin-bottom: 6px; }
+  .map-card p { font-size: 12px; line-height: 1.55; color: var(--text-secondary); }
+  .map-card code { font-family: var(--font-mono); font-size: 11px; color: #DCEDF2; background: rgba(255, 255, 255, 0.06); padding: 1px 5px; border-radius: 2px; }
+
+  /* ==================== COMMAND PALETTE ==================== */
+  .palette-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(3, 8, 16, 0.80);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 9vh 16px 24px;
+  }
+  .palette-backdrop.open { display: flex; animation: fadeIn 140ms ease; }
+  .palette {
+    width: 100%;
+    max-width: 580px;
+    border-radius: var(--radius-panel);
+    background: #081426;
+    border: 1px solid rgba(110, 206, 178, 0.28);
+    border-top: 2px solid var(--merck-teal);
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.78);
+    overflow: hidden;
+  }
+  .palette-input-row { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); }
+  .palette-input { flex: 1; background: none; border: none; outline: none; color: var(--text-primary); font-family: var(--font-sans); font-size: 14px; }
+  .palette-input::placeholder { color: var(--text-muted); }
+  .palette-list { max-height: min(340px, 55vh); overflow-y: auto; padding: 8px; }
+  .palette-item { width: 100%; text-align: left; background: none; border: none; border-left: 2px solid transparent; border-radius: var(--radius-sharp); padding: 9px 12px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .palette-item.selected, .palette-item:hover { background: rgba(0, 133, 124, 0.18); border-left-color: var(--merck-lime); }
+  .palette-item-left { min-width: 0; }
+  .palette-item-name { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+  .palette-item-desc { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .palette-group-pill { font-size: 9.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--merck-aqua); background: rgba(0, 133, 124, 0.16); border: 1px solid rgba(115, 240, 212, 0.24); padding: 3px 8px; border-radius: var(--radius-sharp); flex-shrink: 0; }
+  .palette-footer { padding: 9px 16px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+
+  /* ==================== COMPACT / PHONE LANDSCAPE (844x390, 932x430) ==================== */
+  @media (max-width: 1140px) {
+    .asof-meta { display: none; }
+    .cmdk-label { display: none; }
+    .nav-trigger { padding: 0 9px; font-size: 11.5px; }
+    .brand-sub { font-size: 12.5px; }
+    .brand-mark { font-size: 12.5px; letter-spacing: 0.20em; }
+  }
+
+  /* Phone Landscape: keep desktop-like top mega-menu & scaled-down 12-col grid */
+  @media (max-width: 980px) and (min-width: 720px) {
+    :root { --nav-h: 48px; }
+    .topbar-inner { padding: 0 14px; gap: 8px; }
+    .brand-sub { display: none; }
+    .brand-sep { display: none; }
+    .status-pill { padding: 3px 7px; font-size: 10px; }
+    .nav-trigger { padding: 0 7px; font-size: 11px; }
+    .mega-dropdown { min-width: 270px; padding: 9px; }
+    .mega-dropdown.wide { min-width: 310px; }
+    main { padding: 0 16px 32px; }
+    .hero { padding: 16px 0 14px; max-width: 620px; }
+    .hero-brand-row { margin-bottom: 6px; }
+    .hero h1 { font-size: 28px; margin-bottom: 6px; }
+    .hero-subtitle { font-size: 12.5px; line-height: 1.48; }
+    .hero-meta-bar { margin-top: 10px; padding-top: 10px; font-size: 11px; gap: 6px 14px; }
+    .portal-grid { gap: 10px; }
+    .tile { min-height: 126px; padding: 13px 14px 12px; }
+    .tile.featured { grid-column: span 8; min-height: 150px; padding: 16px 18px 14px; }
+    .tile.span-4 { grid-column: span 4; }
+    .tile.span-3 { grid-column: span 3; min-height: 124px; }
+    .tile-top { margin-bottom: 8px; }
+    .tile-icon { width: 28px; height: 28px; }
+    .tile-title { font-size: 15.5px; margin-bottom: 4px; }
+    .tile.featured .tile-title { font-size: 20px; }
+    .tile-desc { font-size: 11px; line-height: 1.4; }
+    .tile.featured .tile-desc { font-size: 11.5px; }
+    .tile-footer { margin-top: 10px; font-size: 10.5px; }
+    .featured-motif { width: 170px; height: 92px; right: 12px; bottom: 8px; opacity: 0.45; }
+    .inner-header-band { margin: 12px 0; padding: 12px 16px; }
+    .inner-title { font-size: 20px; }
+    .dashboard-mount { min-height: 240px; padding: 24px 16px; }
+  }
+
+  /* Portrait Phone (< 720px) */
+  @media (max-width: 719px) {
+    .nav-groups, .status-pill { display: none; }
+    .mobile-menu-btn { display: inline-flex; }
+    .topbar-inner { padding: 0 16px; }
+    main { padding: 0 16px 40px; }
+    .hero { padding: 24px 0 18px; }
+    .tile.featured, .tile.span-4, .tile.span-3 { grid-column: span 12; }
+    .tile.featured .tile-body { max-width: 100%; }
+    .featured-motif { opacity: 0.22; width: 160px; height: 90px; }
+    .streamlit-note-body { grid-template-columns: 1fr; }
+    .meta-divider { display: none; }
+    .hero-meta-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .section-hint { display: none; }
+    .hero-brand-row { flex-direction: column; align-items: flex-start; gap: 5px; }
+    .hero-logo-slot { border-right: none; padding-right: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero-backdrop" id="hero-backdrop" aria-hidden="true">
+  <!-- Instant first-paint static SVG globe fallback -->
+  <svg class="static-globe-fallback" viewBox="0 0 400 400" fill="none">
+    <circle cx="200" cy="200" r="165" stroke="rgba(110,206,178,0.12)" stroke-width="0.8"/>
+    <circle cx="200" cy="200" r="144" stroke="rgba(115,240,212,0.24)" stroke-width="1"/>
+    <ellipse cx="200" cy="200" rx="144" ry="32" stroke="rgba(115,240,212,0.22)" stroke-width="1"/>
+    <ellipse cx="200" cy="146" rx="133" ry="26" stroke="rgba(105,184,247,0.10)" stroke-width="0.8"/>
+    <ellipse cx="200" cy="254" rx="133" ry="26" stroke="rgba(105,184,247,0.10)" stroke-width="0.8"/>
+    <ellipse cx="200" cy="200" rx="76" ry="144" stroke="rgba(0,133,124,0.18)" stroke-width="0.8"/>
+    <ellipse cx="200" cy="200" rx="28" ry="144" stroke="rgba(0,133,124,0.18)" stroke-width="0.8"/>
+  </svg>
+  <canvas id="bg-canvas"></canvas>
+</div>
+
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <button class="brand-btn" id="brand-home" type="button" aria-label="Return to Treasury Command Center">
+      <span class="logo-slot" data-logo-slot="topbar" title="Local drop-in slot: assets/merck_logo.svg">
+        <img src="assets/merck_logo.svg" alt="Merck" style="display:none" onload="this.style.display='block';this.nextElementSibling.style.display='none';" onerror="this.remove();" />
+        <span class="logo-fallback">
+          <span class="logo-accent-pip" aria-hidden="true"></span>
+          <span class="brand-mark">MERCK</span>
+        </span>
+      </span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-sub">Global Treasury</span>
+    </button>
+
+    <nav class="nav-groups" id="desktop-nav" aria-label="Primary navigation"></nav>
+
+    <div class="topbar-right">
+      <button class="cmdk-btn" id="open-palette" type="button" aria-label="Open command palette">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="cmdk-label">Jump to</span>
+        <span class="kbd">Ctrl K</span>
+      </button>
+      <span class="asof-meta">Dec 28, 2026</span>
+      <span class="status-pill"><span class="status-dot"></span>Live · Official</span>
+      <button class="fs-btn" id="fs-toggle" type="button" aria-label="Toggle full screen" title="Full screen">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+      </button>
+      <button class="mobile-menu-btn" id="mobile-toggle" type="button" aria-label="Toggle navigation menu">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation"></div>
+<div class="fs-toast" id="fs-toast" role="status" aria-live="polite"></div>
+
+<main>
+  <section class="view active" id="view-home" aria-label="Treasury Command Center">
+    <div class="hero">
+      <div class="hero-brand-row">
+        <span class="hero-logo-slot" data-logo-slot="hero" title="Local drop-in slot: assets/merck_logo.svg">
+          <img src="assets/merck_logo.svg" alt="Merck" style="display:none" onload="this.style.display='block';this.nextElementSibling.style.display='none';" onerror="this.remove();" />
+          <span class="hero-logo-text">MERCK</span>
+        </span>
+        <span class="hero-eyebrow">Cash Forecast Manager · Institutional Portal</span>
+      </div>
+      <h1>Treasury <em>Command Center</em></h1>
+      <p class="hero-subtitle">
+        A unified workspace for global liquidity oversight, monthly cash flow forecasting,
+        portfolio performance, trading execution, and counterparty risk.
+      </p>
+      <div class="hero-meta-bar">
+        <span class="hero-meta-item"><strong>As of</strong> Monday, December 28, 2026</span>
+        <span class="meta-divider" aria-hidden="true"></span>
+        <span class="hero-meta-item"><span class="status-dot" style="width:5px;height:5px;"></span><strong>Live · Official</strong></span>
+        <span class="meta-divider" aria-hidden="true"></span>
+        <span class="hero-meta-item"><strong>Scope</strong> Consolidated · Onshore · Offshore (4ZTI)</span>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <span class="section-label">Workspaces &amp; Modules</span>
+      <span class="section-hint">Select a workspace or press <span class="kbd">Ctrl K</span></span>
+    </div>
+
+    <div class="portal-grid" id="portal-grid"></div>
+
+    <details class="streamlit-note">
+      <summary>
+        <span>How this maps to Streamlit (Cash Forecast Manager shell &amp; local logo slot)</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="streamlit-note-body">
+        <div class="map-card">
+          <h4>1. Dark Theme Foundation</h4>
+          <p>Set <code>.streamlit/config.toml</code> with <code>base = "dark"</code>, <code>backgroundColor = "#060D1A"</code>, <code>secondaryBackgroundColor = "#0C2340"</code>, and <code>primaryColor = "#00857C"</code> so no white canvas flashes above dark dashboards.</p>
+        </div>
+        <div class="map-card">
+          <h4>2. Hide Default Chrome &amp; Drop-In Logo</h4>
+          <p>Hide <code>header[data-testid="stHeader"]</code>, <code>[data-testid="stToolbar"]</code>, and <code>[data-testid="stSidebar"]</code> via CSS. Place the official SVG at <code>assets/merck_logo.svg</code> locally on the work computer; both top-bar and hero slots load it automatically and fall back to the text wordmark when absent.</p>
+        </div>
+        <div class="map-card">
+          <h4>3. Custom Top Navigation</h4>
+          <p>Register pages with <code>st.navigation(pages, position="hidden")</code> and render this top mega-menu + <code>Ctrl+K</code> palette via <code>st.components.v1.html</code> routing through <code>st.query_params</code> or <code>st.switch_page</code>.</p>
+        </div>
+        <div class="map-card">
+          <h4>4. Approved Templates Unchanged</h4>
+          <p>Every approved HTML dashboard template (<code>executive_dashboard_template.html</code>, <code>forecast_dashboard_template.html</code>, Performance Analytics) remains byte-identical and <code>SHA-256</code> verified — only the surrounding shell changes.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="view" id="view-inner" aria-label="Workspace view">
+    <div class="inner-header-band">
+      <div>
+        <div class="breadcrumb">
+          <button type="button" id="crumb-home">Command Center</button>
+          <span>/</span>
+          <span id="crumb-group">Overview</span>
+          <span>/</span>
+          <span id="crumb-page" style="color: var(--text-primary);">Executive Dashboard</span>
+        </div>
+        <h2 class="inner-title" id="inner-title">Executive Dashboard</h2>
+        <p class="inner-subtitle" id="inner-subtitle">Consolidated daily liquidity, compliance limits, and maturity ladder.</p>
+      </div>
+      <div class="inner-controls">
+        <div class="seg-control" role="group" aria-label="Entity scope">
+          <button class="seg-btn active" type="button" data-entity="Consolidated">Consolidated</button>
+          <button class="seg-btn" type="button" data-entity="Onshore">Onshore</button>
+          <button class="seg-btn" type="button" data-entity="Offshore (4ZTI)">Offshore (4ZTI)</button>
+        </div>
+        <button class="dark-action-btn" id="back-home" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          Command Center
+        </button>
+      </div>
+    </div>
+
+    <div class="dashboard-mount">
+      <span class="mount-badge">SHA-256 Verified · Dark Shell Active · Zero White Header Strip</span>
+      <h3 class="mount-heading">Approved dashboard renders here unchanged</h3>
+      <p class="mount-copy" id="mount-copy">
+        The approved dark-navy ECharts dashboard mounts directly below the unified top bar and dark header band,
+        preserving 100% of approved visuals, typography, and chart interactions.
+      </p>
+      <div class="mount-meta">
+        <span class="mount-chip" id="mount-route">Route: /executive-dashboard</span>
+        <span class="mount-chip" id="mount-entity">Scope: Consolidated</span>
+        <span class="mount-chip">Status: Live · Official</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="palette-backdrop" id="palette-backdrop" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="palette">
+    <div class="palette-input-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#73F0D4" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Search workspaces, forecasts, analytics, risk..." autocomplete="off" />
+      <span class="kbd">Esc</span>
+    </div>
+    <div class="palette-list" id="palette-list"></div>
+    <div class="palette-footer">
+      <span>MERCK · Global Treasury Navigation</span>
+      <span>↑↓ Navigate · ↵ Open · Esc Close</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const NAV_GROUPS = [
+    {
+      id: "overview",
+      label: "Overview",
+      items: [
+        { id: "command-center", title: "Command Center", desc: "Global Treasury front door and workspace directory.", isHome: true },
+        { id: "executive-dashboard", title: "Executive Dashboard", desc: "Consolidated liquidity, compliance posture, maturity ladder, and market strip." },
+        { id: "project-overview", title: "Project Overview", desc: "Architecture notes, data lineage, and governance documentation." }
+      ]
+    },
+    {
+      id: "forecast",
+      label: "Forecast",
+      wide: true,
+      items: [
+        { id: "run-forecast", title: "Run Forecast", desc: "Load source workbook snapshots and execute monthly cash forecast cycles." },
+        { id: "results", title: "Results", desc: "Interactive dark-mode monthly cash flow forecast and two-stage waterfall." },
+        { id: "reconciliation", title: "Reconciliation", desc: "Tie-out checks across Onshore, Offshore (4ZTI), and Consolidated books." },
+        { id: "reports", title: "Reports", desc: "Print-ready executive packages and board-formatted PDF exports." },
+        { id: "week-ahead", title: "The Week Ahead", desc: "Rolling past-week actuals and upcoming five-day operational cash flows." }
+      ]
+    },
+    {
+      id: "analytics",
+      label: "Analytics",
+      wide: true,
+      items: [
+        { id: "variance-analysis", title: "Variance Analysis", desc: "Driver decomposition across actuals, forecast, and budget baselines." },
+        { id: "forecast-vs-prior", title: "Forecast vs Prior", desc: "Cycle-over-cycle movement with closed-month restatement isolation." },
+        { id: "forecast-revisions", title: "Forecast Revisions", desc: "Audit trail of line-item updates and version comparisons." },
+        { id: "ic-funding", title: "I/C Funding", desc: "Intercompany funding flows between Onshore and Offshore (4ZTI) pools." }
+      ]
+    },
+    {
+      id: "performance",
+      label: "Performance",
+      items: [
+        { id: "performance", title: "Performance", desc: "Clearwater tie-out and official accounting yield reconciliation." },
+        { id: "performance-analytics", title: "Performance Analytics", desc: "Portfolio yield attribution, benchmark spreads, and income vs budget." }
+      ]
+    },
+    {
+      id: "trading",
+      label: "Trading",
+      items: [
+        { id: "trading", title: "Trading", desc: "Commercial paper ladder, daily blotter sync, and execution analytics." }
+      ]
+    },
+    {
+      id: "risk",
+      label: "Risk",
+      items: [
+        { id: "exposure-compliance", title: "Exposure + Compliance", desc: "Unsecured bank exposure, LVNAV look-through, Tier 1/Tier 2 policy limits." }
+      ]
+    }
+  ];
+
+  const ALL_PAGES = NAV_GROUPS.flatMap(g => g.items.map(it => ({ ...it, groupId: g.id, groupLabel: g.label })));
+
+  const TILES = [
+    { pageId: "executive-dashboard", title: "Executive Dashboard", tag: "Flagship Workspace", desc: "Unified daily liquidity posture across Onshore and Offshore (4ZTI), policy limits, maturity ladder, and market context.", span: "featured", icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="5"/><rect x="13" y="10" width="8" height="11"/><rect x="3" y="13" width="8" height="8"/></svg>' },
+    { pageId: "results", title: "Cash Forecast", tag: "Forecast", desc: "Monthly cash flow projections, two-stage waterfall, and entity drill-downs.", span: "span-4", icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17l6-6 4 4 8-9"/><path d="M17 6h4v4"/></svg>' },
+    { pageId: "week-ahead", title: "The Week Ahead", tag: "Short-Term Liquidity", desc: "Past-week actual settlements and upcoming five-day operational cash calendar.", span: "span-4", icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>' },
+    { pageId: "performance-analytics", title: "Performance Analytics", tag: "Performance", desc: "Yield attribution, benchmark spreads, and portfolio income tracking.", span: "span-4", icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V12M10 20V8M16 20V14M22 20V4"/></svg>' },
+    { pageId: "trading", title: "Trading", tag: "Markets & Execution", desc: "Commercial paper maturity ladder, blotter ingestion, and execution review.", span: "span-4", icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H9M17 7v8"/><path d="M4 20h16"/></svg>' },
+    { pageId: "exposure-compliance", title: "Exposure & Compliance", tag: "Risk", desc: "Direct and LVNAV look-through bank exposure against policy caps.", span: "span-3", icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>' },
+    { pageId: "variance-analysis", title: "Variance & Revisions", tag: "Analytics", desc: "Cycle-over-cycle drivers, prior-forecast comparisons, and version audit.", span: "span-3", icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M12 4v16"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg>' },
+    { pageId: "ic-funding", title: "I/C Funding", tag: "Capital Mobility", desc: "Intercompany liquidity transfers between Onshore and Offshore (4ZTI).", span: "span-3", icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9h14l-3-3M20 15H6l3 3"/></svg>' },
+    { pageId: "reports", title: "Reports", tag: "Distribution", desc: "Print-ready light-theme briefs and executive treasury packages.", span: "span-3", icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h9l5 5v13H6z"/><path d="M15 3v5h5M9 13h6M9 17h6"/></svg>' }
+  ];
+
+  let currentPageId = "command-center";
+  let currentEntity = "Consolidated";
+  let openMenuId = null;
+
+  function renderDesktopNav(forceOpenGroup) {
+    if (forceOpenGroup !== undefined) openMenuId = forceOpenGroup;
+    const nav = document.getElementById("desktop-nav");
+    nav.innerHTML = NAV_GROUPS.map(g => {
+      const groupActive = g.items.some(it => it.id === currentPageId);
+      const isForced = openMenuId === g.id;
+      return `
+        <div class="nav-group ${isForced ? 'open' : ''}" data-group="${g.id}">
+          <button class="nav-trigger ${groupActive ? 'active' : ''}" type="button" data-group-btn="${g.id}" aria-expanded="${isForced}">
+            ${g.label}
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="mega-dropdown ${g.wide ? 'wide' : ''}">
+            <div class="mega-eyebrow">${g.label}</div>
+            ${g.items.map(it => `
+              <button class="mega-item ${it.id === currentPageId ? 'current' : ''}" type="button" data-nav="${it.id}">
+                <div>
+                  <div class="mega-item-title">${it.title}</div>
+                  <div class="mega-item-desc">${it.desc}</div>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    // Touch-friendly tap toggle on phone landscape + click-to-navigate
+    nav.querySelectorAll("[data-group-btn]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const gid = btn.getAttribute("data-group-btn");
+        renderDesktopNav(openMenuId === gid ? null : gid);
+      });
+    });
+
+    nav.querySelectorAll("[data-nav]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openMenuId = null;
+        navigateTo(btn.getAttribute("data-nav"));
+      });
+    });
+  }
+
+  document.addEventListener("click", () => {
+    if (openMenuId) renderDesktopNav(null);
+  });
+
+  function renderMobileDrawer() {
+    const drawer = document.getElementById("mobile-drawer");
+    drawer.innerHTML = NAV_GROUPS.map(g => `
+      <div class="mobile-group">
+        <div class="mobile-group-title">${g.label}</div>
+        ${g.items.map(it => `
+          <button class="mega-item ${it.id === currentPageId ? 'current' : ''}" type="button" data-nav="${it.id}">
+            <div>
+              <div class="mega-item-title">${it.title}</div>
+              <div class="mega-item-desc">${it.desc}</div>
+            </div>
+          </button>
+        `).join("")}
+      </div>
+    `).join("");
+
+    drawer.querySelectorAll("[data-nav]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        drawer.classList.remove("open");
+        navigateTo(btn.getAttribute("data-nav"));
+      });
+    });
+  }
+
+  function renderTiles() {
+    const grid = document.getElementById("portal-grid");
+    grid.innerHTML = TILES.map(t => `
+      <button class="tile ${t.span}" type="button" data-tile="${t.pageId}" data-nav="${t.pageId}">
+        ${t.span === "featured" ? `
+          <svg class="featured-motif" viewBox="0 0 256 136" fill="none" aria-hidden="true">
+            <circle cx="192" cy="68" r="46" stroke="rgba(110,206,178,0.14)" stroke-width="0.9" stroke-dasharray="2 4"/>
+            <circle cx="192" cy="68" r="24" stroke="rgba(0,133,124,0.34)" stroke-width="1"/>
+            <path d="M12 114 C 66 108, 102 60, 154 56 C 192 53, 214 28, 244 18" stroke="url(#merckTealGrad)" stroke-width="1.45"/>
+            <path d="M12 124 C 76 118, 118 86, 170 80 C 204 76, 222 56, 244 48" stroke="rgba(105,184,247,0.22)" stroke-width="0.9"/>
+            <line x1="154" y1="56" x2="154" y2="126" stroke="rgba(115,240,212,0.18)" stroke-dasharray="2 3"/>
+            <circle cx="154" cy="56" r="3.2" fill="#73F0D4"/>
+            <circle cx="154" cy="56" r="9" stroke="rgba(115,240,212,0.34)" stroke-width="1"/>
+            <circle cx="244" cy="18" r="2.4" fill="#BFED33"/>
+            <defs>
+              <linearGradient id="merckTealGrad" x1="12" y1="114" x2="244" y2="18" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00857C" stop-opacity="0.28"/>
+                <stop offset="0.62" stop-color="#73F0D4"/>
+                <stop offset="1" stop-color="#BFED33"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        ` : ""}
+        <div class="tile-top">
+          <span class="tile-icon">${t.icon}</span>
+          <span class="tile-tag">${t.tag}</span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">${t.title}</div>
+          <div class="tile-desc">${t.desc}</div>
+        </div>
+        <div class="tile-footer">
+          <span>${t.span === "featured" ? "Primary Daily View" : "Open Workspace"}</span>
+          <span class="tile-cta">Enter <span class="tile-arrow">→</span></span>
+        </div>
+      </button>
+    `).join("");
+
+    grid.querySelectorAll("[data-nav]").forEach(btn => {
+      btn.addEventListener("click", () => navigateTo(btn.getAttribute("data-nav")));
+    });
+  }
+
+  function navigateTo(pageId) {
+    const page = ALL_PAGES.find(p => p.id === pageId) || ALL_PAGES[0];
+    currentPageId = page.id;
+    openMenuId = null;
+
+    const homeView = document.getElementById("view-home");
+    const innerView = document.getElementById("view-inner");
+
+    if (page.isHome) {
+      homeView.classList.add("active");
+      innerView.classList.remove("active");
+    } else {
+      homeView.classList.remove("active");
+      innerView.classList.add("active");
+      document.getElementById("crumb-group").textContent = page.groupLabel;
+      document.getElementById("crumb-page").textContent = page.title;
+      document.getElementById("inner-title").textContent = page.title;
+      document.getElementById("inner-subtitle").textContent = page.desc;
+      document.getElementById("mount-route").textContent = "Route: /" + page.id;
+    }
+
+    renderDesktopNav(null);
+    renderMobileDrawer();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.getElementById("brand-home").addEventListener("click", () => navigateTo("command-center"));
+  document.getElementById("crumb-home").addEventListener("click", () => navigateTo("command-center"));
+  document.getElementById("back-home").addEventListener("click", () => navigateTo("command-center"));
+  document.getElementById("mobile-toggle").addEventListener("click", () => {
+    document.getElementById("mobile-drawer").classList.toggle("open");
+  });
+
+  document.querySelectorAll(".seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentEntity = btn.getAttribute("data-entity");
+      document.getElementById("mount-entity").textContent = "Scope: " + currentEntity;
+    });
+  });
+
+  /* ==================== FULL SCREEN CONTROL (WITH GRACEFUL FALLBACK) ==================== */
+  const fsBtn = document.getElementById("fs-toggle");
+  const fsToast = document.getElementById("fs-toast");
+  let toastTimer = 0;
+
+  function showToast(msg) {
+    fsToast.textContent = msg;
+    fsToast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => fsToast.classList.remove("show"), 2600);
+  }
+
+  fsBtn.addEventListener("click", async () => {
+    const doc = document;
+    const el = document.documentElement;
+    const isFs = Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+    try {
+      if (isFs) {
+        if (doc.exitFullscreen) await doc.exitFullscreen();
+        else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
+      } else if (el.requestFullscreen) {
+        await el.requestFullscreen();
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      } else {
+        showToast("Tip: Rotate to landscape and tap your browser's Hide Toolbar / Full Screen button.");
+      }
+    } catch (_) {
+      showToast("Full screen is restricted by this preview frame — use browser Full Screen in landscape.");
+    }
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    fsBtn.classList.toggle("active", Boolean(document.fullscreenElement));
+  });
+
+  /* ==================== COMMAND PALETTE ==================== */
+  const backdrop = document.getElementById("palette-backdrop");
+  const pInput = document.getElementById("palette-input");
+  const pList = document.getElementById("palette-list");
+  let pSelected = 0;
+  let pFiltered = [...ALL_PAGES];
+
+  function renderPalette() {
+    const q = pInput.value.trim().toLowerCase();
+    pFiltered = ALL_PAGES.filter(p =>
+      !q ||
+      p.title.toLowerCase().includes(q) ||
+      p.groupLabel.toLowerCase().includes(q) ||
+      p.desc.toLowerCase().includes(q)
+    );
+    if (pSelected >= pFiltered.length) pSelected = 0;
+
+    if (pFiltered.length === 0) {
+      pList.innerHTML = '<div style="padding:18px;text-align:center;color:#768AA3;font-size:13px;">No matching workspaces.</div>';
+      return;
+    }
+
+    pList.innerHTML = pFiltered.map((p, idx) => `
+      <button class="palette-item ${idx === pSelected ? 'selected' : ''}" type="button" data-idx="${idx}">
+        <div class="palette-item-left">
+          <div class="palette-item-name">${p.title}</div>
+          <div class="palette-item-desc">${p.desc}</div>
+        </div>
+        <span class="palette-group-pill">${p.groupLabel}</span>
+      </button>
+    `).join("");
+
+    pList.querySelectorAll(".palette-item").forEach(el => {
+      el.addEventListener("click", () => {
+        const item = pFiltered[Number(el.getAttribute("data-idx"))];
+        if (item) { closePalette(); navigateTo(item.id); }
+      });
+    });
+  }
+
+  function openPalette() {
+    backdrop.classList.add("open");
+    pInput.value = "";
+    pSelected = 0;
+    renderPalette();
+    setTimeout(() => pInput.focus(), 20);
+  }
+
+  function closePalette() { backdrop.classList.remove("open"); }
+
+  document.getElementById("open-palette").addEventListener("click", openPalette);
+  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closePalette(); });
+  pInput.addEventListener("input", () => { pSelected = 0; renderPalette(); });
+
+  window.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      backdrop.classList.contains("open") ? closePalette() : openPalette();
+      return;
+    }
+    if (!backdrop.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); closePalette(); }
+    else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      pSelected = (pSelected + 1) % Math.max(1, pFiltered.length);
+      renderPalette();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      pSelected = (pSelected - 1 + Math.max(1, pFiltered.length)) % Math.max(1, pFiltered.length);
+      renderPalette();
+    } else if (e.key === "Enter" && pFiltered[pSelected]) {
+      e.preventDefault();
+      const target = pFiltered[pSelected];
+      closePalette();
+      navigateTo(target.id);
+    }
+  });
+
+  /* ==================== BOUNDED, MOBILE-SAFE HERO CANVAS ==================== */
+  (function initBackdrop() {
+    const stage = document.getElementById("hero-backdrop");
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0, dpr = 1, rafId = 0, lastFrame = 0;
+
+    function resize() {
+      const rect = stage.getBoundingClientRect();
+      w = Math.max(320, Math.floor(rect.width || window.innerWidth));
+      h = Math.max(260, Math.floor(rect.height || 460));
+      // Cap DPR at 1.5 on desktop and 1.0 on compact/phone screens for instant iOS Safari smoothness
+      const rawDpr = window.devicePixelRatio || 1;
+      dpr = w < 900 ? 1 : Math.min(rawDpr, 1.5);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function bezierPoint(p0, p1, p2, p3, u) {
+      const m = 1 - u;
+      return {
+        x: m*m*m*p0.x + 3*m*m*u*p1.x + 3*m*u*u*p2.x + u*u*u*p3.x,
+        y: m*m*m*p0.y + 3*m*m*u*p1.y + 3*m*u*u*p2.y + u*u*u*p3.y
+      };
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+
+      const isCompact = w < 960;
+      const cx = isCompact ? w * 0.84 : w * 0.80;
+      const cy = isCompact ? h * 0.36 : h * 0.50;
+      const R = isCompact ? Math.min(w * 0.22, 130) : Math.min(h * 0.42, 200);
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Outer compass ring + cardinal ticks (fewer ticks on compact screens)
+      const ticks = isCompact ? 36 : 72;
+      ctx.beginPath();
+      ctx.arc(0, 0, R * 1.13, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(110, 206, 178, 0.10)";
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+
+      for (let i = 0; i < ticks; i++) {
+        const a = (i / ticks) * Math.PI * 2 + t * 0.000018;
+        const isMajor = i % (ticks / 8) === 0;
+        const len = isMajor ? 7 : 3;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * (R * 1.13 - len), Math.sin(a) * (R * 1.13 - len));
+        ctx.lineTo(Math.cos(a) * (R * 1.13), Math.sin(a) * (R * 1.13));
+        ctx.strokeStyle = isMajor ? "rgba(191, 237, 51, 0.26)" : "rgba(110, 206, 178, 0.10)";
+        ctx.lineWidth = isMajor ? 1 : 0.75;
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(0, 0, R, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(115, 240, 212, 0.26)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(0, 0, R, 0, Math.PI * 2);
+      ctx.clip();
+
+      const latSteps = isCompact ? 2 : 3;
+      for (let lat = -latSteps; lat <= latSteps; lat++) {
+        const y = (lat / (latSteps + 1)) * R;
+        const rx = Math.sqrt(Math.max(0, R * R - y * y));
+        ctx.beginPath();
+        ctx.ellipse(0, y, rx, rx * 0.22, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = lat === 0 ? "rgba(115, 240, 212, 0.26)" : "rgba(105, 184, 247, 0.10)";
+        ctx.lineWidth = lat === 0 ? 1 : 0.75;
+        ctx.stroke();
+      }
+
+      const meridians = isCompact ? 5 : 8;
+      const phase = (t * 0.000045) % Math.PI;
+      for (let m = 0; m < meridians; m++) {
+        const angle = phase + (m / meridians) * Math.PI;
+        const rx = Math.abs(Math.cos(angle)) * R;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, R, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(0, 133, 124, 0.19)";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+
+      const nodes = [
+        { a: phase * 1.4 + 0.4, lat: -0.22, r: 2.2, c: "rgba(115, 240, 212, 0.58)" },
+        { a: phase * 1.4 + 1.4, lat: 0.12, r: 2.5, c: "rgba(191, 237, 51, 0.50)" },
+      ];
+      if (!isCompact) nodes.push({ a: phase * 1.4 + 2.3, lat: -0.06, r: 2.0, c: "rgba(105, 184, 247, 0.54)" });
+
+      nodes.forEach(n => {
+        const nx = Math.cos(n.a) * R * 0.70;
+        const ny = n.lat * R;
+        ctx.fillStyle = n.c;
+        ctx.beginPath();
+        ctx.arc(nx, ny, n.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(115, 240, 212, 0.18)";
+        ctx.beginPath();
+        ctx.arc(nx, ny, n.r * 3, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      ctx.restore();
+      ctx.restore();
+
+      if (!isCompact) {
+        const streams = [
+          { p0: { x: w * 0.53, y: h * 0.54 }, p1: { x: w * 0.67, y: h * 0.24 }, p2: { x: w * 0.81, y: h * 0.52 }, p3: { x: w + 20, y: h * 0.34 }, base: "rgba(0, 133, 124, 0.25)", head: "rgba(115, 240, 212, 0.90)", speed: 0.00014, off: 0.18 },
+          { p0: { x: w * 0.56, y: h * 0.66 }, p1: { x: w * 0.71, y: h * 0.44 }, p2: { x: w * 0.85, y: h * 0.62 }, p3: { x: w + 20, y: h * 0.48 }, base: "rgba(105, 184, 247, 0.14)", head: "rgba(191, 237, 51, 0.76)", speed: 0.00010, off: 0.62 }
+        ];
+
+        streams.forEach(s => {
+          ctx.beginPath();
+          ctx.moveTo(s.p0.x, s.p0.y);
+          ctx.bezierCurveTo(s.p1.x, s.p1.y, s.p2.x, s.p2.y, s.p3.x, s.p3.y);
+          ctx.strokeStyle = s.base;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+
+          const uHead = ((t * s.speed) + s.off) % 1;
+          const tailLen = 0.08;
+          ctx.beginPath();
+          for (let k = 0; k <= 12; k++) {
+            const u = Math.max(0, uHead - tailLen + (k / 12) * tailLen);
+            const pt = bezierPoint(s.p0, s.p1, s.p2, s.p3, u);
+            if (k === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.strokeStyle = s.head;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          const hp = bezierPoint(s.p0, s.p1, s.p2, s.p3, uHead);
+          ctx.fillStyle = s.head;
+          ctx.beginPath();
+          ctx.arc(hp.x, hp.y, 2.0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    }
+
+    function loop(now) {
+      if (document.hidden) { rafId = 0; return; }
+      // Smooth 30fps cap to keep battery & mobile GPU cool
+      if (now - lastFrame >= 32) {
+        lastFrame = now;
+        draw(now);
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+
+    resize();
+    draw(0);
+    stage.classList.add("canvas-ready");
+    if (!reduced) rafId = requestAnimationFrame(loop);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      } else if (!reduced && !rafId) {
+        lastFrame = 0;
+        rafId = requestAnimationFrame(loop);
+      }
+    });
+
+    window.addEventListener("resize", () => { resize(); draw(performance.now()); });
+  })();
+
+  renderDesktopNav(null);
+  renderMobileDrawer();
+  renderTiles();
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("view")) navigateTo(params.get("view"));
+  if (params.get("menu")) renderDesktopNav(params.get("menu"));
+  if (params.get("palette") === "1") openPalette();
+</script>
+</body>
+</html>

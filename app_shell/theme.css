@@ -1,0 +1,791 @@
+/* Merck Global Treasury — Command Center Dark Shell for Streamlit
+ * Approved shell stylesheet — do not modify visuals/colors during wiring.
+ */
+:root {
+  --merck-teal: #00857C;
+  --merck-teal-dark: #005C55;
+  --merck-mint: #6ECEB2;
+  --merck-aqua: #73F0D4;
+  --merck-navy: #0C2340;
+  --merck-midnight: #051F42;
+  --merck-lime: #BFED33;
+  --merck-pastel-blue: #69B8F7;
+
+  --bg-base: #060D1A;
+  --bg-panel: #0B192E;
+  --border-hairline: rgba(110, 206, 178, 0.16);
+  --border-subtle: rgba(148, 163, 184, 0.10);
+  --border-teal: rgba(115, 240, 212, 0.45);
+
+  --text-primary: #F4F8FB;
+  --text-secondary: #A9BBD0;
+  --text-muted: #768AA3;
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: "Invention", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+}
+
+/* 1. Hide default Streamlit chrome & eliminate white top strip */
+header[data-testid="stHeader"],
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"],
+[data-testid="stSidebar"],
+[data-testid="stSidebarNav"],
+[data-testid="collapsedControl"],
+#MainMenu,
+footer {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+}
+
+html, body,
+[data-testid="stAppViewContainer"],
+[data-testid="stApp"],
+.stApp {
+  background-color: #060D1A !important;
+  background-image:
+    radial-gradient(ellipse 76% 48% at 82% 0%, rgba(0, 133, 124, 0.18) 0%, transparent 56%),
+    radial-gradient(ellipse 52% 44% at 12% 10%, rgba(12, 35, 64, 0.65) 0%, transparent 62%),
+    linear-gradient(180deg, #060D1A 0%, #09162B 48%, #050B16 100%) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-sans) !important;
+}
+
+[data-testid="stAppViewContainer"] > .main,
+section.main,
+.main .block-container,
+[data-testid="stMainBlockContainer"] {
+  padding-top: 0 !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+  padding-bottom: 2.5rem !important;
+  max-width: 1380px !important;
+  margin: 0 auto !important;
+}
+
+/* Remove vertical gaps around injected markdown shell wrappers */
+[data-testid="stElementContainer"]:has(.tcc-topbar-wrap) {
+  margin-bottom: 0 !important;
+}
+
+/* 2. Top Mega-Menu (Native Parent DOM — no iframe) */
+.tcc-topbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 9990;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  width: 100vw;
+  background: rgba(6, 13, 26, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.tcc-topbar-wrap::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--merck-teal) 0%, var(--merck-mint) 55%, rgba(191, 237, 51, 0.68) 100%);
+}
+
+.tcc-topbar-inner {
+  max-width: 1340px;
+  height: 56px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tcc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none !important;
+  color: var(--text-primary) !important;
+  flex-shrink: 0;
+}
+
+.tcc-logo-pip {
+  width: 3px;
+  height: 15px;
+  background: linear-gradient(180deg, var(--merck-aqua), var(--merck-teal));
+  border-radius: 1px;
+  display: inline-block;
+}
+
+.tcc-logo-img {
+  height: 20px;
+  width: auto;
+  display: block;
+}
+
+.tcc-brand-mark {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.24em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.tcc-brand-sep {
+  width: 1px;
+  height: 15px;
+  background: rgba(110, 206, 178, 0.35);
+}
+
+.tcc-brand-sub {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.tcc-brand:hover .tcc-brand-sub { color: var(--merck-aqua); }
+
+.tcc-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+}
+
+.tcc-nav-group {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.tcc-nav-trigger {
+  position: relative;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 0 13px;
+  height: 100%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.tcc-nav-trigger::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 12px;
+  width: 0;
+  height: 2px;
+  background: var(--merck-aqua);
+  transition: width 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tcc-nav-trigger:hover,
+.tcc-nav-group:hover .tcc-nav-trigger,
+.tcc-nav-group.open .tcc-nav-trigger,
+.tcc-nav-trigger.active {
+  color: var(--text-primary);
+}
+
+.tcc-nav-trigger:hover::after,
+.tcc-nav-group:hover .tcc-nav-trigger::after,
+.tcc-nav-group.open .tcc-nav-trigger::after,
+.tcc-nav-trigger.active::after {
+  width: calc(100% - 24px);
+}
+
+.tcc-nav-trigger.active::after {
+  background: linear-gradient(90deg, var(--merck-teal), var(--merck-aqua));
+}
+
+.tcc-mega {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  min-width: 315px;
+  padding: 12px;
+  background: #081324;
+  border: 1px solid rgba(110, 206, 178, 0.24);
+  border-top: 2px solid var(--merck-teal);
+  border-radius: 4px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.74);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 9995;
+  transition: opacity 160ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1), visibility 160ms;
+}
+
+.tcc-mega.wide { min-width: 410px; }
+
+.tcc-nav-group:hover .tcc-mega,
+.tcc-nav-group.open .tcc-mega {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.tcc-mega-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--merck-aqua);
+  padding: 4px 10px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 6px;
+}
+
+.tcc-mega-item {
+  display: block;
+  text-decoration: none !important;
+  border-left: 2px solid transparent;
+  border-radius: 2px;
+  padding: 8px 10px;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.tcc-mega-item:hover {
+  background: rgba(0, 133, 124, 0.15);
+  border-left-color: var(--merck-aqua);
+}
+
+.tcc-mega-item.current {
+  background: rgba(0, 133, 124, 0.20);
+  border-left-color: var(--merck-lime);
+}
+
+.tcc-mega-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tcc-mega-desc {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.38;
+}
+
+.tcc-mega-item:hover .tcc-mega-desc { color: var(--text-secondary); }
+
+.tcc-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tcc-cmdk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 2px;
+  background: rgba(12, 35, 64, 0.85);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tcc-cmdk:hover {
+  border-color: var(--merck-teal);
+  color: var(--text-primary);
+  background: rgba(0, 133, 124, 0.18);
+}
+
+.tcc-kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(110, 206, 178, 0.22);
+  color: var(--text-secondary);
+}
+
+.tcc-asof {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.tcc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: rgba(0, 133, 124, 0.20);
+  border: 1px solid rgba(115, 240, 212, 0.32);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--merck-aqua);
+  white-space: nowrap;
+}
+
+.tcc-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--merck-lime);
+  box-shadow: 0 0 6px rgba(191, 237, 51, 0.70);
+  display: inline-block;
+}
+
+/* 3. Dark Inner Page Header Band */
+.tcc-page-header {
+  margin: 18px 0 14px;
+  padding: 18px 24px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #0D223F 0%, #081529 100%);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--merck-teal);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tcc-crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.tcc-crumb a {
+  color: var(--merck-aqua) !important;
+  text-decoration: none !important;
+  font-weight: 500;
+}
+
+.tcc-crumb a:hover { text-decoration: underline !important; }
+
+.tcc-page-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.tcc-page-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 4px 0 0;
+}
+
+.tcc-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0D223F;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary) !important;
+  text-decoration: none !important;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 2px;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.tcc-home-link:hover {
+  border-color: var(--merck-aqua);
+  background: rgba(0, 133, 124, 0.22);
+  color: var(--text-primary) !important;
+}
+
+/* 4. Toolbar Container */
+[data-testid="stVerticalBlockBorderWrapper"]:has(.tcc-toolbar-anchor) {
+  background: linear-gradient(180deg, #0B1B33 0%, #081426 100%) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 4px !important;
+  padding: 12px 16px 8px !important;
+  margin-bottom: 14px !important;
+}
+
+/* 5. Collapsible Dark Data Sources Pill */
+details.tcc-ds-pill {
+  margin: 6px 0 14px;
+  border-radius: 4px;
+  background: #081529;
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+details.tcc-ds-pill summary {
+  list-style: none;
+  padding: 8px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--merck-mint);
+  user-select: none;
+}
+
+details.tcc-ds-pill summary::-webkit-details-marker { display: none; }
+details.tcc-ds-pill summary:hover { background: rgba(0, 133, 124, 0.10); color: var(--merck-aqua); }
+
+.tcc-ds-body {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* 6. Dark Restyling of Native Streamlit Widgets */
+[data-testid="stWidgetLabel"] label,
+[data-testid="stWidgetLabel"] p {
+  color: var(--text-secondary) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+}
+
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] > div,
+.stDateInput input,
+.stTextInput input,
+.stNumberInput input {
+  background-color: #050C18 !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 2px !important;
+}
+
+div[data-baseweb="select"] > div:hover,
+div[data-baseweb="input"] > div:hover {
+  border-color: var(--merck-teal) !important;
+}
+
+div[data-baseweb="popover"],
+ul[data-baseweb="menu"] {
+  background-color: #081426 !important;
+  border: 1px solid rgba(110, 206, 178, 0.25) !important;
+  color: var(--text-primary) !important;
+}
+
+li[role="option"] {
+  background-color: #081426 !important;
+  color: var(--text-primary) !important;
+}
+
+li[role="option"]:hover,
+li[role="option"][aria-selected="true"] {
+  background-color: rgba(0, 133, 124, 0.24) !important;
+}
+
+span[data-baseweb="tag"] {
+  background-color: rgba(0, 133, 124, 0.25) !important;
+  border: 1px solid rgba(115, 240, 212, 0.35) !important;
+  color: var(--text-primary) !important;
+  border-radius: 2px !important;
+}
+
+[data-testid="stRadio"] label p {
+  color: var(--text-secondary) !important;
+  text-transform: none !important;
+  font-weight: 500 !important;
+}
+
+.stButton > button,
+[data-testid="baseButton-secondary"],
+[data-testid="baseButton-primary"] {
+  background: #0D223F !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 2px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  transition: border-color 160ms ease, background 160ms ease !important;
+}
+
+.stButton > button:hover,
+[data-testid="baseButton-secondary"]:hover {
+  border-color: var(--merck-aqua) !important;
+  background: rgba(0, 133, 124, 0.24) !important;
+  color: #FFFFFF !important;
+}
+
+[data-testid="baseButton-primary"] {
+  background: var(--merck-teal) !important;
+  border-color: var(--merck-teal) !important;
+  color: #FFFFFF !important;
+}
+
+[data-testid="baseButton-primary"]:hover {
+  background: var(--merck-teal-dark) !important;
+  border-color: var(--merck-aqua) !important;
+}
+
+[data-testid="stExpander"] {
+  background: #081529 !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 4px !important;
+}
+
+[data-testid="stExpander"] summary {
+  color: var(--text-secondary) !important;
+}
+
+/* 7. Command Palette Overlay (injected in parent DOM) */
+#tcc-palette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(3, 8, 16, 0.80);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 16px 24px;
+}
+
+#tcc-palette-overlay.open { display: flex; }
+
+.tcc-pal-box {
+  width: 100%;
+  max-width: 590px;
+  border-radius: 4px;
+  background: #081426;
+  border: 1px solid rgba(110, 206, 178, 0.28);
+  border-top: 2px solid var(--merck-teal);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.80);
+  overflow: hidden;
+  font-family: var(--font-sans);
+}
+
+.tcc-pal-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+#tcc-pal-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+#tcc-pal-list {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.tcc-pal-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-left: 2px solid transparent;
+  border-radius: 2px;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+
+.tcc-pal-item.selected,
+.tcc-pal-item:hover {
+  background: rgba(0, 133, 124, 0.18);
+  border-left-color: var(--merck-lime);
+}
+
+.tcc-pal-name { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+.tcc-pal-desc { font-size: 11.5px; color: var(--text-muted); }
+.tcc-pal-pill {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--merck-aqua);
+  background: rgba(0, 133, 124, 0.16);
+  border: 1px solid rgba(115, 240, 212, 0.24);
+  padding: 3px 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.tcc-pal-foot {
+  padding: 9px 16px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Dashboard Mount Placeholder */
+.tcc-dashboard-mount {
+  min-height: 440px;
+  border-radius: 4px;
+  background-color: #071222;
+  background-image: radial-gradient(ellipse 60% 45% at 50% 0%, rgba(0, 133, 124, 0.11) 0%, transparent 65%);
+  border: 1px dashed rgba(110, 206, 178, 0.26);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 44px 24px;
+  gap: 12px;
+}
+
+.tcc-mount-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--merck-aqua);
+  background: rgba(0, 133, 124, 0.14);
+  border: 1px solid rgba(115, 240, 212, 0.30);
+  padding: 5px 12px;
+  border-radius: 2px;
+}
+
+.tcc-mount-title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.tcc-mount-copy {
+  max-width: 540px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ── Streamlit 1.69 BaseWeb deep dark widget overrides (works even without config.toml) ── */
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stVerticalBlockBorderWrapper"] > div {
+  background: rgba(12, 24, 41, 0.88) !important;
+  border-color: var(--tcc-border) !important;
+  border-radius: 4px !important;
+}
+
+[data-baseweb="input"],
+[data-baseweb="base-input"],
+[data-baseweb="input"] > div,
+[data-baseweb="base-input"] > div,
+[data-baseweb="select"] > div,
+[data-baseweb="select"] > div > div,
+div[data-testid="stDateInput"] > div > div,
+div[data-testid="stSelectbox"] > div > div {
+  background-color: var(--tcc-surface-2) !important;
+  color: var(--tcc-text) !important;
+  border-color: var(--tcc-border) !important;
+  border-radius: 4px !important;
+}
+
+[data-baseweb="input"] input,
+[data-baseweb="base-input"] input,
+[data-baseweb="select"] span,
+[data-baseweb="select"] div,
+[data-baseweb="select"] input,
+div[data-testid="stDateInput"] input {
+  background-color: transparent !important;
+  color: var(--tcc-text) !important;
+  -webkit-text-fill-color: var(--tcc-text) !important;
+}
+
+[data-baseweb="input"] svg,
+[data-baseweb="select"] svg {
+  fill: var(--tcc-muted) !important;
+  color: var(--tcc-muted) !important;
+}
+
+/* Primary button in Merck Teal */
+.stButton > button[kind="primary"],
+.stButton > button[data-testid="stBaseButton-primary"] {
+  background: linear-gradient(135deg, #00857C 0%, #006B64 100%) !important;
+  border: 1px solid rgba(115, 240, 212, 0.45) !important;
+  color: #F4F8FB !important;
+}
+
+.stButton > button[kind="primary"]:hover,
+.stButton > button[data-testid="stBaseButton-primary"]:hover {
+  background: linear-gradient(135deg, #009B90 0%, #007A72 100%) !important;
+  border-color: var(--tcc-aqua) !important;
+}
+
+/* Inline code tags */
+code {
+  background: rgba(0, 133, 124, 0.14) !important;
+  color: var(--tcc-aqua) !important;
+  border: 1px solid rgba(115, 240, 212, 0.25) !important;
+  border-radius: 3px !important;
+  padding: 1px 6px !important;
+  font-size: 0.88em !important;
+}
+
+/* ── Pin topbar flush at y=0 and ensure crisp white widget text ── */
+.tcc-topbar-wrap {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+}
+
+.block-container,
+[data-testid="stMainBlockContainer"] {
+  padding-top: 66px !important;
+}
+
+[data-baseweb="select"] *,
+[data-baseweb="input"] *,
+[data-baseweb="base-input"] *,
+div[data-testid="stDateInput"] input,
+div[data-testid="stSelectbox"] * {
+  color: #F4F8FB !important;
+  -webkit-text-fill-color: #F4F8FB !important;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+  border: 1px solid #1A2B45 !important;
+}
+
+div[data-testid="stDateInput"] input::placeholder {
+  color: #F4F8FB !important;
+  opacity: 0.92 !important;
+}
