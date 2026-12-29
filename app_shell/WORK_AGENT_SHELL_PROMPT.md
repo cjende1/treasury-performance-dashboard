@@ -1,25 +1,29 @@
 # Merck Work Agent Handoff — Command Center & Dark Shell (`app_shell/`)
 
-## Copy-Paste Prompt for Christian to Give the Merck Work Agent
-
-> Pull the latest `main` from `https://github.com/cjende1/treasury-performance-dashboard.git`, then open and follow `app_shell/WORK_AGENT_SHELL_PROMPT.md` verbatim.
-> Implement the approved Merck Global Treasury Command Center homepage and dark top-navigation shell (`app_shell/`) in `Cash_Forecast_Manager`.
-> Rules:
-> 1. Take `app_shell/` verbatim — make **zero** visual, CSS, layout, or color edits to `app_shell/theme.css`, `app_shell/command_center.html`, `app_shell/shell.py`, or `app_shell/home.py`.
-> 2. Do **not** touch any of the six approved dashboard HTML templates — verify all 7 SHA-256 (LF) hashes listed in `app_shell/WORK_AGENT_SHELL_PROMPT.md` before and after.
-> 3. Keep every page's existing selectors, buttons, data wiring, and business logic intact — only move existing selector widgets into `with toolbar():` and status/debug text into `data_sources_pill([...])`.
-> 4. Migrate **one page at a time**, comparing each migrated page against the reference screenshots in `docs/command_center_screenshots/`.
-> 5. Report back with the before/after SHA-256 check output and a 1920×1080 screenshot of each migrated page.
+> ## **CRITICAL RULE — DO NOT OVERWRITE LOCAL WORK**
+> **Christian's local `Cash_Forecast_Manager` workspace contains newer local changes to dashboard wiring and Merck shared-drive data feeds (e.g., `executive_dashboard/`).**
+> 1. **Back up first:** Before starting, run `git status` and commit or `git stash push -m "pre-app-shell-backup"` (or zip a backup) of all local work.
+> 2. **Copy/update ONLY `app_shell/`** (and read `docs/command_center_screenshots/` as visual reference). **NEVER** re-vendor, `git reset`, `git checkout`, or overwrite `executive_dashboard/`, `bank_exposure/`, `cashflow_table/`, `market_policy/`, `common/`, loaders, or any data-feed code.
+> 3. **Page migration is strictly wrapper-only:** Only add the 3–4 shell calls at the top of a page and move existing widgets into `with toolbar():` / `subview_tabs()` — **never** alter business logic, calculations, or data loaders.
+> 4. **Prove scope afterward:** Run `git status` and `git diff --stat` after migrating and report the output to prove only `app_shell/` and the page-wrapper lines changed.
 
 ---
 
-## 1. Pull Latest `main` & Verify Template Hashes (Before)
+## Copy-Paste Prompt for Christian to Give the Merck Work Agent
 
-```bash
-git pull origin main
-```
+> Pull the latest `main` from `https://github.com/cjende1/treasury-performance-dashboard.git` into a separate clone/folder (do **not** overwrite our local `Cash_Forecast_Manager` repo), then open and follow `app_shell/WORK_AGENT_SHELL_PROMPT.md` verbatim.
+> **Hard rules:**
+> 1. **Do NOT overwrite local work:** Back up our local changes first. Copy/update **only** `app_shell/` into `Cash_Forecast_Manager`. Never overwrite `executive_dashboard/`, `bank_exposure/`, `cashflow_table/`, `market_policy/`, `common/`, or any shared-drive loaders/data feeds.
+> 2. Take `app_shell/` verbatim — zero visual, CSS, layout, or color edits to `app_shell/theme.css`, `app_shell/command_center.html`, `app_shell/shell.py`, or `app_shell/home.py`.
+> 3. Do **not** touch any of the six approved dashboard HTML templates — verify all 7 SHA-256 (LF) hashes listed below before and after.
+> 4. Migrate **one page at a time**, keeping all data wiring and widget logic unchanged; compare against `docs/command_center_screenshots/`.
+> 5. Report back with `git status`, `git diff --stat`, before/after SHA-256 check output, and 1920×1080 screenshots of each migrated page.
 
-Run this exact SHA-256 (LF-normalized) verification script **before** making any edits, and again **after** finishing:
+---
+
+## 1. Verify Approved Template Hashes (Before & After)
+
+Run this exact SHA-256 (LF-normalized) check **before** and **after** migration. Every file must print `OK`:
 
 ```bash
 python3 - <<'PY'
@@ -32,7 +36,7 @@ EXPECTED = {
     "market_policy/market_policy_template.html": "34326f72e41dfc6adbd721cc24cf5c8aef1b4a3e7bea9a9bfb3412e7bdf112be",
     "mockups/exec_dashboard_mockup.html": "02353a62aa978b211a93579b39242e74a412f78dea4fbf177a0a2d9f0c2e29ba",
     "executive_dashboard/executive_dashboard_template.html": "37bfc84807e4e0cbb4811abd9b1e796588d68335183dd948e5d11b010de62627",
-    "app_shell/command_center.html": "0911257fd68f7e84d0c99f5264c4b9a60a35a2a5e6034589b7eea49ed33bb971",
+    "app_shell/command_center.html": "d8876aa1b641f15daf622fd94a1cef8efacae05e2fd93b8c8f10e02ecc311e19",
 }
 
 ok = True
@@ -52,163 +56,170 @@ raise SystemExit(0 if ok else 1)
 PY
 ```
 
-Every single file above must print `OK`. Never modify any of them.
-
 ---
 
-## 2. Check `streamlit version` & Choose Navigation Path
+## 2. Check `streamlit version` & Navigation Path
 
 ```bash
 streamlit version
 ```
 
-### Path A — Streamlit `>= 1.36` (Recommended)
-Use `st.navigation(pages, position="hidden")` via `app_shell.build_navigation(PAGE_CALLABLES)` in your entrypoint (e.g., `app.py`):
-
-```python
-import streamlit as st
-from app_shell import build_navigation
-from app_shell.home import render_home
-
-st.set_page_config(
-    page_title="MERCK · Global Treasury — Command Center",
-    layout="wide",
-    initial_sidebar_state="collapsed",
-)
-
-PAGE_CALLABLES = {
-    "command_center": lambda: render_home(as_of="Dec 28, 2026", status="Live · Official"),
-    "executive_dashboard": page_executive_dashboard,
-    "executive_dashboard_new": page_executive_dashboard_new,
-    "project_overview": page_project_overview,
-    "run_forecast": page_run_forecast,
-    "results": page_results,
-    "reconciliation": page_reconciliation,
-    "reports": page_reports,
-    "week_ahead": page_week_ahead,
-    "variance_analysis": page_variance_analysis,
-    "forecast_vs_prior": page_forecast_vs_prior,
-    "forecast_revisions": page_forecast_revisions,
-    "ic_funding": page_ic_funding,
-    "performance": page_performance,
-    "performance_analytics": page_performance_analytics,
-    "trading": page_trading,
-    "exposure_compliance": page_exposure_compliance,
-}
-
-nav = build_navigation(PAGE_CALLABLES)
-nav.run()
-```
-
-Because `position="hidden"` suppresses Streamlit's default sidebar navigation and `app_shell/theme.css` hides the Streamlit header/toolbar/sidebar/footer, the native parent-DOM top mega-menu bar (`render_top_nav()`) and `Ctrl/Cmd+K` palette navigate directly across URL paths (`/performance_analytics`, `/executive_dashboard_new`, etc.) with zero white strip.
-
-### Path B — Fallback for Streamlit `< 1.36`
-1. `apply_theme()` already hides the Streamlit sidebar and default multipage nav via CSS.
-2. Pass `query_param_mode=True` to `render_top_nav(active_page, query_param_mode=True)` and `render_home(..., query_param_mode=True)`.
-3. `build_navigation(PAGE_CALLABLES)` automatically falls back to `st.query_params.get("page", "command_center")` and dispatches the selected page callable (or you can wire `st.page_link` inside a hidden router if using `pages/`).
+- **Streamlit `>= 1.36` (Recommended):** Use `app_shell.build_navigation(PAGE_CALLABLES)` which registers all 17 pages via `st.navigation(pages, position="hidden")`. Client-side navigation (`history.pushState` + `popstate`) keeps top-level Full Screen alive across page transitions.
+- **Fallback for Streamlit `< 1.36`:** Pass `query_param_mode=True` to `render_top_nav()` and `render_home()`; `build_navigation()` automatically dispatches via `st.query_params.get("page", "command_center")`.
+- **Dark theme config:** Merge `app_shell/config.toml.example` into `.streamlit/config.toml` without overwriting existing server/port settings.
+- **Local Merck logo (NEVER commit):** Drop the official SVG locally at `assets/merck_logo.svg`. It is gitignored and auto-detected by `shell.py` and `home.py`.
 
 ---
 
-## 3. Copy `app_shell/` & Configure Dark Theme
+## 3. Full-Screen Workspace Mode (Built-In)
 
-1. Copy the entire `app_shell/` directory verbatim into `Cash_Forecast_Manager/app_shell/`.
-2. Merge `app_shell/config.toml.example` into `Cash_Forecast_Manager/.streamlit/config.toml` (do **not** overwrite existing server/port/auth settings — only add/update the `[theme]` and `[ui]` blocks).
-3. **Optional local Merck logo (NEVER commit):**
-   - Drop the official Merck SVG logo locally at `assets/merck_logo.svg` on the work machine.
-   - `app_shell/shell.py` and `app_shell/home.py` detect `assets/merck_logo.svg` automatically and render it in both the top bar and Command Center hero. If absent, the clean `MERCK` wordmark renders automatically.
-   - Confirm `assets/merck_logo.svg` is listed in `.gitignore` before any `git commit`.
+`render_top_nav()` and `render_home()` automatically provide **top-level document Full-Screen Workspace Mode**:
+- Clicking any workspace tile, mega-menu link, or `Ctrl+K` palette item from the Command Center calls `window.parent.document.documentElement.requestFullscreen()` **inside the click gesture** before navigating.
+- Because the **entire app document** is full screen (not just an inner dashboard iframe), the shell header band, toolbar selectors, and **Refresh data** button stay visible and usable inside full screen.
+- Preference is persisted in `localStorage["cc_fullscreen"]`. In Streamlit `>= 1.36`, client-side navigation preserves `document.fullscreenElement` across page switches. If a hard reload occurs (e.g., direct URL load or older Streamlit), a compact **"Enter full screen"** pill appears automatically in the top bar and re-requests full screen on the next click.
+- The top bar always includes a **Full Screen / Exit Full Screen (Esc)** toggle. If the Fullscreen API is blocked (e.g., embedded iframe or iOS Safari), the shell falls back gracefully to `.tcc-fs-fallback` maximized-viewport CSS.
 
 ---
 
-## 4. Per-Page Migration Recipe (3–4 Lines)
+## 4. Deep Links (`?view=<slug>`) & Converting `st.tabs` to `subview_tabs`
 
-For each page, keep all existing data loaders, selector widgets, buttons, and dashboard HTML rendering **100% unchanged**. Only wrap the chrome:
+Streamlit's native `st.tabs` cannot be selected programmatically via URL query params. To enable direct deep links from the Command Center and mega-menu (e.g., `/trading?view=cp-maturity-ladder`), replace only the `st.tabs(...)` switch with `subview_tabs(options, key=...)`. **Keep every tab's body code 100% unchanged.**
 
-1. Call `apply_theme()` and `render_top_nav("<page_id>")` at the top of the page.
-2. Replace any ad-hoc `st.title(...)` / white header banner with `page_header(title, breadcrumbs, subtitle)`.
-3. Move existing selector widgets (`st.date_input`, `st.selectbox`, `st.button`, etc.) inside `with toolbar():`.
-4. Move gray status/debug lines (`st.caption`, `st.info`, sync timestamps, file paths) into `data_sources_pill([...])`.
-
-### Before / After Example (`Performance Analytics`)
+### Worked Example — `Daily Trading`
 
 **Before:**
 ```python
-import streamlit as st
-
-st.title("Performance Analytics")
-st.caption("Loaded synthetic_perf.json · Clearwater tie-out untouched")
-
-c1, c2, c3, c4 = st.columns([1.2, 1.1, 1.3, 0.8])
-with c1:
-    as_of = st.date_input("As-of date", value=default_date)
-with c2:
-    period = st.selectbox("Period", ["MTD", "QTD", "YTD", "Trailing 12M"])
-with c3:
-    portfolio = st.selectbox("Portfolio", ["Consolidated", "Onshore", "Offshore (4ZTI)"])
-with c4:
-    refresh = st.button("Refresh")
-
-render_perf_dashboard(as_of, period, portfolio, refresh)
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
+    "Breakeven Analysis",
+    "Breakeven Analysis (Enhanced)",
+    "Horizon Analysis",
+    "CP Maturity Ladder",
+    "Show the Math",
+    "Horizon Show the Math",
+])
+with tab1:
+    render_breakeven()
+with tab4:
+    render_cp_maturity_ladder()
 ```
 
 **After:**
 ```python
-import streamlit as st
-from app_shell import apply_theme, render_top_nav, page_header, toolbar, data_sources_pill
+from app_shell import (
+    TRADING_SUBVIEWS, apply_theme, render_top_nav,
+    page_header, toolbar, subview_tabs, data_sources_pill,
+)
 
 apply_theme()
-render_top_nav("performance_analytics")
+render_top_nav("trading")
 page_header(
-    title="Performance Analytics",
-    breadcrumbs=("Command Center", "Performance"),
-    subtitle="Portfolio yield attribution, benchmark spreads, and income vs budget.",
+    title="Daily Trading",
+    breadcrumbs=("Command Center", "Trading"),
+    subtitle="Commercial paper screening, rate-path breakeven analytics, and maturity ladder execution.",
+    chips=(f"{n_ranked} CP offerings ranked · {n_sb} Strong Buy · {n_buy} Buy", boom_ts, wirp_ts),
 )
 
 with toolbar():
-    c1, c2, c3, c4 = st.columns([1.2, 1.1, 1.3, 0.8])
-    with c1:
-        as_of = st.date_input("As-of date", value=default_date)
-    with c2:
-        period = st.selectbox("Period", ["MTD", "QTD", "YTD", "Trailing 12M"])
-    with c3:
-        portfolio = st.selectbox("Portfolio", ["Consolidated", "Onshore", "Offshore (4ZTI)"])
-    with c4:
-        st.markdown("<div style='height:26px'></div>", unsafe_allow_html=True)
-        refresh = st.button("Refresh", type="primary", use_container_width=True)
+    r1, r2, r3, r4, r5, r6 = st.columns([1.9, 1.0, 1.1, 1.0, 1.1, 0.9])
+    # Move existing Rate Path radio, Threshold (%), Maturity Range, Cap at Ask, Allocation ($MM), Refresh data here unchanged
 
-data_sources_pill([
-    "Loaded latest performance payload",
-    "Clearwater Performance page remains untouched on /performance",
-])
+active_view = subview_tabs(TRADING_SUBVIEWS, key="trading_subview")
+if active_view == "breakeven-analysis":
+    render_breakeven()
+elif active_view == "breakeven-analysis-enhanced":
+    render_breakeven_enhanced()
+elif active_view == "horizon-analysis":
+    render_horizon()
+elif active_view == "cp-maturity-ladder":
+    render_cp_maturity_ladder()
+elif active_view == "show-the-math":
+    render_show_math()
+elif active_view == "horizon-show-the-math":
+    render_horizon_math()
+```
 
-render_perf_dashboard(as_of, period, portfolio, refresh)
+*(If another page still keeps native `st.tabs`, `app_shell/theme.css` also styles `st.tabs` and `st.number_input` `+/-` steppers dark automatically.)*
+
+---
+
+## 5. Light Operational / Form-Heavy Pages (Worked Example: `Run Forecast`)
+
+Operational pages like `Run Forecast` that previously used custom light HTML cards or navy bar headers can adopt the dark shell cleanly without touching any forecast calculation or file-generation logic. Swap custom light HTML blocks for these four helpers from `app_shell`:
+- `kpi_strip(items, pill="Ready to run")` — replaces white summary header cards
+- `section(title, badge="")` — replaces solid navy section bars with Merck-teal hairline headers inside `st.container(border=True)`
+- `status_table(rows)` — renders the dark pipeline steps table (`Load`, `Validate`, `Calculate`, `Commentary`, `Generate outputs`, `Reconcile`)
+- `deliverable_card(title, meta, badge)` — dark card paired with your existing `st.download_button(...)`
+
+**After (wrapper excerpt for `Run Forecast`):**
+```python
+from app_shell import (
+    apply_theme, render_top_nav, page_header,
+    kpi_strip, section, status_table, deliverable_card,
+)
+
+apply_theme()
+render_top_nav("run_forecast")
+page_header(
+    title="Run Forecast",
+    breadcrumbs=("Command Center", "Forecast"),
+    subtitle="Configure monthly cash forecast cycle, validate source workbooks, and generate official deliverables.",
+)
+
+kpi_strip(
+    [
+        ("Forecast Period", forecast_period),
+        ("Current", current_label),
+        ("Comparison", comparison_label),
+        ("Budget", budget_label),
+        ("Actuals Through", actuals_through_str),
+        ("Readiness", f"{ready_count} / 4"),
+    ],
+    pill="Ready to run" if ready_count == 4 else "Action needed",
+)
+
+col_left, col_right = st.columns(2, gap="medium")
+with col_left:
+    with st.container(border=True):
+        section("Forecast Context", badge="Cycle Inputs")
+        # existing selectboxes unchanged
+    with st.container(border=True):
+        section("Run Parameters", badge="Controls")
+        # existing date_inputs, P&L commentary threshold number_input, Advanced settings expander unchanged
+
+with col_right:
+    with st.container(border=True):
+        section("Run Configuration", badge="Package Mode")
+        # existing selects, st.info note, Analysis kit chips unchanged
+    with st.container(border=True):
+        section("Forecast Lifecycle", badge="Step 1 · Validate")
+        # existing Regenerate Official Package button unchanged (type="primary")
+
+section("Forecast Run — Pipeline Steps", badge="6 / 6 Complete")
+status_table(pipeline_step_rows)
+
+section("Deliverables", badge="5 Files Ready")
+for col, item in zip(st.columns(5), deliverable_items):
+    with col:
+        deliverable_card(item["title"], meta=item["meta"], badge="Official")
+        st.download_button("Download", data=item["bytes"], file_name=item["name"], use_container_width=True)
 ```
 
 ---
 
-## 5. Migrate ONE Page at a Time & Verify Visually
+## 6. Print Ready Light View & `@media print` (Built-In on Every Page)
 
-Recommended rollout order:
-1. `command_center` (Command Center homepage via `app_shell.home.render_home`)
-2. `executive_dashboard_new` (Executive Dashboard (New) — Copy latest blotter + Reload Daily Master in `toolbar()`, sync lines in `data_sources_pill()`)
-3. `performance_analytics` (Performance Analytics — As-of date / Period / Portfolio + Refresh in `toolbar()`)
-4. Remaining pages one by one: `results`, `exposure_compliance`, `trading`, `run_forecast`, `reconciliation`, `reports`, `week_ahead`, `variance_analysis`, `forecast_vs_prior`, `forecast_revisions`, `ic_funding`, `performance`, `executive_dashboard`, `project_overview`.
-
-After each page:
-- Compare at `1920×1080` against the reference screenshots in `docs/command_center_screenshots/`:
-  - `st_home.png`
-  - `st_megamenu.png`
-  - `st_palette.png`
-  - `st_performance_analytics.png`
-  - `st_exec_dashboard_new.png`
-  - `desktop_home_v3.png` (approved v3 standalone reference)
-- Confirm **zero white top strip**, dark-styled Streamlit widgets, working mega-menu hover dropdowns, and working `Ctrl/Cmd+K` jump palette.
+- Every page using `page_header()` automatically gets a **Print Ready** icon button on the right side of the header band.
+- Clicking **Print Ready** switches the entire shell to a clean white executive print layout (light header, inputs, sections, KPI strip, status table, deliverable cards), hides the top nav bar and interactive-only buttons, and displays a sticky bar with **Print / Save as PDF** (`window.print()`) and **Back to Dark**.
+- Native `@media print` rules in `app_shell/theme.css` enforce the same light print layout even if the user presses `Ctrl/Cmd+P` directly (standing rule: *screen stays dark, print is always light*).
+- **Approved dashboard templates are NOT edited:** Each approved dashboard iframe already has its own Print Ready / `@media print` styling. Note that browser printing of the parent Streamlit page cannot reach inside cross-document iframe stylesheets unless the iframe itself triggers `@media print` (which modern Chrome/Edge do when printing the parent page, though for full multi-page dashboard PDF exports the dashboard's own Print Ready button remains available).
 
 ---
 
-## 6. Hard Guardrails
+## 7. Reference Screenshots (`docs/command_center_screenshots/`)
 
-- **No visual/CSS edits** to `app_shell/theme.css`, `app_shell/command_center.html`, or any of the six approved dashboard templates.
-- **No real Merck data, account codes, counterparties, `.xlsx`/`.xlsm`, or logo files** committed to any public repository.
-- Use **"Onshore"** (never "Domestic") and **"4ZTI"** for the offshore pool.
-- Re-run the Section 1 SHA-256 verification script after migration and report back with the hash check output and screenshots of every migrated page.
+Compare each migrated page at `1920×1080` against:
+- `st_home.png`, `st_megamenu.png`, `st_megamenu_trading.png`, `st_palette.png`
+- `st_fullscreen_state.png`
+- `st_performance_analytics.png`, `st_exec_dashboard_new.png`
+- `st_daily_trading_default.png`, `st_daily_trading_cp_ladder.png`
+- `st_run_forecast.png`, `st_run_forecast_bottom.png`, `st_run_forecast_print_ready.png`

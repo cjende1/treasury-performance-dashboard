@@ -789,3 +789,742 @@ div[data-testid="stDateInput"] input::placeholder {
   color: #F4F8FB !important;
   opacity: 0.92 !important;
 }
+
+/* ── Full-screen header toggle, resume pill & graceful fallback ── */
+.tcc-fs-btn,
+.tcc-fs-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  background: rgba(13, 27, 46, 0.85);
+  border: 1px solid var(--tcc-border);
+  border-radius: 3px;
+  color: var(--tcc-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+}
+.tcc-fs-btn:hover,
+.tcc-fs-resume:hover {
+  border-color: var(--tcc-aqua);
+  color: var(--tcc-aqua);
+  background: rgba(0, 133, 124, 0.16);
+}
+.tcc-fs-btn.active {
+  border-color: var(--tcc-aqua);
+  color: var(--tcc-aqua);
+  background: rgba(0, 133, 124, 0.18);
+}
+.tcc-fs-resume {
+  display: none;
+  border-color: rgba(191, 237, 51, 0.48);
+  color: var(--tcc-lime);
+  background: rgba(191, 237, 51, 0.08);
+}
+.tcc-fs-resume.visible {
+  display: inline-flex;
+}
+.tcc-fs-esc {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  padding: 1px 4px;
+  border: 1px solid rgba(115, 240, 212, 0.32);
+  border-radius: 2px;
+  color: var(--tcc-aqua);
+}
+html.tcc-fs-fallback .block-container,
+html.tcc-fs-fallback [data-testid="stMainBlockContainer"] {
+  max-width: 100% !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  padding-bottom: 16px !important;
+}
+
+/* ── Mega-menu sub-links ── */
+.tcc-sublinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px 8px 8px 12px;
+  margin-top: 2px;
+  border-top: 1px solid rgba(115, 240, 212, 0.12);
+}
+.tcc-sublink {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: rgba(13, 27, 46, 0.9);
+  border: 1px solid var(--tcc-border);
+  color: var(--tcc-muted) !important;
+  font-size: 11px;
+  text-decoration: none !important;
+  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+}
+.tcc-sublink:hover {
+  border-color: var(--tcc-aqua);
+  color: var(--tcc-aqua) !important;
+  background: rgba(0, 133, 124, 0.16);
+}
+
+/* ── Page header status chips ── */
+.tcc-header-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.tcc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 2px;
+  font-size: 11.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: rgba(0, 133, 124, 0.14);
+  border: 1px solid rgba(115, 240, 212, 0.28);
+  color: var(--tcc-aqua);
+}
+.tcc-chip.neutral {
+  background: rgba(13, 27, 46, 0.85);
+  border-color: var(--tcc-border);
+  color: var(--tcc-muted);
+}
+
+/* ── Dark st.tabs ── */
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+  background: rgba(12, 24, 41, 0.72) !important;
+  border-bottom: 1px solid var(--tcc-border) !important;
+  gap: 4px !important;
+  padding: 4px 6px 0 6px !important;
+  border-radius: 4px 4px 0 0 !important;
+}
+[data-testid="stTabs"] button[data-baseweb="tab"] {
+  background: transparent !important;
+  color: var(--tcc-muted) !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 2px 2px 0 0 !important;
+  padding: 8px 14px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+[data-testid="stTabs"] button[data-baseweb="tab"]:hover {
+  color: var(--tcc-text) !important;
+  background: rgba(0, 133, 124, 0.10) !important;
+}
+[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] {
+  color: var(--tcc-aqua) !important;
+  border-bottom: 2px solid var(--tcc-aqua) !important;
+  background: rgba(0, 133, 124, 0.14) !important;
+}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+  background-color: var(--tcc-aqua) !important;
+}
+
+/* ── Dark st.number_input + +/- steppers ── */
+[data-testid="stNumberInput"] [data-baseweb="input"],
+[data-testid="stNumberInput"] [data-baseweb="base-input"],
+[data-testid="stNumberInput"] input {
+  background-color: var(--tcc-surface-2) !important;
+  color: var(--tcc-text) !important;
+  -webkit-text-fill-color: var(--tcc-text) !important;
+  border-color: var(--tcc-border) !important;
+}
+[data-testid="stNumberInput"] button,
+[data-testid="stNumberInputStepDown"],
+[data-testid="stNumberInputStepUp"] {
+  background-color: rgba(12, 24, 41, 0.95) !important;
+  border-left: 1px solid var(--tcc-border) !important;
+  color: var(--tcc-muted) !important;
+}
+[data-testid="stNumberInput"] button:hover,
+[data-testid="stNumberInputStepDown"]:hover,
+[data-testid="stNumberInputStepUp"]:hover {
+  background-color: rgba(0, 133, 124, 0.24) !important;
+  color: var(--tcc-aqua) !important;
+}
+[data-testid="stNumberInput"] button svg {
+  fill: var(--tcc-text) !important;
+  color: var(--tcc-text) !important;
+}
+
+/* ── Dark st.radio & subview_tabs (query-param driven dark tab bar) ── */
+[data-testid="stRadio"] > div[role="radiogroup"] {
+  gap: 8px !important;
+}
+[data-testid="stRadio"] label {
+  background: rgba(13, 27, 46, 0.85) !important;
+  border: 1px solid var(--tcc-border) !important;
+  border-radius: 3px !important;
+  padding: 5px 11px !important;
+  color: var(--tcc-muted) !important;
+}
+[data-testid="stRadio"] label:has(input:checked) {
+  border-color: var(--tcc-aqua) !important;
+  background: rgba(0, 133, 124, 0.18) !important;
+  color: var(--tcc-text) !important;
+}
+[data-testid="stRadio"] label p {
+  color: inherit !important;
+  font-size: 12.5px !important;
+}
+
+/* subview_tabs container turns horizontal radio into architectural Merck Teal tabs */
+div:has(> .tcc-subtabs-anchor) [data-testid="stRadio"] > div[role="radiogroup"] {
+  border-bottom: 1px solid var(--tcc-border) !important;
+  padding-bottom: 0 !important;
+  gap: 4px !important;
+  flex-wrap: wrap !important;
+}
+div:has(> .tcc-subtabs-anchor) [data-testid="stRadio"] label {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 2px 2px 0 0 !important;
+  padding: 8px 14px !important;
+  margin-bottom: -1px !important;
+  color: var(--tcc-muted) !important;
+}
+div:has(> .tcc-subtabs-anchor) [data-testid="stRadio"] label > div:first-child {
+  display: none !important;
+}
+div:has(> .tcc-subtabs-anchor) [data-testid="stRadio"] label:hover {
+  color: var(--tcc-text) !important;
+  background: rgba(0, 133, 124, 0.10) !important;
+}
+div:has(> .tcc-subtabs-anchor) [data-testid="stRadio"] label:has(input:checked) {
+  color: var(--tcc-aqua) !important;
+  border-bottom: 2px solid var(--tcc-aqua) !important;
+  background: rgba(0, 133, 124, 0.15) !important;
+}
+
+/* ── Dark st.expander, st.download_button, st.info/alert ── */
+[data-testid="stExpander"] {
+  background: rgba(12, 24, 41, 0.72) !important;
+  border: 1px solid var(--tcc-border) !important;
+  border-radius: 4px !important;
+}
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary p {
+  color: var(--tcc-text) !important;
+  font-size: 13px !important;
+}
+.stDownloadButton > button {
+  background: rgba(13, 27, 46, 0.92) !important;
+  border: 1px solid rgba(115, 240, 212, 0.30) !important;
+  color: var(--tcc-aqua) !important;
+  border-radius: 3px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+.stDownloadButton > button:hover {
+  background: rgba(0, 133, 124, 0.22) !important;
+  border-color: var(--tcc-aqua) !important;
+  color: var(--tcc-text) !important;
+}
+[data-testid="stAlert"] {
+  background: rgba(0, 133, 124, 0.10) !important;
+  border: 1px solid rgba(115, 240, 212, 0.24) !important;
+  color: var(--tcc-text) !important;
+  border-radius: 4px !important;
+}
+[data-testid="stAlert"] p {
+  color: var(--tcc-text) !important;
+}
+
+/* ── Operational page helpers: kpi_strip, section, status_table, deliverable_card ── */
+.tcc-kpi-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, rgba(12, 24, 41, 0.95) 0%, rgba(9, 19, 34, 0.95) 100%);
+  border: 1px solid var(--tcc-border);
+  border-left: 3px solid var(--tcc-teal);
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+.tcc-kpi-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+}
+.tcc-kpi-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tcc-kpi-label {
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--tcc-muted);
+}
+.tcc-kpi-value {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--tcc-text);
+}
+.tcc-ready-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: rgba(0, 133, 124, 0.18);
+  border: 1px solid rgba(115, 240, 212, 0.42);
+  color: var(--tcc-aqua);
+}
+.tcc-ready-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tcc-lime);
+}
+
+.tcc-section-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 8px 0;
+  margin: 4px 0 12px 0;
+  border-bottom: 1px solid rgba(115, 240, 212, 0.24);
+}
+.tcc-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tcc-aqua);
+  margin: 0;
+}
+.tcc-section-badge {
+  font-size: 11px;
+  color: var(--tcc-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tcc-action-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: linear-gradient(90deg, rgba(0, 133, 124, 0.18) 0%, rgba(12, 24, 41, 0.94) 65%);
+  border: 1px solid rgba(115, 240, 212, 0.30);
+  border-radius: 4px;
+  margin: 8px 0 14px 0;
+}
+.tcc-action-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--tcc-text);
+  margin: 0 0 2px 0;
+}
+.tcc-action-sub {
+  font-size: 12px;
+  color: var(--tcc-muted);
+  margin: 0;
+}
+
+.tcc-status-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(12, 24, 41, 0.88);
+  border: 1px solid var(--tcc-border);
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 12.5px;
+  margin-bottom: 14px;
+}
+.tcc-status-table th {
+  text-align: left;
+  padding: 9px 14px;
+  font-size: 10.5px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--tcc-muted);
+  background: rgba(9, 19, 34, 0.95);
+  border-bottom: 1px solid var(--tcc-border);
+}
+.tcc-status-table td {
+  padding: 9px 14px;
+  color: var(--tcc-text);
+  border-bottom: 1px solid rgba(26, 43, 69, 0.65);
+}
+.tcc-status-table tr:last-child td {
+  border-bottom: none;
+}
+.tcc-st-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(0, 133, 124, 0.18);
+  border: 1px solid rgba(115, 240, 212, 0.36);
+  color: var(--tcc-aqua);
+}
+.tcc-st-badge.warn {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.40);
+  color: #FCD34D;
+}
+
+.tcc-deliv-card {
+  background: rgba(12, 24, 41, 0.92);
+  border: 1px solid var(--tcc-border);
+  border-top: 2px solid var(--tcc-teal);
+  border-radius: 4px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  min-height: 92px;
+}
+.tcc-deliv-badge {
+  font-size: 10px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--tcc-aqua);
+  margin-bottom: 4px;
+}
+.tcc-deliv-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--tcc-text);
+  margin-bottom: 3px;
+}
+.tcc-deliv-meta {
+  font-size: 11.5px;
+  color: var(--tcc-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ── Print Ready button & banner + light print mode (standing rule: screen dark, print always light) ── */
+.tcc-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.tcc-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 3px;
+  background: rgba(13, 27, 46, 0.9);
+  border: 1px solid rgba(115, 240, 212, 0.30);
+  color: var(--tcc-aqua);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 140ms ease;
+}
+.tcc-print-btn:hover {
+  background: rgba(0, 133, 124, 0.22);
+  border-color: var(--tcc-aqua);
+  color: var(--tcc-text);
+}
+#tcc-print-bar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 9995;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  background: #F1F5F9;
+  border-bottom: 2px solid #00857C;
+  color: #0C2340;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+}
+html.tcc-print-mode #tcc-print-bar {
+  display: flex;
+}
+.tcc-print-bar-actions {
+  display: inline-flex;
+  gap: 8px;
+}
+.tcc-print-bar-btn {
+  padding: 6px 12px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0C2340;
+}
+.tcc-print-bar-btn.primary {
+  background: #00857C;
+  border-color: #00857C;
+  color: #FFFFFF;
+}
+
+/* Light print view (active when html.tcc-print-mode is set) */
+html.tcc-print-mode,
+html.tcc-print-mode body,
+html.tcc-print-mode [data-testid="stAppViewContainer"],
+html.tcc-print-mode [data-testid="stMain"] {
+  background: #FFFFFF !important;
+  color: #0C2340 !important;
+}
+html.tcc-print-mode .tcc-topbar-wrap,
+html.tcc-print-mode #tcc-palette-overlay,
+html.tcc-print-mode .tcc-home-link,
+html.tcc-print-mode .tcc-print-btn,
+html.tcc-print-mode .stButton,
+html.tcc-print-mode .stDownloadButton {
+  display: none !important;
+}
+html.tcc-print-mode .block-container,
+html.tcc-print-mode [data-testid="stMainBlockContainer"] {
+  padding-top: 18px !important;
+}
+html.tcc-print-mode .tcc-page-header,
+html.tcc-print-mode .tcc-kpi-strip,
+html.tcc-print-mode .tcc-action-banner,
+html.tcc-print-mode .tcc-deliv-card,
+html.tcc-print-mode .tcc-dashboard-mount,
+html.tcc-print-mode details.tcc-ds-pill,
+html.tcc-print-mode [data-testid="stVerticalBlockBorderWrapper"],
+html.tcc-print-mode [data-testid="stVerticalBlockBorderWrapper"] > div,
+html.tcc-print-mode [data-testid="stExpander"],
+html.tcc-print-mode [data-testid="stAlert"] {
+  background: #FFFFFF !important;
+  color: #0C2340 !important;
+  border-color: #CBD5E1 !important;
+  box-shadow: none !important;
+}
+html.tcc-print-mode .tcc-page-title,
+html.tcc-print-mode .tcc-kpi-value,
+html.tcc-print-mode .tcc-action-title,
+html.tcc-print-mode .tcc-deliv-title,
+html.tcc-print-mode .tcc-mount-title,
+html.tcc-print-mode .tcc-status-table td,
+html.tcc-print-mode [data-testid="stExpander"] summary,
+html.tcc-print-mode [data-testid="stExpander"] summary p,
+html.tcc-print-mode [data-testid="stAlert"] p,
+html.tcc-print-mode label,
+html.tcc-print-mode [data-baseweb="select"] *,
+html.tcc-print-mode [data-baseweb="input"] *,
+html.tcc-print-mode [data-baseweb="base-input"] *,
+html.tcc-print-mode div[data-testid="stDateInput"] input,
+html.tcc-print-mode div[data-testid="stSelectbox"] * {
+  color: #0C2340 !important;
+  -webkit-text-fill-color: #0C2340 !important;
+}
+html.tcc-print-mode [data-baseweb="input"],
+html.tcc-print-mode [data-baseweb="base-input"],
+html.tcc-print-mode [data-baseweb="input"] > div,
+html.tcc-print-mode [data-baseweb="base-input"] > div,
+html.tcc-print-mode [data-baseweb="select"] > div,
+html.tcc-print-mode [data-baseweb="select"] > div > div,
+html.tcc-print-mode [data-testid="stRadio"] label {
+  background-color: #F8FAFC !important;
+  border-color: #CBD5E1 !important;
+}
+html.tcc-print-mode .tcc-page-sub,
+html.tcc-print-mode .tcc-crumb,
+html.tcc-print-mode .tcc-kpi-label,
+html.tcc-print-mode .tcc-action-sub,
+html.tcc-print-mode .tcc-deliv-meta,
+html.tcc-print-mode .tcc-mount-copy,
+html.tcc-print-mode .tcc-ds-body,
+html.tcc-print-mode .tcc-section-badge {
+  color: #475569 !important;
+}
+html.tcc-print-mode .tcc-section-title,
+html.tcc-print-mode .tcc-deliv-badge,
+html.tcc-print-mode .tcc-chip,
+html.tcc-print-mode .tcc-ready-pill,
+html.tcc-print-mode .tcc-st-badge,
+html.tcc-print-mode .tcc-mount-badge,
+html.tcc-print-mode code {
+  color: #006B64 !important;
+  background: #F0FDF9 !important;
+  border-color: #99E2D8 !important;
+}
+html.tcc-print-mode .tcc-status-table {
+  background: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+}
+html.tcc-print-mode .tcc-status-table th {
+  background: #F1F5F9 !important;
+  color: #334155 !important;
+  border-bottom-color: #CBD5E1 !important;
+}
+html.tcc-print-mode .tcc-status-table td {
+  border-bottom-color: #E2E8F0 !important;
+}
+
+/* Native @media print — always light even without clicking Print Ready */
+@media print {
+  html, body,
+  [data-testid="stAppViewContainer"],
+  [data-testid="stMain"] {
+    background: #FFFFFF !important;
+    color: #0C2340 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .tcc-topbar-wrap,
+  #tcc-palette-overlay,
+  #tcc-print-bar,
+  .tcc-home-link,
+  .tcc-print-btn,
+  .stButton,
+  .stDownloadButton,
+  header[data-testid="stHeader"],
+  [data-testid="stToolbar"],
+  [data-testid="stSidebar"],
+  footer {
+    display: none !important;
+  }
+  .block-container,
+  [data-testid="stMainBlockContainer"] {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .tcc-page-header,
+  .tcc-kpi-strip,
+  .tcc-action-banner,
+  .tcc-deliv-card,
+  .tcc-dashboard-mount,
+  details.tcc-ds-pill,
+  [data-testid="stVerticalBlockBorderWrapper"],
+  [data-testid="stVerticalBlockBorderWrapper"] > div,
+  [data-testid="stExpander"],
+  [data-testid="stAlert"] {
+    background: #FFFFFF !important;
+    color: #0C2340 !important;
+    border-color: #CBD5E1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .tcc-page-title, .tcc-kpi-value, .tcc-action-title, .tcc-deliv-title,
+  .tcc-mount-title, .tcc-status-table td, label,
+  [data-baseweb="select"] *, [data-baseweb="input"] *, [data-baseweb="base-input"] * {
+    color: #0C2340 !important;
+    -webkit-text-fill-color: #0C2340 !important;
+  }
+  .tcc-status-table th {
+    background: #F1F5F9 !important;
+    color: #334155 !important;
+  }
+  .tcc-section-title, .tcc-deliv-badge, .tcc-chip, .tcc-ready-pill, .tcc-st-badge, code {
+    color: #006B64 !important;
+    background: #F0FDF9 !important;
+    border-color: #99E2D8 !important;
+  }
+}
+
+/* ── Streamlit 1.69 dark fixes for stNumberInput, stRadio, subview_tabs, stAlert ── */
+[data-testid="stNumberInputContainer"],
+[data-testid="stNumberInput"] > div,
+[data-testid="stNumberInput"] > div > div,
+[data-testid="stNumberInput"] [data-baseweb="input"],
+[data-testid="stNumberInput"] [data-baseweb="base-input"] {
+  background-color: var(--tcc-surface-2) !important;
+  border-color: var(--tcc-border) !important;
+  color: var(--tcc-text) !important;
+}
+[data-testid="stNumberInput"] input {
+  background-color: transparent !important;
+  color: #F4F8FB !important;
+  -webkit-text-fill-color: #F4F8FB !important;
+}
+
+[data-testid="stRadio"] label,
+[data-testid="stRadio"] label p,
+[data-testid="stRadio"] label span,
+[data-testid="stRadio"] [data-testid="stMarkdownContainer"] p {
+  color: #C5D4E6 !important;
+  -webkit-text-fill-color: #C5D4E6 !important;
+}
+[data-testid="stRadio"] label:has(input:checked),
+[data-testid="stRadio"] label:has(input:checked) p,
+[data-testid="stRadio"] label:has(input:checked) [data-testid="stMarkdownContainer"] p {
+  color: #73F0D4 !important;
+  -webkit-text-fill-color: #73F0D4 !important;
+}
+
+/* subview_tabs architectural Merck Teal tab bar */
+[data-testid="stVerticalBlock"]:has(.tcc-subtabs-anchor) [data-testid="stRadio"] > div[role="radiogroup"] {
+  border-bottom: 1px solid var(--tcc-border) !important;
+  padding-bottom: 0 !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+[data-testid="stVerticalBlock"]:has(.tcc-subtabs-anchor) [data-testid="stRadio"] label {
+  background: rgba(12, 24, 41, 0.55) !important;
+  border: 1px solid transparent !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 3px 3px 0 0 !important;
+  padding: 8px 14px !important;
+  margin-bottom: -1px !important;
+}
+[data-testid="stVerticalBlock"]:has(.tcc-subtabs-anchor) [data-testid="stRadio"] label > div:first-child {
+  display: none !important;
+}
+[data-testid="stVerticalBlock"]:has(.tcc-subtabs-anchor) [data-testid="stRadio"] label:hover {
+  background: rgba(0, 133, 124, 0.12) !important;
+}
+[data-testid="stVerticalBlock"]:has(.tcc-subtabs-anchor) [data-testid="stRadio"] label:has(input:checked) {
+  background: rgba(0, 133, 124, 0.18) !important;
+  border-color: rgba(115, 240, 212, 0.22) !important;
+  border-bottom: 2px solid var(--tcc-aqua) !important;
+}
+
+/* st.info / stAlert dark container */
+[data-testid="stAlert"],
+[data-testid="stAlert"] > div,
+[data-testid="stAlertContainer"] {
+  background-color: rgba(0, 133, 124, 0.12) !important;
+  border: 1px solid rgba(115, 240, 212, 0.26) !important;
+  color: #E2ECF5 !important;
+}
+[data-testid="stAlert"] p,
+[data-testid="stAlertContainer"] p {
+  color: #E2ECF5 !important;
+  -webkit-text-fill-color: #E2ECF5 !important;
+}
+
+/* Keep light print mode clean for number_input, radio, and alerts */
+html.tcc-print-mode [data-testid="stNumberInputContainer"],
+html.tcc-print-mode [data-testid="stNumberInput"] > div,
+html.tcc-print-mode [data-testid="stNumberInput"] > div > div,
+html.tcc-print-mode [data-testid="stNumberInput"] input,
+html.tcc-print-mode [data-testid="stAlert"],
+html.tcc-print-mode [data-testid="stAlert"] > div,
+html.tcc-print-mode [data-testid="stAlertContainer"] {
+  background-color: #F8FAFC !important;
+  border-color: #CBD5E1 !important;
+  color: #0C2340 !important;
+  -webkit-text-fill-color: #0C2340 !important;
+}
+html.tcc-print-mode [data-testid="stNumberInput"] button {
+  background-color: #F1F5F9 !important;
+  color: #0C2340 !important;
+}
+html.tcc-print-mode [data-testid="stRadio"] label,
+html.tcc-print-mode [data-testid="stRadio"] label p,
+html.tcc-print-mode [data-testid="stAlert"] p,
+html.tcc-print-mode [data-testid="stAlertContainer"] p {
+  color: #0C2340 !important;
+  -webkit-text-fill-color: #0C2340 !important;
+}

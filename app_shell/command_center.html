@@ -886,6 +886,63 @@
     .hero-logo-slot { border-right: none; padding-right: 0; }
   }
 
+
+  /* Additive deep-link sub-views (Trading tile & mega-menu) */
+  .mega-sublinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 6px 10px 8px 14px;
+    border-top: 1px solid rgba(115, 240, 212, 0.10);
+    margin-top: 4px;
+  }
+  .mega-sublink {
+    background: rgba(12, 24, 41, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    padding: 3px 7px;
+    cursor: pointer;
+    transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+  }
+  .mega-sublink:hover {
+    border-color: var(--merck-aqua);
+    color: var(--merck-aqua);
+    background: rgba(0, 133, 124, 0.16);
+  }
+  .tile-sublinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 220ms ease, opacity 180ms ease;
+  }
+  .tile:hover .tile-sublinks,
+  .tile:focus-within .tile-sublinks {
+    max-height: 92px;
+    opacity: 1;
+  }
+  .tile-sublink {
+    background: rgba(6, 13, 26, 0.78);
+    border: 1px solid rgba(115, 240, 212, 0.24);
+    border-radius: 2px;
+    color: var(--text-muted);
+    font-size: 10.5px;
+    padding: 2px 7px;
+    cursor: pointer;
+    transition: all 140ms ease;
+  }
+  .tile-sublink:hover {
+    border-color: var(--merck-aqua);
+    color: var(--merck-aqua);
+    background: rgba(0, 133, 124, 0.22);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -1106,8 +1163,21 @@
     {
       id: "trading",
       label: "Trading",
+      wide: true,
       items: [
-        { id: "trading", title: "Trading", desc: "Commercial paper ladder, daily blotter sync, and execution analytics." }
+        {
+          id: "trading",
+          title: "Daily Trading",
+          desc: "Commercial paper ladder, breakeven & horizon analytics, and daily blotter execution.",
+          subViews: [
+            { slug: "breakeven-analysis", title: "Breakeven Analysis" },
+            { slug: "breakeven-analysis-enhanced", title: "Breakeven Analysis (Enhanced)" },
+            { slug: "horizon-analysis", title: "Horizon Analysis" },
+            { slug: "cp-maturity-ladder", title: "CP Maturity Ladder" },
+            { slug: "show-the-math", title: "Show the Math" },
+            { slug: "horizon-show-the-math", title: "Horizon Show the Math" }
+          ]
+        }
       ]
     },
     {
@@ -1158,6 +1228,11 @@
                   <div class="mega-item-desc">${it.desc}</div>
                 </div>
               </button>
+              ${it.subViews && it.subViews.length ? `
+                <div class="mega-sublinks">
+                  ${it.subViews.map(sv => `<button class="mega-sublink" type="button" data-nav="${it.id}" data-view="${sv.slug}">${sv.title}</button>`).join("")}
+                </div>
+              ` : ""}
             `).join("")}
           </div>
         </div>
@@ -1177,7 +1252,7 @@
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         openMenuId = null;
-        navigateTo(btn.getAttribute("data-nav"));
+        navigateTo(btn.getAttribute("data-nav"), btn.getAttribute("data-view") || null);
       });
     });
   }
@@ -1240,6 +1315,13 @@
         <div class="tile-body">
           <div class="tile-title">${t.title}</div>
           <div class="tile-desc">${t.desc}</div>
+          ${(() => {
+            const p = ALL_PAGES.find(x => x.id === t.pageId);
+            if (!p || !p.subViews || !p.subViews.length) return "";
+            return '<div class="tile-sublinks">' + p.subViews.map(sv =>
+              '<span class="tile-sublink" role="link" tabindex="0" data-nav="' + t.pageId + '" data-view="' + sv.slug + '">' + sv.title + '</span>'
+            ).join("") + '</div>';
+          })()}
         </div>
         <div class="tile-footer">
           <span>${t.span === "featured" ? "Primary Daily View" : "Open Workspace"}</span>
@@ -1248,12 +1330,15 @@
       </button>
     `).join("");
 
-    grid.querySelectorAll("[data-nav]").forEach(btn => {
-      btn.addEventListener("click", () => navigateTo(btn.getAttribute("data-nav")));
+    grid.querySelectorAll("[data-nav]").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        navigateTo(el.getAttribute("data-nav"), el.getAttribute("data-view") || null);
+      });
     });
   }
 
-  function navigateTo(pageId) {
+  function navigateTo(pageId, viewSlug) {
     const page = ALL_PAGES.find(p => p.id === pageId) || ALL_PAGES[0];
     currentPageId = page.id;
     openMenuId = null;

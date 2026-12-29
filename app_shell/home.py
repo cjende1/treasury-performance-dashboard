@@ -12,7 +12,6 @@ from .shell import (
     render_top_nav,
 )
 
-# Map homepage mockup pageIds to Streamlit url_paths
 _TILE_ROUTE_MAP: dict[str, str] = {
     "command-center": "/",
     "executive-dashboard": "/executive_dashboard_new",
@@ -41,7 +40,6 @@ def build_embedded_home_html(
     """Prepare the approved command_center.html for seamless embedding under render_top_nav."""
     src = (html_path or COMMAND_CENTER_HTML_PATH).read_text(encoding="utf-8")
 
-    # Inject local logo data URI if assets/merck_logo.svg exists on the work machine
     logo_uri = load_logo_data_uri()
     if logo_uri:
         src = src.replace('src="assets/merck_logo.svg"', f'src="{logo_uri}"')
@@ -63,14 +61,27 @@ def build_embedded_home_html(
 <script>
   (function() {{
     const ROUTE_MAP = {json.dumps(route_map)};
+    const QP_MODE = {"true" if query_param_mode else "false"};
     const origNav = window.navigateTo;
-    window.navigateTo = function(pageId) {{
-      const dest = ROUTE_MAP[pageId];
+    window.navigateTo = function(pageId, viewSlug) {{
+      let dest = ROUTE_MAP[pageId];
+      if (dest && viewSlug) {{
+        dest = dest + (QP_MODE || dest.includes("?") ? "&view=" : "?view=") + encodeURIComponent(viewSlug);
+      }}
       if (dest && window.parent && window.parent !== window) {{
-        window.parent.location.assign(dest);
+        // Invoke top-level document Fullscreen API inside the click gesture before navigating
+        if (typeof window.parent.__tccNavigate === "function") {{
+          window.parent.__tccNavigate(dest, {{ fromCommandCenter: true }});
+        }} else {{
+          try {{
+            const el = window.parent.document.documentElement;
+            if (el.requestFullscreen) el.requestFullscreen().catch(() => {{}});
+          }} catch (e) {{}}
+          window.parent.location.assign(dest);
+        }}
         return;
       }}
-      if (typeof origNav === "function") origNav(pageId);
+      if (typeof origNav === "function") origNav(pageId, viewSlug);
     }};
   }})();
 </script>
@@ -79,7 +90,7 @@ def build_embedded_home_html(
 
 
 def render_home(
-    as_of: str = "Dec 28, 2026",
+    as_of: str = "Dec 29, 2026",
     status: str = "Live · Official",
     base_path: str = "",
     query_param_mode: bool = False,
@@ -99,4 +110,4 @@ def render_home(
         base_path=base_path,
         query_param_mode=query_param_mode,
     )
-    components.html(embedded, height=900, scrolling=False)
+    components.html(embedded, height=920, scrolling=False)

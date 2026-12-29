@@ -1,7 +1,11 @@
 """Drop-in Merck Global Treasury dark shell & navigation for Streamlit.
 
-Supports Streamlit >= 1.36 via st.navigation(pages, position="hidden") and
-includes a documented query-param / st.page_link fallback for older versions.
+Supports:
+- Streamlit >= 1.36 via st.navigation(pages, position="hidden") + query-param fallback
+- Full-screen workspace mode on the top-level app document (document.documentElement)
+- Generic deep-link sub-views (?view=<slug>) via subview_tabs()
+- Print Ready toggle in every page_header() + automatic @media print light styles
+- Operational dark-shell helpers: section(), kpi_strip(), status_table(), deliverable_card()
 """
 
 from __future__ import annotations
@@ -11,11 +15,21 @@ from contextlib import contextmanager
 from html import escape
 import json
 from pathlib import Path
+import re
 from typing import Any, Iterator, Sequence
 
 SHELL_DIR = Path(__file__).resolve().parent
 THEME_CSS_PATH = SHELL_DIR / "theme.css"
 COMMAND_CENTER_HTML_PATH = SHELL_DIR / "command_center.html"
+
+TRADING_SUBVIEWS: list[dict[str, str]] = [
+    {"slug": "breakeven-analysis", "title": "Breakeven Analysis"},
+    {"slug": "breakeven-analysis-enhanced", "title": "Breakeven Analysis (Enhanced)"},
+    {"slug": "horizon-analysis", "title": "Horizon Analysis"},
+    {"slug": "cp-maturity-ladder", "title": "CP Maturity Ladder"},
+    {"slug": "show-the-math", "title": "Show the Math"},
+    {"slug": "horizon-show-the-math", "title": "Horizon Show the Math"},
+]
 
 # Complete navigation model mirroring Cash_Forecast_Manager (17 pages, 6 groups)
 NAV_GROUPS: list[dict[str, Any]] = [
@@ -141,13 +155,14 @@ NAV_GROUPS: list[dict[str, Any]] = [
     {
         "id": "trading",
         "label": "Trading",
-        "wide": False,
+        "wide": True,
         "items": [
             {
                 "id": "trading",
                 "url_path": "trading",
                 "title": "Trading",
-                "desc": "Commercial paper ladder, daily blotter sync, and execution analytics.",
+                "desc": "Daily Trading CP ladder, breakeven & horizon analytics, and blotter execution.",
+                "sub_views": TRADING_SUBVIEWS,
             },
         ],
     },
@@ -173,21 +188,115 @@ ALL_PAGES: list[dict[str, Any]] = [
 ]
 
 
-def _page_href(url_path: str, base_path: str = "", query_param_mode: bool = False) -> str:
+def slugify(label: str) -> str:
+    """Convert a human-readable sub-view label to a URL-safe slug."""
+    s = re.sub(r"[^a-z0-9]+", "-", label.strip().lower()).strip("-")
+    return s or "view"
+
+
+def _normalize_subview_options(
+    options: Sequence[str | tuple[str, str] | dict[str, str]],
+) -> list[tuple[str, str]]:
+    """Normalize subview options into a list of (slug, title) pairs."""
+    out: list[tuple[str, str]] = []
+    for opt in options:
+        if isinstance(opt, dict):
+            title = str(opt.get("title") or opt.get("label") or opt.get("slug") or "")
+            slug = str(opt.get("slug") or slugify(title))
+            out.append((slug, title))
+        elif isinstance(opt, tuple) and len(opt) >= 2:
+            out.append((str(opt[0]), str(opt[1])))
+        else:
+            title = str(opt)
+            out.append((slugify(title), title))
+    return out
+
+
+def parse_subview_param(
+    options: Sequence[str | tuple[str, str] | dict[str, str]],
+    raw_value: Any = None,
+) -> str:
+    """Validate a ?view= query param value against options; return matched slug or default."""
+    norm = _normalize_subview_options(options)
+    if not norm:
+        raise ValueError("subview_tabs requires at least one option")
+    if isinstance(raw_value, (list, tuple)):
+        raw_value = raw_value[0] if raw_value else None
+    if raw_value is None:
+        return norm[0][0]
+    candidate = str(raw_value).strip().lower()
+    for slug, title in norm:
+        if candidate == slug.lower() or candidate == title.lower() or candidate == slugify(title):
+            return slug
+    return norm[0][0]
+
+
+def subview_tabs(
+    options: Sequence[str | tuple[str, str] | dict[str, str]],
+    key: str = "subview",
+    param: str = "view",
+) -> str:
+    """Render dark tab-style navigation driven by ?view=<slug> and return selected slug."""
+    import streamlit as st
+
+    norm = _normalize_subview_options(options)
+    slug_to_title = {slug: title for slug, title in norm}
+    title_to_slug = {title: slug for slug, title in norm}
+    titles = [title for _, title in norm]
+
+    qp = getattr(st, "query_params", {})
+    raw_qp = qp.get(param) if hasattr(qp, "get") else None
+    qp_slug = parse_subview_param(norm, raw_qp)
+
+    # Sync widget state when arriving via a deep link (?view=<slug>)
+    last_qp_key = f"__tcc_last_qp_{key}"
+    if raw_qp is not None and st.session_state.get(last_qp_key) != qp_slug:
+        st.session_state[key] = slug_to_title[qp_slug]
+        st.session_state[last_qp_key] = qp_slug
+
+    default_idx = next((i for i, (s, _) in enumerate(norm) if s == qp_slug), 0)
+
+    box = st.container()
+    with box:
+        st.markdown('<span class="tcc-subtabs-anchor" style="display:none"></span>', unsafe_allow_html=True)
+        selected_title = st.radio(
+            label="Sub-view",
+            options=titles,
+            index=default_idx,
+            horizontal=True,
+            label_visibility="collapsed",
+            key=key,
+        )
+
+    selected_slug = title_to_slug.get(selected_title, norm[0][0])
+    st.session_state[last_qp_key] = selected_slug
+    try:
+        if hasattr(st, "query_params") and st.query_params.get(param) != selected_slug:
+            st.query_params[param] = selected_slug
+    except Exception:
+        pass
+    return selected_slug
+
+
+def _page_href(
+    url_path: str,
+    base_path: str = "",
+    query_param_mode: bool = False,
+    view: str | None = None,
+) -> str:
     if query_param_mode:
-        return f"?page={url_path}"
+        base = f"?page={url_path}"
+        return f"{base}&view={view}" if view else base
     prefix = base_path.rstrip("/")
     if not url_path or url_path == "command_center":
-        return f"{prefix}/" if prefix else "/"
-    return f"{prefix}/{url_path.lstrip('/')}"
+        base = f"{prefix}/" if prefix else "/"
+    else:
+        base = f"{prefix}/{url_path.lstrip('/')}"
+    return f"{base}?view={view}" if view else base
 
 
 def load_logo_data_uri(logo_path: str | Path | None = None) -> str | None:
-    """Return a data URI if local assets/merck_logo.svg exists, else None.
-
-    The official logo is never committed to the repository; placing it locally
-    on the work computer enables automatic display in both the top bar and hero.
-    """
+    """Return a data URI if local assets/merck_logo.svg exists, else None."""
     candidates: list[Path] = []
     if logo_path is not None:
         candidates.append(Path(logo_path))
@@ -220,13 +329,13 @@ def apply_theme() -> None:
 
 def build_top_nav_html(
     active_page: str = "command_center",
-    as_of: str = "Dec 28, 2026",
+    as_of: str = "Dec 29, 2026",
     status: str = "Live · Official",
     base_path: str = "",
     query_param_mode: bool = False,
     logo_data_uri: str | None = None,
 ) -> str:
-    """Build pure HTML for the native parent-DOM top mega-menu bar."""
+    """Build pure HTML for the native parent-DOM top mega-menu bar + Full Screen controls."""
     home_href = _page_href("command_center", base_path, query_param_mode)
     if logo_data_uri:
         logo_markup = f'<img class="tcc-logo-img" src="{logo_data_uri}" alt="Merck" />'
@@ -245,11 +354,20 @@ def build_top_nav_html(
         for it in group["items"]:
             href = _page_href(it["url_path"], base_path, query_param_mode)
             cur_cls = " current" if (it["id"] == active_page or it["url_path"] == active_page) else ""
+            sub_views = it.get("sub_views") or []
+            sub_html = ""
+            if sub_views:
+                links = "".join(
+                    f'<a class="tcc-sublink" href="{escape(_page_href(it["url_path"], base_path, query_param_mode, view=sv["slug"]))}" target="_self" data-tcc-nav="1">'
+                    f'{escape(sv["title"])}</a>'
+                    for sv in sub_views
+                )
+                sub_html = f'<div class="tcc-sublinks">{links}</div>'
             items_html.append(
-                f'<a class="tcc-mega-item{cur_cls}" href="{escape(href)}" target="_self">'
+                f'<a class="tcc-mega-item{cur_cls}" href="{escape(href)}" target="_self" data-tcc-nav="1">'
                 f'<div class="tcc-mega-title">{escape(it["title"])}</div>'
                 f'<div class="tcc-mega-desc">{escape(it["desc"])}</div>'
-                f"</a>"
+                f"</a>{sub_html}"
             )
         groups_html.append(
             f'<div class="tcc-nav-group" data-group="{escape(group["id"])}">'
@@ -263,13 +381,15 @@ def build_top_nav_html(
     return (
         '<div class="tcc-topbar-wrap">'
         '<div class="tcc-topbar-inner">'
-        f'<a class="tcc-brand" href="{escape(home_href)}" target="_self">'
+        f'<a class="tcc-brand" href="{escape(home_href)}" target="_self" data-tcc-nav="1">'
         f"{logo_markup}"
         '<span class="tcc-brand-sep"></span>'
         '<span class="tcc-brand-sub">Global Treasury</span>'
         "</a>"
         f'<nav class="tcc-nav" aria-label="Primary navigation">{"".join(groups_html)}</nav>'
         '<div class="tcc-right">'
+        '<button class="tcc-fs-resume" id="tcc-fs-resume" type="button" title="Resume full-screen workspace">&#x26F6; Enter full screen</button>'
+        '<button class="tcc-fs-btn" id="tcc-fs-toggle" type="button" title="Toggle full-screen workspace (Esc to exit)">&#x26F6; Full Screen</button>'
         '<button class="tcc-cmdk" id="tcc-cmdk-trigger" type="button">'
         '<span>Jump to</span><span class="tcc-kbd">Ctrl K</span>'
         "</button>"
@@ -281,21 +401,38 @@ def build_top_nav_html(
     )
 
 
-def _render_palette_binder(base_path: str = "", query_param_mode: bool = False) -> None:
-    """Mount a 0px helper that binds Ctrl/Cmd+K & search modal in the parent DOM."""
+def _render_shell_runtime(
+    active_page: str = "command_center",
+    base_path: str = "",
+    query_param_mode: bool = False,
+) -> None:
+    """Mount a 0px helper in the parent DOM for Ctrl+K palette, Full-Screen workspace mode, and Print Ready toggle."""
     import streamlit.components.v1 as components
 
-    pages_payload = [
-        {
-            "id": p["id"],
-            "title": p["title"],
-            "desc": p["desc"],
-            "group": p["group_label"],
-            "href": _page_href(p["url_path"], base_path, query_param_mode),
-        }
-        for p in ALL_PAGES
-    ]
+    pages_payload: list[dict[str, str]] = []
+    for p in ALL_PAGES:
+        pages_payload.append(
+            {
+                "id": p["id"],
+                "title": p["title"],
+                "desc": p["desc"],
+                "group": p["group_label"],
+                "href": _page_href(p["url_path"], base_path, query_param_mode),
+            }
+        )
+        for sv in p.get("sub_views") or []:
+            pages_payload.append(
+                {
+                    "id": f"{p['id']}__{sv['slug']}",
+                    "title": f"{p['title']} · {sv['title']}",
+                    "desc": f"Direct deep link to {sv['title']} inside {p['title']}.",
+                    "group": p["group_label"],
+                    "href": _page_href(p["url_path"], base_path, query_param_mode, view=sv["slug"]),
+                }
+            )
+
     pages_json = json.dumps(pages_payload).replace("</", "<\\/")
+    is_home_js = "true" if active_page == "command_center" else "false"
 
     script = f"""<script>
 (function() {{
@@ -303,7 +440,116 @@ def _render_palette_binder(base_path: str = "", query_param_mode: bool = False) 
     const pDoc = window.parent.document;
     const pWin = window.parent;
     const PAGES = {pages_json};
+    const IS_HOME = {is_home_js};
+    const FS_KEY = "cc_fullscreen";
 
+    function isNativeFs() {{
+      return Boolean(pDoc.fullscreenElement || pDoc.webkitFullscreenElement);
+    }}
+    function isFallbackFs() {{
+      return pDoc.documentElement.classList.contains("tcc-fs-fallback");
+    }}
+    function isAnyFs() {{
+      return isNativeFs() || isFallbackFs();
+    }}
+
+    function syncFsUI() {{
+      const btn = pDoc.getElementById("tcc-fs-toggle");
+      const resume = pDoc.getElementById("tcc-fs-resume");
+      const active = isAnyFs();
+      const pref = pWin.localStorage && pWin.localStorage.getItem(FS_KEY) === "1";
+      if (btn) {{
+        btn.classList.toggle("active", active);
+        btn.innerHTML = active
+          ? '&#x2715; Exit Full Screen <span class="tcc-fs-esc">Esc</span>'
+          : '&#x26F6; Full Screen';
+      }}
+      if (resume) {{
+        resume.classList.toggle("visible", pref && !active);
+      }}
+    }}
+
+    function requestTopFullscreen() {{
+      try {{ pWin.localStorage && pWin.localStorage.setItem(FS_KEY, "1"); }} catch (e) {{}}
+      if (isNativeFs()) {{ syncFsUI(); return Promise.resolve(true); }}
+      const el = pDoc.documentElement;
+      const fn = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (typeof fn === "function") {{
+        try {{
+          const res = fn.call(el);
+          if (res && typeof res.then === "function") {{
+            return res.then(() => {{ syncFsUI(); return true; }}).catch(() => {{
+              el.classList.add("tcc-fs-fallback");
+              syncFsUI();
+              return false;
+            }});
+          }}
+          syncFsUI();
+          return Promise.resolve(true);
+        }} catch (e) {{
+          el.classList.add("tcc-fs-fallback");
+          syncFsUI();
+          return Promise.resolve(false);
+        }}
+      }}
+      el.classList.add("tcc-fs-fallback");
+      syncFsUI();
+      return Promise.resolve(false);
+    }}
+
+    function exitTopFullscreen() {{
+      try {{ pWin.localStorage && pWin.localStorage.setItem(FS_KEY, "0"); }} catch (e) {{}}
+      pDoc.documentElement.classList.remove("tcc-fs-fallback");
+      const fn = pDoc.exitFullscreen || pDoc.webkitExitFullscreen;
+      if (isNativeFs() && typeof fn === "function") {{
+        try {{ fn.call(pDoc); }} catch (e) {{}}
+      }}
+      syncFsUI();
+    }}
+
+    function navigateClientOrAssign(href, opts) {{
+      const wantFs = Boolean((opts && opts.fromCommandCenter) || (pWin.localStorage && pWin.localStorage.getItem(FS_KEY) === "1"));
+      const isGoingHome = href === "/" || href.endsWith("?page=command_center");
+      if (wantFs && !isGoingHome) {{
+        requestTopFullscreen();
+      }}
+      // Try client-side history navigation first so browser Fullscreen API stays active
+      try {{
+        const target = new URL(href, pWin.location.origin);
+        if (target.origin === pWin.location.origin) {{
+          pWin.history.pushState({{}}, "", target.pathname + target.search + target.hash);
+          pWin.dispatchEvent(new PopStateEvent("popstate"));
+          // Fallback safety: if Streamlit router did not pick up the path change within 450ms, do full navigation
+          setTimeout(() => {{
+            const cur = pWin.location.pathname + pWin.location.search;
+            if (cur !== target.pathname + target.search) {{
+              pWin.location.assign(href);
+            }}
+          }}, 450);
+          return;
+        }}
+      }} catch (e) {{}}
+      pWin.location.assign(href);
+    }}
+
+    pWin.__tccNavigate = navigateClientOrAssign;
+    pWin.__tccRequestFs = requestTopFullscreen;
+
+    // Print Ready sticky bar (created once in parent body)
+    let printBar = pDoc.getElementById("tcc-print-bar");
+    if (!printBar) {{
+      printBar = pDoc.createElement("div");
+      printBar.id = "tcc-print-bar";
+      printBar.innerHTML =
+        '<span><strong>MERCK · Global Treasury</strong> — Print Ready Light View</span>' +
+        '<div class="tcc-print-bar-actions">' +
+        '  <button class="tcc-print-bar-btn primary" id="tcc-do-print" type="button">Print / Save as PDF</button>' +
+        '  <button class="tcc-print-bar-btn" id="tcc-print-exit" type="button">Back to Dark</button>' +
+        '</div>';
+      pDoc.body.insertBefore(printBar, pDoc.body.firstChild);
+    }}
+
+    // Command Palette overlay
     let overlay = pDoc.getElementById("tcc-palette-overlay");
     if (!overlay) {{
       overlay = pDoc.createElement("div");
@@ -311,7 +557,7 @@ def _render_palette_binder(base_path: str = "", query_param_mode: bool = False) 
       overlay.innerHTML =
         '<div class="tcc-pal-box">' +
         '  <div class="tcc-pal-row">' +
-        '    <input id="tcc-pal-input" type="text" placeholder="Search workspaces, forecasts, analytics, risk..." autocomplete="off" />' +
+        '    <input id="tcc-pal-input" type="text" placeholder="Search workspaces, sub-views, forecasts, analytics, risk..." autocomplete="off" />' +
         '    <span class="tcc-kbd">Esc</span>' +
         '  </div>' +
         '  <div id="tcc-pal-list"></div>' +
@@ -336,7 +582,7 @@ def _render_palette_binder(base_path: str = "", query_param_mode: bool = False) 
         return;
       }}
       list.innerHTML = filtered.map((p, i) =>
-        '<a class="tcc-pal-item ' + (i === sel ? 'selected' : '') + '" href="' + p.href + '" target="_self" data-idx="' + i + '">' +
+        '<a class="tcc-pal-item ' + (i === sel ? 'selected' : '') + '" href="' + p.href + '" target="_self" data-tcc-nav="1" data-idx="' + i + '">' +
         '  <div><div class="tcc-pal-name">' + p.title + '</div><div class="tcc-pal-desc">' + p.desc + '</div></div>' +
         '  <span class="tcc-pal-pill">' + p.group + '</span>' +
         '</a>'
@@ -350,39 +596,79 @@ def _render_palette_binder(base_path: str = "", query_param_mode: bool = False) 
       renderList();
       setTimeout(() => input.focus(), 20);
     }}
-
-    function closePal() {{
-      overlay.classList.remove("open");
-    }}
+    function closePal() {{ overlay.classList.remove("open"); }}
 
     overlay.onclick = (e) => {{ if (e.target === overlay) closePal(); }};
     input.oninput = () => {{ sel = 0; renderList(); }};
 
-    if (!pWin.__tccClickBound) {{
-      pWin.__tccClickBound = true;
+    if (!pWin.__tccRuntimeBound) {{
+      pWin.__tccRuntimeBound = true;
+      pDoc.addEventListener("fullscreenchange", syncFsUI);
+      pDoc.addEventListener("webkitfullscreenchange", syncFsUI);
+
       pDoc.addEventListener("click", (e) => {{
-        if (e.target && e.target.closest && e.target.closest("#tcc-cmdk-trigger")) {{
+        const target = e.target && e.target.closest ? e.target : null;
+        if (!target) return;
+        if (target.closest("#tcc-cmdk-trigger")) {{
           e.preventDefault();
           openPal();
+          return;
+        }}
+        if (target.closest("#tcc-fs-toggle")) {{
+          e.preventDefault();
+          isAnyFs() ? exitTopFullscreen() : requestTopFullscreen();
+          return;
+        }}
+        if (target.closest("#tcc-fs-resume")) {{
+          e.preventDefault();
+          requestTopFullscreen();
+          return;
+        }}
+        if (target.closest("#tcc-print-toggle")) {{
+          e.preventDefault();
+          pDoc.documentElement.classList.add("tcc-print-mode");
+          return;
+        }}
+        if (target.closest("#tcc-print-exit")) {{
+          e.preventDefault();
+          pDoc.documentElement.classList.remove("tcc-print-mode");
+          return;
+        }}
+        if (target.closest("#tcc-do-print")) {{
+          e.preventDefault();
+          pWin.print();
+          return;
+        }}
+        const navLink = target.closest('a[data-tcc-nav="1"]');
+        if (navLink && navLink.getAttribute("href")) {{
+          e.preventDefault();
+          closePal();
+          navigateClientOrAssign(navLink.getAttribute("href"), {{ fromCommandCenter: IS_HOME }});
         }}
       }});
-    }}
 
-    if (!pWin.__tccKeyBound) {{
-      pWin.__tccKeyBound = true;
       pWin.addEventListener("keydown", (e) => {{
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {{
           e.preventDefault();
           overlay.classList.contains("open") ? closePal() : openPal();
           return;
         }}
+        if (e.key === "Escape" && isFallbackFs()) {{
+          exitTopFullscreen();
+        }}
         if (!overlay.classList.contains("open")) return;
         if (e.key === "Escape") {{ e.preventDefault(); closePal(); }}
         else if (e.key === "ArrowDown") {{ e.preventDefault(); sel = (sel + 1) % Math.max(1, filtered.length); renderList(); }}
         else if (e.key === "ArrowUp") {{ e.preventDefault(); sel = (sel - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length); renderList(); }}
-        else if (e.key === "Enter" && filtered[sel]) {{ e.preventDefault(); closePal(); pWin.location.assign(filtered[sel].href); }}
+        else if (e.key === "Enter" && filtered[sel]) {{
+          e.preventDefault();
+          closePal();
+          navigateClientOrAssign(filtered[sel].href, {{ fromCommandCenter: IS_HOME }});
+        }}
       }});
     }}
+
+    syncFsUI();
   }} catch (err) {{}}
 }})();
 </script>"""
@@ -391,12 +677,12 @@ def _render_palette_binder(base_path: str = "", query_param_mode: bool = False) 
 
 def render_top_nav(
     active_page: str = "command_center",
-    as_of: str = "Dec 28, 2026",
+    as_of: str = "Dec 29, 2026",
     status: str = "Live · Official",
     base_path: str = "",
     query_param_mode: bool = False,
 ) -> None:
-    """Render the frosted top mega-menu bar + Ctrl/Cmd+K command palette."""
+    """Render the frosted top mega-menu bar + Full Screen mode + Ctrl/Cmd+K palette."""
     import streamlit as st
 
     logo_uri = load_logo_data_uri()
@@ -409,7 +695,11 @@ def render_top_nav(
         logo_data_uri=logo_uri,
     )
     st.markdown(html, unsafe_allow_html=True)
-    _render_palette_binder(base_path=base_path, query_param_mode=query_param_mode)
+    _render_shell_runtime(
+        active_page=active_page,
+        base_path=base_path,
+        query_param_mode=query_param_mode,
+    )
 
 
 def build_page_header_html(
@@ -417,9 +707,10 @@ def build_page_header_html(
     breadcrumbs: Sequence[str] = ("Command Center",),
     subtitle: str = "",
     home_href: str = "/",
+    chips: Sequence[str] = (),
 ) -> str:
-    """Build pure HTML for the dark inner-page header band."""
-    crumbs: list[str] = [f'<a href="{escape(home_href)}" target="_self">Command Center</a>']
+    """Build pure HTML for the dark inner-page header band (includes Print Ready button)."""
+    crumbs: list[str] = [f'<a href="{escape(home_href)}" target="_self" data-tcc-nav="1">Command Center</a>']
     for item in breadcrumbs:
         if item == "Command Center":
             continue
@@ -427,14 +718,35 @@ def build_page_header_html(
     crumbs.append(f'<span>/</span><span style="color:#F4F8FB;">{escape(title)}</span>')
 
     sub_html = f'<p class="tcc-page-sub">{escape(subtitle)}</p>' if subtitle else ""
+    chips_html = ""
+    if chips:
+        chip_els = "".join(
+            f'<span class="tcc-chip{"" if idx == 0 else " neutral"}">{escape(c)}</span>'
+            for idx, c in enumerate(chips)
+            if c
+        )
+        chips_html = f'<div class="tcc-header-chips">{chip_els}</div>'
+
+    printer_svg = (
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<polyline points="6 9 6 2 18 2 18 9"/>'
+        '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>'
+        '<rect x="6" y="14" width="12" height="8"/></svg>'
+    )
+
     return (
         '<div class="tcc-page-header">'
         "<div>"
         f'<div class="tcc-crumb">{"".join(crumbs)}</div>'
         f'<h2 class="tcc-page-title">{escape(title)}</h2>'
         f"{sub_html}"
+        f"{chips_html}"
         "</div>"
-        f'<a class="tcc-home-link" href="{escape(home_href)}" target="_self">&#8592; Command Center</a>'
+        '<div class="tcc-header-actions">'
+        f'<button class="tcc-print-btn" id="tcc-print-toggle" type="button" title="Switch to light print view">{printer_svg}<span>Print Ready</span></button>'
+        f'<a class="tcc-home-link" href="{escape(home_href)}" target="_self" data-tcc-nav="1">&#8592; Command Center</a>'
+        "</div>"
         "</div>"
     )
 
@@ -444,8 +756,9 @@ def page_header(
     breadcrumbs: Sequence[str] = ("Command Center",),
     subtitle: str = "",
     home_href: str = "/",
+    chips: Sequence[str] = (),
 ) -> None:
-    """Render the dark inner-page header band matching the approved dashboards."""
+    """Render the dark inner-page header band with automatic Print Ready button."""
     import streamlit as st
 
     st.markdown(
@@ -454,6 +767,7 @@ def page_header(
             breadcrumbs=breadcrumbs,
             subtitle=subtitle,
             home_href=home_href,
+            chips=chips,
         ),
         unsafe_allow_html=True,
     )
@@ -492,13 +806,109 @@ def data_sources_pill(lines: Sequence[str], label: str = "Data Sources & Status"
     st.markdown(build_data_sources_pill_html(lines, label=label), unsafe_allow_html=True)
 
 
-def build_navigation(page_callables: dict[str, Any]) -> Any:
-    """Register pages with st.navigation(..., position="hidden") on Streamlit >= 1.36.
+# ── Operational Page Helpers (for light/form-heavy pages like Run Forecast) ──
 
-    page_callables maps page id (from ALL_PAGES) to a callable or script path.
-    Returns the selected st.Page object (call .run()) on >= 1.36, or falls back
-    to query-param dispatch on older Streamlit versions.
-    """
+def build_section_html(title: str, badge: str = "") -> str:
+    """Build HTML for a dark Merck-teal hairline section header."""
+    badge_html = f'<span class="tcc-section-badge">{escape(badge)}</span>' if badge else ""
+    return (
+        '<div class="tcc-section-hdr">'
+        f'<h3 class="tcc-section-title">{escape(title)}</h3>'
+        f"{badge_html}"
+        "</div>"
+    )
+
+
+def section(title: str, badge: str = "") -> None:
+    """Render a dark Merck-teal hairline section header."""
+    import streamlit as st
+
+    st.markdown(build_section_html(title, badge=badge), unsafe_allow_html=True)
+
+
+def build_kpi_strip_html(
+    items: Sequence[tuple[str, str]],
+    pill: str = "",
+) -> str:
+    """Build HTML for a dark horizontal KPI/context strip with optional readiness pill."""
+    cells = "".join(
+        '<div class="tcc-kpi-item">'
+        f'<span class="tcc-kpi-label">{escape(str(label))}</span>'
+        f'<span class="tcc-kpi-value">{escape(str(val))}</span>'
+        "</div>"
+        for label, val in items
+    )
+    pill_html = (
+        f'<span class="tcc-ready-pill"><span class="tcc-ready-dot"></span>{escape(pill)}</span>'
+        if pill
+        else ""
+    )
+    return f'<div class="tcc-kpi-strip"><div class="tcc-kpi-items">{cells}</div>{pill_html}</div>'
+
+
+def kpi_strip(items: Sequence[tuple[str, str]], pill: str = "") -> None:
+    """Render a dark KPI/context strip replacing white summary cards."""
+    import streamlit as st
+
+    st.markdown(build_kpi_strip_html(items, pill=pill), unsafe_allow_html=True)
+
+
+def build_status_table_html(
+    rows: Sequence[dict[str, str]],
+    headers: Sequence[str] = ("Step", "Status", "Detail"),
+) -> str:
+    """Build HTML for a dark operational step-status table."""
+    th = "".join(f"<th>{escape(h)}</th>" for h in headers)
+    trs: list[str] = []
+    for r in rows:
+        step = escape(str(r.get("step", "")))
+        status = str(r.get("status", "Complete"))
+        detail = escape(str(r.get("detail", "")))
+        cls = " warn" if status.lower() in ("pending", "warning", "running") else ""
+        trs.append(
+            "<tr>"
+            f"<td><strong>{step}</strong></td>"
+            f'<td><span class="tcc-st-badge{cls}">{escape(status)}</span></td>'
+            f"<td>{detail}</td>"
+            "</tr>"
+        )
+    return f'<table class="tcc-status-table"><thead><tr>{th}</tr></thead><tbody>{"".join(trs)}</tbody></table>'
+
+
+def status_table(
+    rows: Sequence[dict[str, str]],
+    headers: Sequence[str] = ("Step", "Status", "Detail"),
+) -> None:
+    """Render a dark operational step-status table."""
+    import streamlit as st
+
+    st.markdown(build_status_table_html(rows, headers=headers), unsafe_allow_html=True)
+
+
+def build_deliverable_card_html(
+    title: str,
+    meta: str = "",
+    badge: str = "Deliverable",
+) -> str:
+    """Build HTML for a dark deliverable card (pair with st.download_button underneath)."""
+    return (
+        '<div class="tcc-deliv-card">'
+        f'<div class="tcc-deliv-badge">{escape(badge)}</div>'
+        f'<div class="tcc-deliv-title">{escape(title)}</div>'
+        f'<div class="tcc-deliv-meta">{escape(meta)}</div>'
+        "</div>"
+    )
+
+
+def deliverable_card(title: str, meta: str = "", badge: str = "Deliverable") -> None:
+    """Render a dark deliverable card."""
+    import streamlit as st
+
+    st.markdown(build_deliverable_card_html(title, meta=meta, badge=badge), unsafe_allow_html=True)
+
+
+def build_navigation(page_callables: dict[str, Any]) -> Any:
+    """Register pages with st.navigation(..., position="hidden") on Streamlit >= 1.36."""
     import streamlit as st
 
     if hasattr(st, "navigation") and hasattr(st, "Page"):
@@ -517,7 +927,6 @@ def build_navigation(page_callables: dict[str, Any]) -> Any:
             )
         return st.navigation(pages, position="hidden")
 
-    # Fallback for Streamlit < 1.36 using st.query_params
     qp = getattr(st, "query_params", {})
     req = qp.get("page", "command_center") if hasattr(qp, "get") else "command_center"
     if isinstance(req, list):
